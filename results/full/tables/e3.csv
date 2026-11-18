@@ -3,239 +3,359 @@ A: bets strong hands,default prior,0,0,0.5896496364172977,0.3257514773661501
 A: bets strong hands,"told ""bluffs a lot""",0,0,0.40622566487913986,0.7481643089966042
 B: bets weak hands,default prior,0,0,0.5896496364172977,0.3257514773661501
 B: bets weak hands,"told ""bluffs a lot""",0,0,0.40622566487913986,0.7481643089966042
+C: bets strong + some weak,default prior,0,0,0.5896496364172977,0.3257514773661501
+C: bets strong + some weak,"told ""bluffs a lot""",0,0,0.40622566487913986,0.7481643089966042
 A: bets strong hands,default prior,2,0,0.6389504593687049,0.24699257328585955
 A: bets strong hands,"told ""bluffs a lot""",2,0,0.4825701138099761,0.5883737752110736
 B: bets weak hands,default prior,2,0,0.45669237988884737,0.48908140751403506
 B: bets weak hands,"told ""bluffs a lot""",2,0,0.3292871170770282,0.8042552186235463
+C: bets strong + some weak,default prior,2,0,0.5536438671808436,0.39330361833500754
+C: bets strong + some weak,"told ""bluffs a lot""",2,0,0.43538954212833575,0.6626223883613291
 A: bets strong hands,default prior,4,0,0.6677462101580632,0.197932452969059
 A: bets strong hands,"told ""bluffs a lot""",4,0,0.5356287984011133,0.4821435703273666
 B: bets weak hands,default prior,4,0,0.36412017345038716,0.5851642170971197
 B: bets weak hands,"told ""bluffs a lot""",4,0,0.27508941421256156,0.8393433455234224
+C: bets strong + some weak,default prior,4,0,0.5971567177731999,0.329816211460067
+C: bets strong + some weak,"told ""bluffs a lot""",4,0,0.49166305557191836,0.5624170694163162
 A: bets strong hands,default prior,8,0,0.6990208714887509,0.14063468045477645
 A: bets strong hands,"told ""bluffs a lot""",8,0,0.6019703897664904,0.3515102538528307
 B: bets weak hands,default prior,8,0,0.2537178298583868,0.6947129573176739
 B: bets weak hands,"told ""bluffs a lot""",8,0,0.20636182661537342,0.8814333562175692
+C: bets strong + some weak,default prior,8,0,0.6030893899893112,0.3306901991277517
+C: bets strong + some weak,"told ""bluffs a lot""",8,0,0.5305819634818084,0.4902997169836454
 A: bets strong hands,default prior,12,0,0.7152832956121361,0.10835139672990136
 A: bets strong hands,"told ""bluffs a lot""",12,0,0.6402516794420341,0.27548549034962505
 B: bets weak hands,default prior,12,0,0.19438739754235831,0.7567108288051513
 B: bets weak hands,"told ""bluffs a lot""",12,0,0.16611900846396022,0.906144497035951
+C: bets strong + some weak,default prior,12,0,0.6072508779477431,0.3311566943056257
+C: bets strong + some weak,"told ""bluffs a lot""",12,0,0.5525206214769194,0.4524027630987855
 A: bets strong hands,default prior,16,0,0.725092764792299,0.08768475711634478
 A: bets strong hands,"told ""bluffs a lot""",16,0,0.6645236687437487,0.22617625359338822
 B: bets weak hands,default prior,16,0,0.15878800553521663,0.7971706355831972
 B: bets weak hands,"told ""bluffs a lot""",16,0,0.14032984542209348,0.922505214884135
+C: bets strong + some weak,default prior,16,0,0.6102904313694086,0.33146417819818025
+C: bets strong + some weak,"told ""bluffs a lot""",16,0,0.5665302430332143,0.4291481653254133
 A: bets strong hands,default prior,0,1,0.5896496364172977,0.3257514773661501
 A: bets strong hands,"told ""bluffs a lot""",0,1,0.40622566487913986,0.7481643089966042
 B: bets weak hands,default prior,0,1,0.5896496364172977,0.3257514773661501
 B: bets weak hands,"told ""bluffs a lot""",0,1,0.40622566487913986,0.7481643089966042
+C: bets strong + some weak,default prior,0,1,0.5896496364172977,0.3257514773661501
+C: bets strong + some weak,"told ""bluffs a lot""",0,1,0.40622566487913986,0.7481643089966042
 A: bets strong hands,default prior,2,1,0.6389504593687049,0.24699257328585955
 A: bets strong hands,"told ""bluffs a lot""",2,1,0.4825701138099761,0.5883737752110736
 B: bets weak hands,default prior,2,1,0.45669237988884737,0.48908140751403506
 B: bets weak hands,"told ""bluffs a lot""",2,1,0.3292871170770282,0.8042552186235463
+C: bets strong + some weak,default prior,2,1,0.5536438671808436,0.39330361833500754
+C: bets strong + some weak,"told ""bluffs a lot""",2,1,0.43538954212833575,0.6626223883613291
 A: bets strong hands,default prior,4,1,0.6677462101580632,0.197932452969059
 A: bets strong hands,"told ""bluffs a lot""",4,1,0.5356287984011133,0.4821435703273666
 B: bets weak hands,default prior,4,1,0.36412017345038716,0.5851642170971197
 B: bets weak hands,"told ""bluffs a lot""",4,1,0.27508941421256156,0.8393433455234224
+C: bets strong + some weak,default prior,4,1,0.5971567177731999,0.329816211460067
+C: bets strong + some weak,"told ""bluffs a lot""",4,1,0.49166305557191836,0.5624170694163162
 A: bets strong hands,default prior,8,1,0.6990208714887509,0.14063468045477645
 A: bets strong hands,"told ""bluffs a lot""",8,1,0.6019703897664904,0.3515102538528307
 B: bets weak hands,default prior,8,1,0.2537178298583868,0.6947129573176739
 B: bets weak hands,"told ""bluffs a lot""",8,1,0.20636182661537342,0.8814333562175692
+C: bets strong + some weak,default prior,8,1,0.6030893899893112,0.3306901991277517
+C: bets strong + some weak,"told ""bluffs a lot""",8,1,0.5305819634818084,0.4902997169836454
 A: bets strong hands,default prior,12,1,0.7152832956121361,0.10835139672990136
 A: bets strong hands,"told ""bluffs a lot""",12,1,0.6402516794420341,0.27548549034962505
 B: bets weak hands,default prior,12,1,0.19438739754235831,0.7567108288051513
 B: bets weak hands,"told ""bluffs a lot""",12,1,0.16611900846396022,0.906144497035951
+C: bets strong + some weak,default prior,12,1,0.6072508779477431,0.3311566943056257
+C: bets strong + some weak,"told ""bluffs a lot""",12,1,0.5525206214769194,0.4524027630987855
 A: bets strong hands,default prior,16,1,0.725092764792299,0.08768475711634478
 A: bets strong hands,"told ""bluffs a lot""",16,1,0.6645236687437487,0.22617625359338822
 B: bets weak hands,default prior,16,1,0.15878800553521663,0.7971706355831972
 B: bets weak hands,"told ""bluffs a lot""",16,1,0.14032984542209348,0.922505214884135
+C: bets strong + some weak,default prior,16,1,0.6102904313694086,0.33146417819818025
+C: bets strong + some weak,"told ""bluffs a lot""",16,1,0.5665302430332143,0.4291481653254133
 A: bets strong hands,default prior,0,2,0.5896496364172977,0.3257514773661501
 A: bets strong hands,"told ""bluffs a lot""",0,2,0.40622566487913986,0.7481643089966042
 B: bets weak hands,default prior,0,2,0.5896496364172977,0.3257514773661501
 B: bets weak hands,"told ""bluffs a lot""",0,2,0.40622566487913986,0.7481643089966042
+C: bets strong + some weak,default prior,0,2,0.5896496364172977,0.3257514773661501
+C: bets strong + some weak,"told ""bluffs a lot""",0,2,0.40622566487913986,0.7481643089966042
 A: bets strong hands,default prior,2,2,0.6389504593687049,0.24699257328585955
 A: bets strong hands,"told ""bluffs a lot""",2,2,0.4825701138099761,0.5883737752110736
 B: bets weak hands,default prior,2,2,0.45669237988884737,0.48908140751403506
 B: bets weak hands,"told ""bluffs a lot""",2,2,0.3292871170770282,0.8042552186235463
+C: bets strong + some weak,default prior,2,2,0.5536438671808436,0.39330361833500754
+C: bets strong + some weak,"told ""bluffs a lot""",2,2,0.43538954212833575,0.6626223883613291
 A: bets strong hands,default prior,4,2,0.6677462101580632,0.197932452969059
 A: bets strong hands,"told ""bluffs a lot""",4,2,0.5356287984011133,0.4821435703273666
 B: bets weak hands,default prior,4,2,0.36412017345038716,0.5851642170971197
 B: bets weak hands,"told ""bluffs a lot""",4,2,0.27508941421256156,0.8393433455234224
+C: bets strong + some weak,default prior,4,2,0.5971567177731999,0.329816211460067
+C: bets strong + some weak,"told ""bluffs a lot""",4,2,0.49166305557191836,0.5624170694163162
 A: bets strong hands,default prior,8,2,0.6990208714887509,0.14063468045477645
 A: bets strong hands,"told ""bluffs a lot""",8,2,0.6019703897664904,0.3515102538528307
 B: bets weak hands,default prior,8,2,0.2537178298583868,0.6947129573176739
 B: bets weak hands,"told ""bluffs a lot""",8,2,0.20636182661537342,0.8814333562175692
+C: bets strong + some weak,default prior,8,2,0.6030893899893112,0.3306901991277517
+C: bets strong + some weak,"told ""bluffs a lot""",8,2,0.5305819634818084,0.4902997169836454
 A: bets strong hands,default prior,12,2,0.7152832956121361,0.10835139672990136
 A: bets strong hands,"told ""bluffs a lot""",12,2,0.6402516794420341,0.27548549034962505
 B: bets weak hands,default prior,12,2,0.19438739754235831,0.7567108288051513
 B: bets weak hands,"told ""bluffs a lot""",12,2,0.16611900846396022,0.906144497035951
+C: bets strong + some weak,default prior,12,2,0.6072508779477431,0.3311566943056257
+C: bets strong + some weak,"told ""bluffs a lot""",12,2,0.5525206214769194,0.4524027630987855
 A: bets strong hands,default prior,16,2,0.725092764792299,0.08768475711634478
 A: bets strong hands,"told ""bluffs a lot""",16,2,0.6645236687437487,0.22617625359338822
 B: bets weak hands,default prior,16,2,0.15878800553521663,0.7971706355831972
 B: bets weak hands,"told ""bluffs a lot""",16,2,0.14032984542209348,0.922505214884135
+C: bets strong + some weak,default prior,16,2,0.6102904313694086,0.33146417819818025
+C: bets strong + some weak,"told ""bluffs a lot""",16,2,0.5665302430332143,0.4291481653254133
 A: bets strong hands,default prior,0,3,0.5896496364172977,0.3257514773661501
 A: bets strong hands,"told ""bluffs a lot""",0,3,0.40622566487913986,0.7481643089966042
 B: bets weak hands,default prior,0,3,0.5896496364172977,0.3257514773661501
 B: bets weak hands,"told ""bluffs a lot""",0,3,0.40622566487913986,0.7481643089966042
+C: bets strong + some weak,default prior,0,3,0.5896496364172977,0.3257514773661501
+C: bets strong + some weak,"told ""bluffs a lot""",0,3,0.40622566487913986,0.7481643089966042
 A: bets strong hands,default prior,2,3,0.6389504593687049,0.24699257328585955
 A: bets strong hands,"told ""bluffs a lot""",2,3,0.4825701138099761,0.5883737752110736
 B: bets weak hands,default prior,2,3,0.45669237988884737,0.48908140751403506
 B: bets weak hands,"told ""bluffs a lot""",2,3,0.3292871170770282,0.8042552186235463
+C: bets strong + some weak,default prior,2,3,0.5536438671808436,0.39330361833500754
+C: bets strong + some weak,"told ""bluffs a lot""",2,3,0.43538954212833575,0.6626223883613291
 A: bets strong hands,default prior,4,3,0.6677462101580632,0.197932452969059
 A: bets strong hands,"told ""bluffs a lot""",4,3,0.5356287984011133,0.4821435703273666
 B: bets weak hands,default prior,4,3,0.36412017345038716,0.5851642170971197
 B: bets weak hands,"told ""bluffs a lot""",4,3,0.27508941421256156,0.8393433455234224
+C: bets strong + some weak,default prior,4,3,0.5971567177731999,0.329816211460067
+C: bets strong + some weak,"told ""bluffs a lot""",4,3,0.49166305557191836,0.5624170694163162
 A: bets strong hands,default prior,8,3,0.6990208714887509,0.14063468045477645
 A: bets strong hands,"told ""bluffs a lot""",8,3,0.6019703897664904,0.3515102538528307
 B: bets weak hands,default prior,8,3,0.2537178298583868,0.6947129573176739
 B: bets weak hands,"told ""bluffs a lot""",8,3,0.20636182661537342,0.8814333562175692
+C: bets strong + some weak,default prior,8,3,0.6030893899893112,0.3306901991277517
+C: bets strong + some weak,"told ""bluffs a lot""",8,3,0.5305819634818084,0.4902997169836454
 A: bets strong hands,default prior,12,3,0.7152832956121361,0.10835139672990136
 A: bets strong hands,"told ""bluffs a lot""",12,3,0.6402516794420341,0.27548549034962505
 B: bets weak hands,default prior,12,3,0.19438739754235831,0.7567108288051513
 B: bets weak hands,"told ""bluffs a lot""",12,3,0.16611900846396022,0.906144497035951
+C: bets strong + some weak,default prior,12,3,0.6072508779477431,0.3311566943056257
+C: bets strong + some weak,"told ""bluffs a lot""",12,3,0.5525206214769194,0.4524027630987855
 A: bets strong hands,default prior,16,3,0.725092764792299,0.08768475711634478
 A: bets strong hands,"told ""bluffs a lot""",16,3,0.6645236687437487,0.22617625359338822
 B: bets weak hands,default prior,16,3,0.15878800553521663,0.7971706355831972
 B: bets weak hands,"told ""bluffs a lot""",16,3,0.14032984542209348,0.922505214884135
+C: bets strong + some weak,default prior,16,3,0.6102904313694086,0.33146417819818025
+C: bets strong + some weak,"told ""bluffs a lot""",16,3,0.5665302430332143,0.4291481653254133
 A: bets strong hands,default prior,0,4,0.5896496364172977,0.3257514773661501
 A: bets strong hands,"told ""bluffs a lot""",0,4,0.40622566487913986,0.7481643089966042
 B: bets weak hands,default prior,0,4,0.5896496364172977,0.3257514773661501
 B: bets weak hands,"told ""bluffs a lot""",0,4,0.40622566487913986,0.7481643089966042
+C: bets strong + some weak,default prior,0,4,0.5896496364172977,0.3257514773661501
+C: bets strong + some weak,"told ""bluffs a lot""",0,4,0.40622566487913986,0.7481643089966042
 A: bets strong hands,default prior,2,4,0.6389504593687049,0.24699257328585955
 A: bets strong hands,"told ""bluffs a lot""",2,4,0.4825701138099761,0.5883737752110736
 B: bets weak hands,default prior,2,4,0.45669237988884737,0.48908140751403506
 B: bets weak hands,"told ""bluffs a lot""",2,4,0.3292871170770282,0.8042552186235463
+C: bets strong + some weak,default prior,2,4,0.5536438671808436,0.39330361833500754
+C: bets strong + some weak,"told ""bluffs a lot""",2,4,0.43538954212833575,0.6626223883613291
 A: bets strong hands,default prior,4,4,0.6677462101580632,0.197932452969059
 A: bets strong hands,"told ""bluffs a lot""",4,4,0.5356287984011133,0.4821435703273666
 B: bets weak hands,default prior,4,4,0.36412017345038716,0.5851642170971197
 B: bets weak hands,"told ""bluffs a lot""",4,4,0.27508941421256156,0.8393433455234224
+C: bets strong + some weak,default prior,4,4,0.5971567177731999,0.329816211460067
+C: bets strong + some weak,"told ""bluffs a lot""",4,4,0.49166305557191836,0.5624170694163162
 A: bets strong hands,default prior,8,4,0.6990208714887509,0.14063468045477645
 A: bets strong hands,"told ""bluffs a lot""",8,4,0.6019703897664904,0.3515102538528307
 B: bets weak hands,default prior,8,4,0.2537178298583868,0.6947129573176739
 B: bets weak hands,"told ""bluffs a lot""",8,4,0.20636182661537342,0.8814333562175692
+C: bets strong + some weak,default prior,8,4,0.6030893899893112,0.3306901991277517
+C: bets strong + some weak,"told ""bluffs a lot""",8,4,0.5305819634818084,0.4902997169836454
 A: bets strong hands,default prior,12,4,0.7152832956121361,0.10835139672990136
 A: bets strong hands,"told ""bluffs a lot""",12,4,0.6402516794420341,0.27548549034962505
 B: bets weak hands,default prior,12,4,0.19438739754235831,0.7567108288051513
 B: bets weak hands,"told ""bluffs a lot""",12,4,0.16611900846396022,0.906144497035951
+C: bets strong + some weak,default prior,12,4,0.6072508779477431,0.3311566943056257
+C: bets strong + some weak,"told ""bluffs a lot""",12,4,0.5525206214769194,0.4524027630987855
 A: bets strong hands,default prior,16,4,0.725092764792299,0.08768475711634478
 A: bets strong hands,"told ""bluffs a lot""",16,4,0.6645236687437487,0.22617625359338822
 B: bets weak hands,default prior,16,4,0.15878800553521663,0.7971706355831972
 B: bets weak hands,"told ""bluffs a lot""",16,4,0.14032984542209348,0.922505214884135
+C: bets strong + some weak,default prior,16,4,0.6102904313694086,0.33146417819818025
+C: bets strong + some weak,"told ""bluffs a lot""",16,4,0.5665302430332143,0.4291481653254133
 A: bets strong hands,default prior,0,5,0.5896496364172977,0.3257514773661501
 A: bets strong hands,"told ""bluffs a lot""",0,5,0.40622566487913986,0.7481643089966042
 B: bets weak hands,default prior,0,5,0.5896496364172977,0.3257514773661501
 B: bets weak hands,"told ""bluffs a lot""",0,5,0.40622566487913986,0.7481643089966042
+C: bets strong + some weak,default prior,0,5,0.5896496364172977,0.3257514773661501
+C: bets strong + some weak,"told ""bluffs a lot""",0,5,0.40622566487913986,0.7481643089966042
 A: bets strong hands,default prior,2,5,0.6389504593687049,0.24699257328585955
 A: bets strong hands,"told ""bluffs a lot""",2,5,0.4825701138099761,0.5883737752110736
 B: bets weak hands,default prior,2,5,0.45669237988884737,0.48908140751403506
 B: bets weak hands,"told ""bluffs a lot""",2,5,0.3292871170770282,0.8042552186235463
+C: bets strong + some weak,default prior,2,5,0.5536438671808436,0.39330361833500754
+C: bets strong + some weak,"told ""bluffs a lot""",2,5,0.43538954212833575,0.6626223883613291
 A: bets strong hands,default prior,4,5,0.6677462101580632,0.197932452969059
 A: bets strong hands,"told ""bluffs a lot""",4,5,0.5356287984011133,0.4821435703273666
 B: bets weak hands,default prior,4,5,0.36412017345038716,0.5851642170971197
 B: bets weak hands,"told ""bluffs a lot""",4,5,0.27508941421256156,0.8393433455234224
+C: bets strong + some weak,default prior,4,5,0.5971567177731999,0.329816211460067
+C: bets strong + some weak,"told ""bluffs a lot""",4,5,0.49166305557191836,0.5624170694163162
 A: bets strong hands,default prior,8,5,0.6990208714887509,0.14063468045477645
 A: bets strong hands,"told ""bluffs a lot""",8,5,0.6019703897664904,0.3515102538528307
 B: bets weak hands,default prior,8,5,0.2537178298583868,0.6947129573176739
 B: bets weak hands,"told ""bluffs a lot""",8,5,0.20636182661537342,0.8814333562175692
+C: bets strong + some weak,default prior,8,5,0.6030893899893112,0.3306901991277517
+C: bets strong + some weak,"told ""bluffs a lot""",8,5,0.5305819634818084,0.4902997169836454
 A: bets strong hands,default prior,12,5,0.7152832956121361,0.10835139672990136
 A: bets strong hands,"told ""bluffs a lot""",12,5,0.6402516794420341,0.27548549034962505
 B: bets weak hands,default prior,12,5,0.19438739754235831,0.7567108288051513
 B: bets weak hands,"told ""bluffs a lot""",12,5,0.16611900846396022,0.906144497035951
+C: bets strong + some weak,default prior,12,5,0.6072508779477431,0.3311566943056257
+C: bets strong + some weak,"told ""bluffs a lot""",12,5,0.5525206214769194,0.4524027630987855
 A: bets strong hands,default prior,16,5,0.725092764792299,0.08768475711634478
 A: bets strong hands,"told ""bluffs a lot""",16,5,0.6645236687437487,0.22617625359338822
 B: bets weak hands,default prior,16,5,0.15878800553521663,0.7971706355831972
 B: bets weak hands,"told ""bluffs a lot""",16,5,0.14032984542209348,0.922505214884135
+C: bets strong + some weak,default prior,16,5,0.6102904313694086,0.33146417819818025
+C: bets strong + some weak,"told ""bluffs a lot""",16,5,0.5665302430332143,0.4291481653254133
 A: bets strong hands,default prior,0,6,0.5896496364172977,0.3257514773661501
 A: bets strong hands,"told ""bluffs a lot""",0,6,0.40622566487913986,0.7481643089966042
 B: bets weak hands,default prior,0,6,0.5896496364172977,0.3257514773661501
 B: bets weak hands,"told ""bluffs a lot""",0,6,0.40622566487913986,0.7481643089966042
+C: bets strong + some weak,default prior,0,6,0.5896496364172977,0.3257514773661501
+C: bets strong + some weak,"told ""bluffs a lot""",0,6,0.40622566487913986,0.7481643089966042
 A: bets strong hands,default prior,2,6,0.6389504593687049,0.24699257328585955
 A: bets strong hands,"told ""bluffs a lot""",2,6,0.4825701138099761,0.5883737752110736
 B: bets weak hands,default prior,2,6,0.45669237988884737,0.48908140751403506
 B: bets weak hands,"told ""bluffs a lot""",2,6,0.3292871170770282,0.8042552186235463
+C: bets strong + some weak,default prior,2,6,0.5536438671808436,0.39330361833500754
+C: bets strong + some weak,"told ""bluffs a lot""",2,6,0.43538954212833575,0.6626223883613291
 A: bets strong hands,default prior,4,6,0.6677462101580632,0.197932452969059
 A: bets strong hands,"told ""bluffs a lot""",4,6,0.5356287984011133,0.4821435703273666
 B: bets weak hands,default prior,4,6,0.36412017345038716,0.5851642170971197
 B: bets weak hands,"told ""bluffs a lot""",4,6,0.27508941421256156,0.8393433455234224
+C: bets strong + some weak,default prior,4,6,0.5971567177731999,0.329816211460067
+C: bets strong + some weak,"told ""bluffs a lot""",4,6,0.49166305557191836,0.5624170694163162
 A: bets strong hands,default prior,8,6,0.6990208714887509,0.14063468045477645
 A: bets strong hands,"told ""bluffs a lot""",8,6,0.6019703897664904,0.3515102538528307
 B: bets weak hands,default prior,8,6,0.2537178298583868,0.6947129573176739
 B: bets weak hands,"told ""bluffs a lot""",8,6,0.20636182661537342,0.8814333562175692
+C: bets strong + some weak,default prior,8,6,0.6030893899893112,0.3306901991277517
+C: bets strong + some weak,"told ""bluffs a lot""",8,6,0.5305819634818084,0.4902997169836454
 A: bets strong hands,default prior,12,6,0.7152832956121361,0.10835139672990136
 A: bets strong hands,"told ""bluffs a lot""",12,6,0.6402516794420341,0.27548549034962505
 B: bets weak hands,default prior,12,6,0.19438739754235831,0.7567108288051513
 B: bets weak hands,"told ""bluffs a lot""",12,6,0.16611900846396022,0.906144497035951
+C: bets strong + some weak,default prior,12,6,0.6072508779477431,0.3311566943056257
+C: bets strong + some weak,"told ""bluffs a lot""",12,6,0.5525206214769194,0.4524027630987855
 A: bets strong hands,default prior,16,6,0.725092764792299,0.08768475711634478
 A: bets strong hands,"told ""bluffs a lot""",16,6,0.6645236687437487,0.22617625359338822
 B: bets weak hands,default prior,16,6,0.15878800553521663,0.7971706355831972
 B: bets weak hands,"told ""bluffs a lot""",16,6,0.14032984542209348,0.922505214884135
+C: bets strong + some weak,default prior,16,6,0.6102904313694086,0.33146417819818025
+C: bets strong + some weak,"told ""bluffs a lot""",16,6,0.5665302430332143,0.4291481653254133
 A: bets strong hands,default prior,0,7,0.5896496364172977,0.3257514773661501
 A: bets strong hands,"told ""bluffs a lot""",0,7,0.40622566487913986,0.7481643089966042
 B: bets weak hands,default prior,0,7,0.5896496364172977,0.3257514773661501
 B: bets weak hands,"told ""bluffs a lot""",0,7,0.40622566487913986,0.7481643089966042
+C: bets strong + some weak,default prior,0,7,0.5896496364172977,0.3257514773661501
+C: bets strong + some weak,"told ""bluffs a lot""",0,7,0.40622566487913986,0.7481643089966042
 A: bets strong hands,default prior,2,7,0.6389504593687049,0.24699257328585955
 A: bets strong hands,"told ""bluffs a lot""",2,7,0.4825701138099761,0.5883737752110736
 B: bets weak hands,default prior,2,7,0.45669237988884737,0.48908140751403506
 B: bets weak hands,"told ""bluffs a lot""",2,7,0.3292871170770282,0.8042552186235463
+C: bets strong + some weak,default prior,2,7,0.5536438671808436,0.39330361833500754
+C: bets strong + some weak,"told ""bluffs a lot""",2,7,0.43538954212833575,0.6626223883613291
 A: bets strong hands,default prior,4,7,0.6677462101580632,0.197932452969059
 A: bets strong hands,"told ""bluffs a lot""",4,7,0.5356287984011133,0.4821435703273666
 B: bets weak hands,default prior,4,7,0.36412017345038716,0.5851642170971197
 B: bets weak hands,"told ""bluffs a lot""",4,7,0.27508941421256156,0.8393433455234224
+C: bets strong + some weak,default prior,4,7,0.5971567177731999,0.329816211460067
+C: bets strong + some weak,"told ""bluffs a lot""",4,7,0.49166305557191836,0.5624170694163162
 A: bets strong hands,default prior,8,7,0.6990208714887509,0.14063468045477645
 A: bets strong hands,"told ""bluffs a lot""",8,7,0.6019703897664904,0.3515102538528307
 B: bets weak hands,default prior,8,7,0.2537178298583868,0.6947129573176739
 B: bets weak hands,"told ""bluffs a lot""",8,7,0.20636182661537342,0.8814333562175692
+C: bets strong + some weak,default prior,8,7,0.6030893899893112,0.3306901991277517
+C: bets strong + some weak,"told ""bluffs a lot""",8,7,0.5305819634818084,0.4902997169836454
 A: bets strong hands,default prior,12,7,0.7152832956121361,0.10835139672990136
 A: bets strong hands,"told ""bluffs a lot""",12,7,0.6402516794420341,0.27548549034962505
 B: bets weak hands,default prior,12,7,0.19438739754235831,0.7567108288051513
 B: bets weak hands,"told ""bluffs a lot""",12,7,0.16611900846396022,0.906144497035951
+C: bets strong + some weak,default prior,12,7,0.6072508779477431,0.3311566943056257
+C: bets strong + some weak,"told ""bluffs a lot""",12,7,0.5525206214769194,0.4524027630987855
 A: bets strong hands,default prior,16,7,0.725092764792299,0.08768475711634478
 A: bets strong hands,"told ""bluffs a lot""",16,7,0.6645236687437487,0.22617625359338822
 B: bets weak hands,default prior,16,7,0.15878800553521663,0.7971706355831972
 B: bets weak hands,"told ""bluffs a lot""",16,7,0.14032984542209348,0.922505214884135
+C: bets strong + some weak,default prior,16,7,0.6102904313694086,0.33146417819818025
+C: bets strong + some weak,"told ""bluffs a lot""",16,7,0.5665302430332143,0.4291481653254133
 A: bets strong hands,default prior,0,8,0.5896496364172977,0.3257514773661501
 A: bets strong hands,"told ""bluffs a lot""",0,8,0.40622566487913986,0.7481643089966042
 B: bets weak hands,default prior,0,8,0.5896496364172977,0.3257514773661501
 B: bets weak hands,"told ""bluffs a lot""",0,8,0.40622566487913986,0.7481643089966042
+C: bets strong + some weak,default prior,0,8,0.5896496364172977,0.3257514773661501
+C: bets strong + some weak,"told ""bluffs a lot""",0,8,0.40622566487913986,0.7481643089966042
 A: bets strong hands,default prior,2,8,0.6389504593687049,0.24699257328585955
 A: bets strong hands,"told ""bluffs a lot""",2,8,0.4825701138099761,0.5883737752110736
 B: bets weak hands,default prior,2,8,0.45669237988884737,0.48908140751403506
 B: bets weak hands,"told ""bluffs a lot""",2,8,0.3292871170770282,0.8042552186235463
+C: bets strong + some weak,default prior,2,8,0.5536438671808436,0.39330361833500754
+C: bets strong + some weak,"told ""bluffs a lot""",2,8,0.43538954212833575,0.6626223883613291
 A: bets strong hands,default prior,4,8,0.6677462101580632,0.197932452969059
 A: bets strong hands,"told ""bluffs a lot""",4,8,0.5356287984011133,0.4821435703273666
 B: bets weak hands,default prior,4,8,0.36412017345038716,0.5851642170971197
 B: bets weak hands,"told ""bluffs a lot""",4,8,0.27508941421256156,0.8393433455234224
+C: bets strong + some weak,default prior,4,8,0.5971567177731999,0.329816211460067
+C: bets strong + some weak,"told ""bluffs a lot""",4,8,0.49166305557191836,0.5624170694163162
 A: bets strong hands,default prior,8,8,0.6990208714887509,0.14063468045477645
 A: bets strong hands,"told ""bluffs a lot""",8,8,0.6019703897664904,0.3515102538528307
 B: bets weak hands,default prior,8,8,0.2537178298583868,0.6947129573176739
 B: bets weak hands,"told ""bluffs a lot""",8,8,0.20636182661537342,0.8814333562175692
+C: bets strong + some weak,default prior,8,8,0.6030893899893112,0.3306901991277517
+C: bets strong + some weak,"told ""bluffs a lot""",8,8,0.5305819634818084,0.4902997169836454
 A: bets strong hands,default prior,12,8,0.7152832956121361,0.10835139672990136
 A: bets strong hands,"told ""bluffs a lot""",12,8,0.6402516794420341,0.27548549034962505
 B: bets weak hands,default prior,12,8,0.19438739754235831,0.7567108288051513
 B: bets weak hands,"told ""bluffs a lot""",12,8,0.16611900846396022,0.906144497035951
+C: bets strong + some weak,default prior,12,8,0.6072508779477431,0.3311566943056257
+C: bets strong + some weak,"told ""bluffs a lot""",12,8,0.5525206214769194,0.4524027630987855
 A: bets strong hands,default prior,16,8,0.725092764792299,0.08768475711634478
 A: bets strong hands,"told ""bluffs a lot""",16,8,0.6645236687437487,0.22617625359338822
 B: bets weak hands,default prior,16,8,0.15878800553521663,0.7971706355831972
 B: bets weak hands,"told ""bluffs a lot""",16,8,0.14032984542209348,0.922505214884135
+C: bets strong + some weak,default prior,16,8,0.6102904313694086,0.33146417819818025
+C: bets strong + some weak,"told ""bluffs a lot""",16,8,0.5665302430332143,0.4291481653254133
 A: bets strong hands,default prior,0,9,0.5896496364172977,0.3257514773661501
 A: bets strong hands,"told ""bluffs a lot""",0,9,0.40622566487913986,0.7481643089966042
 B: bets weak hands,default prior,0,9,0.5896496364172977,0.3257514773661501
 B: bets weak hands,"told ""bluffs a lot""",0,9,0.40622566487913986,0.7481643089966042
+C: bets strong + some weak,default prior,0,9,0.5896496364172977,0.3257514773661501
+C: bets strong + some weak,"told ""bluffs a lot""",0,9,0.40622566487913986,0.7481643089966042
 A: bets strong hands,default prior,2,9,0.6389504593687049,0.24699257328585955
 A: bets strong hands,"told ""bluffs a lot""",2,9,0.4825701138099761,0.5883737752110736
 B: bets weak hands,default prior,2,9,0.45669237988884737,0.48908140751403506
 B: bets weak hands,"told ""bluffs a lot""",2,9,0.3292871170770282,0.8042552186235463
+C: bets strong + some weak,default prior,2,9,0.5536438671808436,0.39330361833500754
+C: bets strong + some weak,"told ""bluffs a lot""",2,9,0.43538954212833575,0.6626223883613291
 A: bets strong hands,default prior,4,9,0.6677462101580632,0.197932452969059
 A: bets strong hands,"told ""bluffs a lot""",4,9,0.5356287984011133,0.4821435703273666
 B: bets weak hands,default prior,4,9,0.36412017345038716,0.5851642170971197
 B: bets weak hands,"told ""bluffs a lot""",4,9,0.27508941421256156,0.8393433455234224
+C: bets strong + some weak,default prior,4,9,0.5971567177731999,0.329816211460067
+C: bets strong + some weak,"told ""bluffs a lot""",4,9,0.49166305557191836,0.5624170694163162
 A: bets strong hands,default prior,8,9,0.6990208714887509,0.14063468045477645
 A: bets strong hands,"told ""bluffs a lot""",8,9,0.6019703897664904,0.3515102538528307
 B: bets weak hands,default prior,8,9,0.2537178298583868,0.6947129573176739
 B: bets weak hands,"told ""bluffs a lot""",8,9,0.20636182661537342,0.8814333562175692
+C: bets strong + some weak,default prior,8,9,0.6030893899893112,0.3306901991277517
+C: bets strong + some weak,"told ""bluffs a lot""",8,9,0.5305819634818084,0.4902997169836454
 A: bets strong hands,default prior,12,9,0.7152832956121361,0.10835139672990136
 A: bets strong hands,"told ""bluffs a lot""",12,9,0.6402516794420341,0.27548549034962505
 B: bets weak hands,default prior,12,9,0.19438739754235831,0.7567108288051513
 B: bets weak hands,"told ""bluffs a lot""",12,9,0.16611900846396022,0.906144497035951
+C: bets strong + some weak,default prior,12,9,0.6072508779477431,0.3311566943056257
+C: bets strong + some weak,"told ""bluffs a lot""",12,9,0.5525206214769194,0.4524027630987855
 A: bets strong hands,default prior,16,9,0.725092764792299,0.08768475711634478
 A: bets strong hands,"told ""bluffs a lot""",16,9,0.6645236687437487,0.22617625359338822
 B: bets weak hands,default prior,16,9,0.15878800553521663,0.7971706355831972
 B: bets weak hands,"told ""bluffs a lot""",16,9,0.14032984542209348,0.922505214884135
+C: bets strong + some weak,default prior,16,9,0.6102904313694086,0.33146417819818025
+C: bets strong + some weak,"told ""bluffs a lot""",16,9,0.5665302430332143,0.4291481653254133

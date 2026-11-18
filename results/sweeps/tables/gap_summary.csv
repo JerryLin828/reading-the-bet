@@ -1,0 +1,161 @@
+sweep,setting,n_hands,model,gap_mean,gap_lo,gap_hi,bluff_gap_mean
+S1 cutoffs,0.25 / 0.75,4,full Bayesian,0.2293,0.2293,0.2293,0.383
+S1 cutoffs,0.25 / 0.75,4,fixed style,0.0,0.0,0.0,0.0
+S1 cutoffs,0.25 / 0.75,4,frequency heuristic,-0.0,-0.0,0.0,0.0
+S1 cutoffs,0.25 / 0.75,4,forgetting,0.1867,0.18,0.1912,0.3228
+S1 cutoffs,0.25 / 0.75,12,full Bayesian,0.3977,0.3977,0.3977,0.6456
+S1 cutoffs,0.25 / 0.75,12,fixed style,0.0,0.0,0.0,0.0
+S1 cutoffs,0.25 / 0.75,12,frequency heuristic,0.0,-0.0,0.0,-0.0
+S1 cutoffs,0.25 / 0.75,12,forgetting,0.2519,0.239,0.2623,0.4139
+S1 cutoffs,0.30 / 0.70,4,full Bayesian,0.2845,0.2845,0.2845,0.3857
+S1 cutoffs,0.30 / 0.70,4,fixed style,0.0,0.0,0.0,0.0
+S1 cutoffs,0.30 / 0.70,4,frequency heuristic,0.0,0.0,0.0,0.0
+S1 cutoffs,0.30 / 0.70,4,forgetting,0.2308,0.2247,0.2367,0.3167
+S1 cutoffs,0.30 / 0.70,12,full Bayesian,0.487,0.487,0.487,0.6473
+S1 cutoffs,0.30 / 0.70,12,fixed style,0.0,0.0,0.0,0.0
+S1 cutoffs,0.30 / 0.70,12,frequency heuristic,-0.0,-0.0,0.0,0.0
+S1 cutoffs,0.30 / 0.70,12,forgetting,0.3111,0.2848,0.3207,0.42
+S1 cutoffs,0.33 / 0.67 (baseline),4,full Bayesian,0.3036,0.3036,0.3036,0.3872
+S1 cutoffs,0.33 / 0.67 (baseline),4,fixed style,0.0,0.0,0.0,0.0
+S1 cutoffs,0.33 / 0.67 (baseline),4,frequency heuristic,0.0,0.0,0.0,0.0
+S1 cutoffs,0.33 / 0.67 (baseline),4,forgetting,0.2447,0.2419,0.25,0.3144
+S1 cutoffs,0.33 / 0.67 (baseline),12,full Bayesian,0.5209,0.5209,0.5209,0.6484
+S1 cutoffs,0.33 / 0.67 (baseline),12,fixed style,0.0,0.0,0.0,0.0
+S1 cutoffs,0.33 / 0.67 (baseline),12,frequency heuristic,-0.0,-0.0,0.0,0.0
+S1 cutoffs,0.33 / 0.67 (baseline),12,forgetting,0.3384,0.3271,0.3459,0.4224
+S1 cutoffs,0.40 / 0.60,4,full Bayesian,0.3357,0.3357,0.3357,0.3898
+S1 cutoffs,0.40 / 0.60,4,fixed style,0.0,0.0,0.0,0.0
+S1 cutoffs,0.40 / 0.60,4,frequency heuristic,0.0,-0.0,0.0,-0.0
+S1 cutoffs,0.40 / 0.60,4,forgetting,0.2695,0.2618,0.2773,0.3159
+S1 cutoffs,0.40 / 0.60,12,full Bayesian,0.5694,0.5694,0.5694,0.6497
+S1 cutoffs,0.40 / 0.60,12,fixed style,0.0,0.0,0.0,0.0
+S1 cutoffs,0.40 / 0.60,12,frequency heuristic,0.0,-0.0,0.0,0.0
+S1 cutoffs,0.40 / 0.60,12,forgetting,0.3575,0.3452,0.3751,0.4288
+S2 prior,"uniform Beta(1,1)",4,full Bayesian,0.5381,0.5381,0.5381,0.673
+S2 prior,"uniform Beta(1,1)",4,fixed style,0.0,0.0,0.0,0.0
+S2 prior,"uniform Beta(1,1)",4,frequency heuristic,0.0,-0.0,0.0,0.0
+S2 prior,"uniform Beta(1,1)",4,forgetting,0.4879,0.471,0.5023,0.59
+S2 prior,"uniform Beta(1,1)",12,full Bayesian,0.6585,0.6585,0.6585,0.8552
+S2 prior,"uniform Beta(1,1)",12,fixed style,0.0,0.0,0.0,0.0
+S2 prior,"uniform Beta(1,1)",12,frequency heuristic,0.0,-0.0,0.0,-0.0
+S2 prior,"uniform Beta(1,1)",12,forgetting,0.555,0.5176,0.5757,0.693
+S2 prior,weak (concentration 3.5),4,full Bayesian,0.4352,0.4352,0.4352,0.5643
+S2 prior,weak (concentration 3.5),4,fixed style,0.0,0.0,0.0,0.0
+S2 prior,weak (concentration 3.5),4,frequency heuristic,0.0,0.0,0.0,0.0
+S2 prior,weak (concentration 3.5),4,forgetting,0.3731,0.3591,0.3844,0.4943
+S2 prior,weak (concentration 3.5),12,full Bayesian,0.611,0.611,0.611,0.7849
+S2 prior,weak (concentration 3.5),12,fixed style,0.0,0.0,0.0,0.0
+S2 prior,weak (concentration 3.5),12,frequency heuristic,0.0,0.0,0.0,0.0
+S2 prior,weak (concentration 3.5),12,forgetting,0.4616,0.4376,0.4724,0.5914
+S2 prior,baseline (concentration 7),4,full Bayesian,0.3036,0.3036,0.3036,0.3872
+S2 prior,baseline (concentration 7),4,fixed style,0.0,0.0,0.0,0.0
+S2 prior,baseline (concentration 7),4,frequency heuristic,-0.0,-0.0,0.0,0.0
+S2 prior,baseline (concentration 7),4,forgetting,0.2431,0.2395,0.2502,0.3091
+S2 prior,baseline (concentration 7),12,full Bayesian,0.5209,0.5209,0.5209,0.6484
+S2 prior,baseline (concentration 7),12,fixed style,0.0,0.0,0.0,0.0
+S2 prior,baseline (concentration 7),12,frequency heuristic,-0.0,-0.0,0.0,-0.0
+S2 prior,baseline (concentration 7),12,forgetting,0.3296,0.3167,0.3394,0.4177
+S2 prior,strong (concentration 14),4,full Bayesian,0.1844,0.1844,0.1844,0.2328
+S2 prior,strong (concentration 14),4,fixed style,0.0,0.0,0.0,0.0
+S2 prior,strong (concentration 14),4,frequency heuristic,0.0,-0.0,0.0,0.0
+S2 prior,strong (concentration 14),4,forgetting,0.1438,0.1378,0.1488,0.1863
+S2 prior,strong (concentration 14),12,full Bayesian,0.3905,0.3905,0.3905,0.4729
+S2 prior,strong (concentration 14),12,fixed style,0.0,0.0,0.0,0.0
+S2 prior,strong (concentration 14),12,frequency heuristic,0.0,0.0,0.0,-0.0
+S2 prior,strong (concentration 14),12,forgetting,0.2065,0.2016,0.2109,0.2611
+S2 prior,very strong (concentration 35),4,full Bayesian,0.0835,0.0835,0.0835,0.1052
+S2 prior,very strong (concentration 35),4,fixed style,0.0,0.0,0.0,0.0
+S2 prior,very strong (concentration 35),4,frequency heuristic,0.0,0.0,0.0,0.0
+S2 prior,very strong (concentration 35),4,forgetting,0.0619,0.0588,0.0658,0.077
+S2 prior,very strong (concentration 35),12,full Bayesian,0.2154,0.2154,0.2154,0.2603
+S2 prior,very strong (concentration 35),12,fixed style,0.0,0.0,0.0,0.0
+S2 prior,very strong (concentration 35),12,frequency heuristic,0.0,-0.0,0.0,-0.0
+S2 prior,very strong (concentration 35),12,forgetting,0.0963,0.0914,0.102,0.1231
+S2 prior,bluff-heavy mean (b 0.5),4,full Bayesian,0.2841,0.2841,0.2841,0.3696
+S2 prior,bluff-heavy mean (b 0.5),4,fixed style,0.0,0.0,0.0,0.0
+S2 prior,bluff-heavy mean (b 0.5),4,frequency heuristic,-0.0,-0.0,0.0,-0.0
+S2 prior,bluff-heavy mean (b 0.5),4,forgetting,0.2304,0.2228,0.2375,0.3107
+S2 prior,bluff-heavy mean (b 0.5),12,full Bayesian,0.498,0.498,0.498,0.6362
+S2 prior,bluff-heavy mean (b 0.5),12,fixed style,0.0,0.0,0.0,0.0
+S2 prior,bluff-heavy mean (b 0.5),12,frequency heuristic,0.0,-0.0,0.0,-0.0
+S2 prior,bluff-heavy mean (b 0.5),12,forgetting,0.3075,0.2858,0.3352,0.3903
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",8,full Bayesian,0.4453,0.4453,0.4453,0.5541
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",8,fixed style,0.0,0.0,0.0,0.0
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",8,frequency heuristic,-0.0,-0.0,0.0,0.0
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",8,forgetting,0.309,0.3029,0.3159,0.4078
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",16,full Bayesian,0.5663,0.5663,0.5663,0.7095
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",16,fixed style,0.0,0.0,0.0,0.0
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",16,frequency heuristic,-0.0,-0.0,0.0,0.0
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",16,forgetting,0.3353,0.3155,0.3532,0.4279
+S3 opponent B,"100% of bets are bluffs, checks weak",8,full Bayesian,0.1754,0.1754,0.1754,0.3095
+S3 opponent B,"100% of bets are bluffs, checks weak",8,fixed style,0.0,0.0,0.0,0.0
+S3 opponent B,"100% of bets are bluffs, checks weak",8,frequency heuristic,0.0,0.0,0.0,0.0
+S3 opponent B,"100% of bets are bluffs, checks weak",8,forgetting,0.1346,0.1086,0.1741,0.2351
+S3 opponent B,"100% of bets are bluffs, checks weak",16,full Bayesian,0.2123,0.2123,0.2123,0.3831
+S3 opponent B,"100% of bets are bluffs, checks weak",16,fixed style,0.0,0.0,0.0,0.0
+S3 opponent B,"100% of bets are bluffs, checks weak",16,frequency heuristic,0.0,0.0,0.0,0.0
+S3 opponent B,"100% of bets are bluffs, checks weak",16,forgetting,0.1432,0.0904,0.1819,0.2516
+S3 opponent B,"75% of bets are bluffs, checks weak",8,full Bayesian,0.135,0.135,0.135,0.2556
+S3 opponent B,"75% of bets are bluffs, checks weak",8,fixed style,0.0,0.0,0.0,0.0
+S3 opponent B,"75% of bets are bluffs, checks weak",8,frequency heuristic,0.0,-0.0,0.0,0.0
+S3 opponent B,"75% of bets are bluffs, checks weak",8,forgetting,0.0909,0.051,0.1424,0.1637
+S3 opponent B,"75% of bets are bluffs, checks weak",16,full Bayesian,0.1595,0.1595,0.1595,0.3214
+S3 opponent B,"75% of bets are bluffs, checks weak",16,fixed style,0.0,0.0,0.0,0.0
+S3 opponent B,"75% of bets are bluffs, checks weak",16,frequency heuristic,0.0,-0.0,0.0,-0.0
+S3 opponent B,"75% of bets are bluffs, checks weak",16,forgetting,0.095,0.027,0.1578,0.1681
+S3 opponent B,"50% of bets are bluffs, checks weak",8,full Bayesian,0.0959,0.0959,0.0959,0.1901
+S3 opponent B,"50% of bets are bluffs, checks weak",8,fixed style,0.0,0.0,0.0,0.0
+S3 opponent B,"50% of bets are bluffs, checks weak",8,frequency heuristic,0.0,0.0,0.0,0.0
+S3 opponent B,"50% of bets are bluffs, checks weak",8,forgetting,0.0678,0.0408,0.1053,0.1254
+S3 opponent B,"50% of bets are bluffs, checks weak",16,full Bayesian,0.1148,0.1148,0.1148,0.2438
+S3 opponent B,"50% of bets are bluffs, checks weak",16,fixed style,0.0,0.0,0.0,0.0
+S3 opponent B,"50% of bets are bluffs, checks weak",16,frequency heuristic,0.0,0.0,0.0,0.0
+S3 opponent B,"50% of bets are bluffs, checks weak",16,forgetting,0.0874,0.0189,0.1536,0.1694
+S3 opponent B,"25% of bets are bluffs, checks weak",8,full Bayesian,0.0526,0.0526,0.0526,0.1082
+S3 opponent B,"25% of bets are bluffs, checks weak",8,fixed style,0.0,0.0,0.0,0.0
+S3 opponent B,"25% of bets are bluffs, checks weak",8,frequency heuristic,-0.0,-0.0,0.0,0.0
+S3 opponent B,"25% of bets are bluffs, checks weak",8,forgetting,0.0324,0.0113,0.0581,0.063
+S3 opponent B,"25% of bets are bluffs, checks weak",16,full Bayesian,0.0643,0.0643,0.0643,0.1423
+S3 opponent B,"25% of bets are bluffs, checks weak",16,fixed style,0.0,0.0,0.0,0.0
+S3 opponent B,"25% of bets are bluffs, checks weak",16,frequency heuristic,0.0,0.0,0.0,0.0
+S3 opponent B,"25% of bets are bluffs, checks weak",16,forgetting,0.0414,0.0063,0.0752,0.0833
+S4 test hands,0.30-0.50,4,full Bayesian,0.3235,0.3235,0.3235,0.3868
+S4 test hands,0.30-0.50,4,fixed style,0.0,0.0,0.0,0.0
+S4 test hands,0.30-0.50,4,frequency heuristic,0.0,0.0,0.0,0.0
+S4 test hands,0.30-0.50,4,forgetting,0.26,0.254,0.2659,0.3203
+S4 test hands,0.30-0.50,12,full Bayesian,0.5685,0.5685,0.5685,0.6482
+S4 test hands,0.30-0.50,12,fixed style,0.0,0.0,0.0,0.0
+S4 test hands,0.30-0.50,12,frequency heuristic,0.0,0.0,0.0,0.0
+S4 test hands,0.30-0.50,12,forgetting,0.3599,0.3486,0.3687,0.4317
+S4 test hands,0.45-0.65,4,full Bayesian,0.3373,0.3373,0.3373,0.3872
+S4 test hands,0.45-0.65,4,fixed style,0.0,0.0,0.0,0.0
+S4 test hands,0.45-0.65,4,frequency heuristic,0.0,0.0,0.0,-0.0
+S4 test hands,0.45-0.65,4,forgetting,0.2724,0.2656,0.2779,0.3134
+S4 test hands,0.45-0.65,12,full Bayesian,0.5836,0.5836,0.5836,0.6484
+S4 test hands,0.45-0.65,12,fixed style,0.0,0.0,0.0,0.0
+S4 test hands,0.45-0.65,12,frequency heuristic,0.0,0.0,0.0,0.0
+S4 test hands,0.45-0.65,12,forgetting,0.3652,0.3398,0.3811,0.4315
+S4 test hands,0.40-0.75 (baseline),4,full Bayesian,0.3036,0.3036,0.3036,0.3872
+S4 test hands,0.40-0.75 (baseline),4,fixed style,0.0,0.0,0.0,0.0
+S4 test hands,0.40-0.75 (baseline),4,frequency heuristic,0.0,-0.0,0.0,0.0
+S4 test hands,0.40-0.75 (baseline),4,forgetting,0.2458,0.2396,0.2501,0.3175
+S4 test hands,0.40-0.75 (baseline),12,full Bayesian,0.5209,0.5209,0.5209,0.6484
+S4 test hands,0.40-0.75 (baseline),12,fixed style,0.0,0.0,0.0,0.0
+S4 test hands,0.40-0.75 (baseline),12,frequency heuristic,0.0,-0.0,0.0,0.0
+S4 test hands,0.40-0.75 (baseline),12,forgetting,0.3318,0.3058,0.347,0.4265
+S4 test hands,0.60-0.80,4,full Bayesian,0.2419,0.2419,0.2419,0.387
+S4 test hands,0.60-0.80,4,fixed style,0.0,0.0,0.0,0.0
+S4 test hands,0.60-0.80,4,frequency heuristic,-0.0,-0.0,0.0,0.0
+S4 test hands,0.60-0.80,4,forgetting,0.1957,0.1907,0.1999,0.3136
+S4 test hands,0.60-0.80,12,full Bayesian,0.411,0.411,0.411,0.6481
+S4 test hands,0.60-0.80,12,fixed style,0.0,0.0,0.0,0.0
+S4 test hands,0.60-0.80,12,frequency heuristic,0.0,-0.0,0.0,0.0
+S4 test hands,0.60-0.80,12,forgetting,0.2611,0.2524,0.2728,0.3958
+S6 grid,20 x 20 (baseline),12,full Bayesian,0.5209,0.5209,0.5209,0.6484
+S6 grid,20 x 20 (baseline),12,fixed style,0.0,0.0,0.0,0.0
+S6 grid,20 x 20 (baseline),12,frequency heuristic,0.0,-0.0,0.0,-0.0
+S6 grid,20 x 20 (baseline),12,forgetting,0.3291,0.3131,0.3464,0.4225
+S6 grid,40 x 40,12,full Bayesian,0.5199,0.5199,0.5199,0.6464
+S6 grid,40 x 40,12,fixed style,0.0,0.0,0.0,0.0
+S6 grid,40 x 40,12,frequency heuristic,-0.0,-0.0,0.0,0.0
+S6 grid,40 x 40,12,forgetting,0.3284,0.3124,0.3456,0.4213

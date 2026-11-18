@@ -3,8 +3,8 @@
 Each scenario shows one opponent: optionally a cover story, a history of shown
 hands against another player, then a test hand where the opponent bets both
 rounds against the participant's cards. Part 1 varies the cover story with no
-history; Part 2 crosses history length x betting frequency x what the shown
-bets turned out to be.
+history; Part 2 crosses history length x betting frequency x opponent (A, B or
+C; see stimuli.OPPONENTS).
 
 For each Part 2 condition several random card draws are tried and the one where
 the models disagree most is kept, so each trial is as informative as possible.
@@ -27,7 +27,7 @@ from .game import BET, CALL, Deal, State
 from .inference import LOSE, Prior, TestHand
 from .models import ALL_MODELS, CardBlind, FixedStyle, Forgetting, FullBayes
 from .opponent import PastHand, Style, bucket
-from .stimuli import controlled_history, sample_test_hands
+from .stimuli import opponent_history, sample_test_hands
 from .strength import get_tables
 
 DEFAULT_PRIOR = Prior()
@@ -40,9 +40,12 @@ COVER_STORIES = {
 TRUE_STYLE = {
     "bets were strong": Style(0.15, 0.85),
     "bets were weak": Style(0.85, 0.15),
+    "bets were mixed": Style(0.5, 0.9),  # C: bets every strong hand, bluffs some weak ones
     "none": Style(2 / 7, 5 / 7),
     "bluffs a lot": Style(0.7, 0.7),
 }
+# Part 2 opponents (see stimuli.OPPONENTS): A honest, B bluffs and slow-plays, C realistic bluffer.
+SHOWN = {"A": "bets were strong", "B": "bets were weak", "C": "bets were mixed"}
 OPPONENT_NAMES = ["Fox", "Owl", "Otter", "Heron", "Badger", "Lynx", "Raven", "Hare", "Wolf", "Crane",
                   "Marten", "Stoat", "Bison", "Gecko", "Ibis", "Koala"]
 
@@ -165,7 +168,7 @@ def comprehension_items(rng: np.random.Generator, n: int = 4) -> list[dict]:
 def build_version(cfg: StimulusConfig, version: int) -> dict:
     rng = np.random.default_rng([cfg.seed, 8, version])
     n_part1 = len(COVER_STORIES) * cfg.part1_hands_per_story
-    n_part2 = len(cfg.part2_lengths) * 4 * cfg.part2_replicates
+    n_part2 = len(cfg.part2_lengths) * 2 * len(SHOWN) * cfg.part2_replicates
     tests = sample_test_hands(rng, n_part1 + n_part2, cfg.test_strength)
     names = list(rng.permutation(OPPONENT_NAMES))
     scenarios = []
@@ -180,15 +183,15 @@ def build_version(cfg: StimulusConfig, version: int) -> dict:
 
     for n in cfg.part2_lengths:
         for freq_name, frac in (("low", 1 / 3), ("high", 2 / 3)):
-            for shown, bets_strong in (("bets were strong", True), ("bets were weak", False)):
+            for kind, shown in SHOWN.items():
                 for _ in range(cfg.part2_replicates):
                     test = tests[i]
-                    candidates = [controlled_history(rng, n, round(frac * n), bets_strong)
+                    candidates = [opponent_history(rng, kind, n, round(frac * n))
                                   for _ in range(cfg.candidates_per_condition)]
                     history = max(candidates, key=lambda h: _spread(h, test, DEFAULT_PRIOR))
                     scenarios.append(build_scenario(
                         f"v{version}-p2-{i:02d}", 2,
-                        {"n_hands": n, "bet_frequency": freq_name, "shown_hands": shown},
+                        {"n_hands": n, "bet_frequency": freq_name, "opponent": kind, "shown_hands": shown},
                         history, test, DEFAULT_PRIOR, None, TRUE_STYLE[shown],
                         names[i % len(names)], rng))
                     i += 1

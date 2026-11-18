@@ -25,16 +25,19 @@ npx webppl webppl/hello.wppl                      # WebPPL smoke test
 ```
 
 ```bash
+.venv/bin/python scripts/run_sweeps.py               # robustness sweeps S1-S6 (~25 s) -> results/sweeps/
 .venv/bin/python scripts/make_stimuli.py             # experiment scenarios -> stimuli/
 ```
 
-`stimuli/version_<k>.json` holds one counterbalanced set of 12 scenarios (4 cover-story trials, 8 history trials) plus "which hand wins?" comprehension items. Each scenario has what the participant sees (`cover_story`, `history`, `test`), every model's predictions, and a hidden `answer` for scoring. **Never show `answer` before the participant responds.** `stimuli/summary.csv` lists all scenarios in one table.
+**`results/FINDINGS.md`** records the main findings, the robustness sweeps, every hand-set setting with its source, and the decision log of how the design was settled.
+
+`stimuli/version_<k>.json` holds one counterbalanced set of 16 scenarios (4 cover-story trials, 12 history trials against opponents A, B and C) plus "which hand wins?" comprehension items. Each scenario has what the participant sees (`cover_story`, `history`, `test`), every model's predictions, and a hidden `answer` for scoring. **Never show `answer` before the participant responds.** `stimuli/summary.csv` lists all scenarios in one table.
 
 `results/full/` holds `tables/e1-e4.csv`, `figures/fig_e1-e4*.png`, and `metrics.json` (config, seed, git commit, key numbers). Re-running with the same seed gives identical output.
 
 | Experiment | Question |
 |---|---|
-| E1 explaining away | Opponents A and B bet equally often, but A's shown bets came with strong hands and B's with weak ones. How does each model read their next bet? |
+| E1 explaining away | Opponents A, B and C bet equally often but bet different hands (A strong, B weak, C strong plus some bluffs). How does each model read their next bet? |
 | E2 learning | How fast does each model's estimate of the bluffing tendency approach the truth, for simulated tight, balanced and loose opponents? |
 | E3 prior | How long does a cover story ("this player bluffs a lot") keep affecting the full Bayesian model's judgment? |
 | E4 conditions | For the planned study conditions, where do the four models disagree most? |
@@ -52,6 +55,7 @@ npx webppl webppl/hello.wppl                      # WebPPL smoke test
 | `src/bluff/models.py` | The four candidate models (full Bayesian, fixed style, frequency heuristic, forgetting) with a shared prediction format |
 | `src/bluff/stimuli.py` | Controlled histories and test hands |
 | `src/bluff/experiments.py` | Seeded simulation experiments E1-E4 |
+| `src/bluff/sweeps.py` | Robustness sweeps (cutoffs, priors, opponent B, test hands, style grid, grid resolution) |
 | `src/bluff/scenarios.py` | Experiment scenarios: picks histories where the models disagree most, attaches predictions |
 | `src/bluff/wppl.py` | Runs the WebPPL model from Python |
 | `webppl/opponent_model.wppl` | The same Bayesian model in WebPPL (cross-checked against Python in the tests) |

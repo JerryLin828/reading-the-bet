@@ -25,7 +25,7 @@ def test_describe():
 
 def test_scenario_counts_and_parts(version):
     parts = [s["part"] for s in version["scenarios"]]
-    assert parts.count(1) == 4 and parts.count(2) == 4
+    assert parts.count(1) == 4 and parts.count(2) == 6  # 2 frequencies x opponents A, B, C
 
 
 def test_reproducible_and_json_serializable(version):

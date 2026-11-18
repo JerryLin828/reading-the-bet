@@ -14,7 +14,8 @@ from pathlib import Path
 
 import numpy as np
 
-from .inference import GRID, Posterior, Prior, TestHand, hand_groups, history_counts
+from . import inference as _inf
+from .inference import Posterior, Prior, TestHand, hand_groups, history_counts
 from .opponent import PastHand
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -23,7 +24,7 @@ MODEL = ROOT / "webppl" / "opponent_model.wppl"
 
 def model_inputs(history: list[PastHand], test: TestHand | None, prior: Prior) -> dict:
     return {
-        "grid": GRID.tolist(),
+        "grid": _inf.GRID.tolist(),
         "prior": {"b": list(prior.b), "v": list(prior.v)},
         "counts": history_counts(history).tolist(),
         "groups": [asdict(g) for g in hand_groups(test)] if test else [],
@@ -50,5 +51,5 @@ def infer_webppl(history: list[PastHand], test: TestHand | None, prior: Prior = 
         v_marginal=np.array(out["v"]),
         hand_class=np.array(out.get("hand_class", nan3)),
         outcome=np.array(out.get("outcome", nan3)),
-        joint_theta=np.full((len(GRID), len(GRID)), np.nan),
+        joint_theta=np.full((len(_inf.GRID), len(_inf.GRID)), np.nan),
     )

@@ -70,22 +70,27 @@ def plot_e1(rows, path: Path):
     fig, axes = plt.subplots(1, len(ALL_MODELS), figsize=(12, 3.4), sharey=True)
     for ax, model in zip(axes, ALL_MODELS):
         ends = []
-        for color, h in zip(SERIES[:2], histories):
+        for color, h in zip(SERIES[:3], histories):
             xs = sorted({k[2] for k in stats if k[0] == model.name and k[1] == h})
             m, lo, hi = (np.array([stats[(model.name, h, x)][i] for x in xs]) for i in range(3))
             ax.fill_between(xs, lo, hi, color=color, alpha=0.15, lw=0)
             ax.plot(xs, m, color=color, lw=2, label=h)
             ends.append((xs[-1], m[-1], h.split(":")[0], color))
-        if abs(ends[0][1] - ends[1][1]) < 0.03:  # lines coincide: one label
-            end_label(ax, ends[1][0], ends[1][1], "A = B", ends[1][3])
-        else:
-            for e in ends:
-                end_label(ax, *e)
+        # Lines that end within 0.03 of each other share one label ("A = B = C").
+        groups: list[list[tuple]] = []
+        for e in sorted(ends, key=lambda e: e[1]):
+            if groups and abs(groups[-1][-1][1] - e[1]) < 0.03:
+                groups[-1].append(e)
+            else:
+                groups.append([e])
+        for g in groups:
+            name = " = ".join(sorted(e[2] for e in g))
+            end_label(ax, g[-1][0], np.mean([e[1] for e in g]), name, g[-1][3])
         ax.set_title(model.name)
         ax.set_xlabel("hands of history")
     axes[0].set_ylabel("P(observer's hand loses)")
     axes[1].legend(loc="lower center", fontsize=8)  # the fixed-style panel has room
-    fig.suptitle("E1. Same betting rate, different shown cards: only learners that use the cards tell A from B",
+    fig.suptitle("E1. Same betting rate, different shown cards: only learners that use the cards tell A, B and C apart",
                  fontsize=10, x=0.01, ha="left")
     fig.text(0.01, -0.02, "Opponent bets both rounds of the test hand. Line: mean over 12 test hands; "
              "band: 2.5-97.5 percentile over independent card draws.", fontsize=8, color=INK_2)
@@ -125,7 +130,7 @@ def plot_e3(rows, path: Path):
     stats = summarize(rows, ["history", "prior", "n_hands"], "p_lose")
     histories = sorted({r["history"] for r in rows})
     priors = ["default prior", 'told "bluffs a lot"']
-    fig, axes = plt.subplots(1, 2, figsize=(8, 3.4), sharey=True)
+    fig, axes = plt.subplots(1, len(histories), figsize=(4 * len(histories), 3.4), sharey=True)
     for ax, h in zip(axes, histories):
         for color, p in zip(SERIES[:2], priors):
             xs = sorted({k[2] for k in stats if k[0] == h and k[1] == p})
@@ -145,8 +150,9 @@ def plot_e3(rows, path: Path):
 
 
 def plot_e4(rows, path: Path):
-    fig, ax = plt.subplots(figsize=(8, 4.2))
-    labels = [f"{r['n_hands']} hands, {r['bet_frequency']} betting, {r['shown_hands']}" for r in rows]
+    fig, ax = plt.subplots(figsize=(8, 5.6))
+    labels = [f"{r['n_hands']} hands, {r['bet_frequency']} betting, {r['opponent']}: {r['shown_hands']}"
+              for r in rows]
     y = np.arange(len(rows))[::-1]
     for i, model in enumerate(ALL_MODELS):
         xs = [r[f"p_lose[{model.name}]"] for r in rows]

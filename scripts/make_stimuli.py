@@ -35,11 +35,11 @@ def main():
         with open(out / f"version_{v}.json", "w") as f:
             json.dump(version, f, indent=1)
         for s in version["scenarios"]:
-            cond = {f"cond_{k}": "" for k in ("cover_story", "n_hands", "bet_frequency", "shown_hands")}
+            cond = {f"cond_{k}": "" for k in ("cover_story", "n_hands", "bet_frequency", "opponent", "shown_hands")}
             cond.update({f"cond_{k}": val for k, val in s["condition"].items()})
             rows.append({
                 "id": s["id"], "part": s["part"], **cond,
-                "opponent": s["opponent_name"], "n_history": len(s["history"]),
+                "opponent_name": s["opponent_name"], "n_history": len(s["history"]),
                 "own_hand": s["test"]["own_hand"], "own_strength": s["test"]["own_strength"],
                 **{f"p_lose[{m}]": p["outcome"][2] for m, p in s["predictions"].items()},
                 "model_spread_p_lose": s["model_spread_p_lose"],

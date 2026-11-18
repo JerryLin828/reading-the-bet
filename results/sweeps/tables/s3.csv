@@ -1,0 +1,401 @@
+sweep,setting,n_hands,stimulus_seed,model,p_lose_A,p_lose_B,gap,bluff_gap
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",8,0,full Bayesian,0.6990208714887509,0.2537178298583868,0.4453030416303641,0.5540782768628975
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",8,0,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",8,0,frequency heuristic,0.6036519772767002,0.6036519772767003,-1.1102230246251565e-16,0.0
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",8,0,forgetting,0.6722246993759834,0.3575256666309466,0.3146990327450368,0.39992677108582864
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",8,1,full Bayesian,0.6990208714887509,0.2537178298583868,0.4453030416303641,0.5540782768628975
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",8,1,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",8,1,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",8,1,forgetting,0.6679861286183986,0.3571115727644704,0.31087455585392815,0.38601920064769046
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",8,2,full Bayesian,0.6990208714887509,0.2537178298583868,0.4453030416303641,0.5540782768628975
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",8,2,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",8,2,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",8,2,forgetting,0.669222295302064,0.36279792501224023,0.3064243702898238,0.41649157230203704
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",8,3,full Bayesian,0.6990208714887509,0.2537178298583868,0.4453030416303641,0.5540782768628975
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",8,3,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",8,3,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",8,3,forgetting,0.6758734774525571,0.3640047124070278,0.3118687650455293,0.4375202210204949
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",8,4,full Bayesian,0.6990208714887509,0.2537178298583868,0.4453030416303641,0.5540782768628975
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",8,4,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",8,4,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",8,4,forgetting,0.6758734774525571,0.35965954007309175,0.31621393737946535,0.4214944543560659
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",8,5,full Bayesian,0.6990208714887509,0.2537178298583868,0.4453030416303641,0.5540782768628975
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",8,5,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",8,5,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",8,5,forgetting,0.669846056319597,0.3675331199478649,0.3023129363717321,0.4314382934179172
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",8,6,full Bayesian,0.6990208714887509,0.2537178298583868,0.4453030416303641,0.5540782768628975
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",8,6,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",8,6,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",8,6,forgetting,0.6675157327322339,0.3623721675136647,0.30514356521856917,0.41075397707868677
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",8,7,full Bayesian,0.6990208714887509,0.2537178298583868,0.4453030416303641,0.5540782768628975
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",8,7,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",8,7,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",8,7,forgetting,0.6668048597938264,0.35771629310942316,0.30908856668440327,0.38750333255708824
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",8,8,full Bayesian,0.6990208714887509,0.2537178298583868,0.4453030416303641,0.5540782768628975
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",8,8,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",8,8,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",8,8,forgetting,0.6651392694955621,0.35826962705103904,0.3068696424445231,0.3868273073811128
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",8,9,full Bayesian,0.6990208714887509,0.2537178298583868,0.4453030416303641,0.5540782768628975
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",8,9,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",8,9,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",8,9,forgetting,0.6666048928436367,0.36015028620848444,0.3064546066351522,0.3999157653531318
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",16,0,full Bayesian,0.725092764792299,0.15878800553521663,0.5663047592570823,0.7094858784668524
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",16,0,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",16,0,frequency heuristic,0.6092857085912226,0.6092857085912226,0.0,0.0
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",16,0,forgetting,0.6517896214931133,0.330481743857644,0.32130787763546925,0.3529022914691552
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",16,1,full Bayesian,0.725092764792299,0.15878800553521663,0.5663047592570823,0.7094858784668524
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",16,1,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",16,1,frequency heuristic,0.6092857085912226,0.6092857085912226,0.0,0.0
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",16,1,forgetting,0.6761805867997138,0.330812913137659,0.34536767366205484,0.36539104407705403
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",16,2,full Bayesian,0.725092764792299,0.15878800553521663,0.5663047592570823,0.7094858784668524
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",16,2,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",16,2,frequency heuristic,0.6092857085912226,0.6092857085912226,0.0,0.0
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",16,2,forgetting,0.6897941881777573,0.35276231999491786,0.3370318681828394,0.5157291127037563
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",16,3,full Bayesian,0.725092764792299,0.15878800553521663,0.5663047592570823,0.7094858784668524
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",16,3,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",16,3,frequency heuristic,0.6092857085912226,0.6092857085912226,0.0,0.0
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",16,3,forgetting,0.6690685836563541,0.329691591328838,0.3393769923275161,0.38409301356229575
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",16,4,full Bayesian,0.725092764792299,0.15878800553521663,0.5663047592570823,0.7094858784668524
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",16,4,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",16,4,frequency heuristic,0.6092857085912226,0.6092857085912226,0.0,5.551115123125783e-17
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",16,4,forgetting,0.6856372843425679,0.3301495360474624,0.3554877482951055,0.39738353562130874
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",16,5,full Bayesian,0.725092764792299,0.15878800553521663,0.5663047592570823,0.7094858784668524
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",16,5,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",16,5,frequency heuristic,0.6092857085912226,0.6092857085912226,0.0,0.0
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",16,5,forgetting,0.6881284868071389,0.3597362189900148,0.3283922678171241,0.5206544755908913
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",16,6,full Bayesian,0.725092764792299,0.15878800553521663,0.5663047592570823,0.7094858784668524
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",16,6,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",16,6,frequency heuristic,0.6092857085912226,0.6092857085912226,0.0,0.0
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",16,6,forgetting,0.6702009424334577,0.3442464431605801,0.3259544992728776,0.44889488661378274
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",16,7,full Bayesian,0.725092764792299,0.15878800553521663,0.5663047592570823,0.7094858784668524
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",16,7,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",16,7,frequency heuristic,0.6092857085912226,0.6092857085912226,0.0,-5.551115123125783e-17
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",16,7,forgetting,0.6714790625519682,0.35763809325341095,0.31384096929855726,0.4745465594840724
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",16,8,full Bayesian,0.725092764792299,0.15878800553521663,0.5663047592570823,0.7094858784668524
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",16,8,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",16,8,frequency heuristic,0.6092857085912226,0.6092857085912226,0.0,0.0
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",16,8,forgetting,0.6787998707885796,0.3352760839843089,0.3435237868042707,0.4455793264806106
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",16,9,full Bayesian,0.725092764792299,0.15878800553521663,0.5663047592570823,0.7094858784668524
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",16,9,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",16,9,frequency heuristic,0.6092857085912224,0.6092857085912226,-1.1102230246251565e-16,0.0
+S3 opponent B,"extreme: bets weak, checks strong (baseline)",16,9,forgetting,0.6718920978868629,0.32954327478398215,0.34234882310288073,0.37345856592139837
+S3 opponent B,"100% of bets are bluffs, checks weak",8,0,full Bayesian,0.6990208714887509,0.5235801068882205,0.17544076460053037,0.3095229467019949
+S3 opponent B,"100% of bets are bluffs, checks weak",8,0,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"100% of bets are bluffs, checks weak",8,0,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"100% of bets are bluffs, checks weak",8,0,forgetting,0.6737698042221479,0.567368554579541,0.10640124964260689,0.1798863678457621
+S3 opponent B,"100% of bets are bluffs, checks weak",8,1,full Bayesian,0.6990208714887509,0.5235801068882205,0.17544076460053037,0.3095229467019949
+S3 opponent B,"100% of bets are bluffs, checks weak",8,1,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"100% of bets are bluffs, checks weak",8,1,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"100% of bets are bluffs, checks weak",8,1,forgetting,0.67360946521288,0.5500818784729685,0.12352758673991149,0.2137700427250275
+S3 opponent B,"100% of bets are bluffs, checks weak",8,2,full Bayesian,0.6990208714887509,0.5235801068882205,0.17544076460053037,0.3095229467019949
+S3 opponent B,"100% of bets are bluffs, checks weak",8,2,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"100% of bets are bluffs, checks weak",8,2,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"100% of bets are bluffs, checks weak",8,2,forgetting,0.6642565755347962,0.5437957311506353,0.12046084438416094,0.20281403325032524
+S3 opponent B,"100% of bets are bluffs, checks weak",8,3,full Bayesian,0.6990208714887509,0.5235801068882205,0.17544076460053037,0.3095229467019949
+S3 opponent B,"100% of bets are bluffs, checks weak",8,3,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"100% of bets are bluffs, checks weak",8,3,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"100% of bets are bluffs, checks weak",8,3,forgetting,0.6776837551478373,0.49792634350127946,0.17975741164655784,0.334773228327338
+S3 opponent B,"100% of bets are bluffs, checks weak",8,4,full Bayesian,0.6990208714887509,0.5235801068882205,0.17544076460053037,0.3095229467019949
+S3 opponent B,"100% of bets are bluffs, checks weak",8,4,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"100% of bets are bluffs, checks weak",8,4,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"100% of bets are bluffs, checks weak",8,4,forgetting,0.6709258840770019,0.5162505224187253,0.15467536165827667,0.2769938972965713
+S3 opponent B,"100% of bets are bluffs, checks weak",8,5,full Bayesian,0.6990208714887509,0.5235801068882205,0.17544076460053037,0.3095229467019949
+S3 opponent B,"100% of bets are bluffs, checks weak",8,5,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"100% of bets are bluffs, checks weak",8,5,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"100% of bets are bluffs, checks weak",8,5,forgetting,0.6646685960535058,0.5338862717837536,0.13078232426975223,0.2241550336463746
+S3 opponent B,"100% of bets are bluffs, checks weak",8,6,full Bayesian,0.6990208714887509,0.5235801068882205,0.17544076460053037,0.3095229467019949
+S3 opponent B,"100% of bets are bluffs, checks weak",8,6,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"100% of bets are bluffs, checks weak",8,6,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"100% of bets are bluffs, checks weak",8,6,forgetting,0.6623795418140958,0.5127504068489271,0.1496291349651686,0.263131881443298
+S3 opponent B,"100% of bets are bluffs, checks weak",8,7,full Bayesian,0.6990208714887509,0.5235801068882205,0.17544076460053037,0.3095229467019949
+S3 opponent B,"100% of bets are bluffs, checks weak",8,7,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"100% of bets are bluffs, checks weak",8,7,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"100% of bets are bluffs, checks weak",8,7,forgetting,0.6675157327322339,0.5309694614136601,0.13654627131857378,0.23730650060593386
+S3 opponent B,"100% of bets are bluffs, checks weak",8,8,full Bayesian,0.6990208714887509,0.5235801068882205,0.17544076460053037,0.3095229467019949
+S3 opponent B,"100% of bets are bluffs, checks weak",8,8,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"100% of bets are bluffs, checks weak",8,8,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"100% of bets are bluffs, checks weak",8,8,forgetting,0.6781793038576867,0.5500818784729685,0.12809742538471813,0.22595999996784139
+S3 opponent B,"100% of bets are bluffs, checks weak",8,9,full Bayesian,0.6990208714887509,0.5235801068882205,0.17544076460053037,0.3095229467019949
+S3 opponent B,"100% of bets are bluffs, checks weak",8,9,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"100% of bets are bluffs, checks weak",8,9,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"100% of bets are bluffs, checks weak",8,9,forgetting,0.6600251959579776,0.5437957311506353,0.11622946480734231,0.19239289477591903
+S3 opponent B,"100% of bets are bluffs, checks weak",16,0,full Bayesian,0.725092764792299,0.5127885399199956,0.21230422487230338,0.3831208535355686
+S3 opponent B,"100% of bets are bluffs, checks weak",16,0,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"100% of bets are bluffs, checks weak",16,0,frequency heuristic,0.6092857085912226,0.6092857085912226,0.0,0.0
+S3 opponent B,"100% of bets are bluffs, checks weak",16,0,forgetting,0.6731604726919719,0.5605171030806535,0.11264336961131838,0.18597531698316708
+S3 opponent B,"100% of bets are bluffs, checks weak",16,1,full Bayesian,0.725092764792299,0.5127885399199956,0.21230422487230338,0.3831208535355686
+S3 opponent B,"100% of bets are bluffs, checks weak",16,1,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"100% of bets are bluffs, checks weak",16,1,frequency heuristic,0.6092857085912226,0.6092857085912226,0.0,0.0
+S3 opponent B,"100% of bets are bluffs, checks weak",16,1,forgetting,0.6865201526977535,0.602598460913062,0.08392169178469144,0.1397819823305724
+S3 opponent B,"100% of bets are bluffs, checks weak",16,2,full Bayesian,0.725092764792299,0.5127885399199956,0.21230422487230338,0.3831208535355686
+S3 opponent B,"100% of bets are bluffs, checks weak",16,2,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"100% of bets are bluffs, checks weak",16,2,frequency heuristic,0.6092857085912226,0.6092857085912226,0.0,-5.551115123125783e-17
+S3 opponent B,"100% of bets are bluffs, checks weak",16,2,forgetting,0.6776250418107691,0.5520426524860654,0.12558238932470367,0.21399583751847856
+S3 opponent B,"100% of bets are bluffs, checks weak",16,3,full Bayesian,0.725092764792299,0.5127885399199956,0.21230422487230338,0.3831208535355686
+S3 opponent B,"100% of bets are bluffs, checks weak",16,3,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"100% of bets are bluffs, checks weak",16,3,frequency heuristic,0.6092857085912226,0.6092857085912226,0.0,5.551115123125783e-17
+S3 opponent B,"100% of bets are bluffs, checks weak",16,3,forgetting,0.6690137793514287,0.5287675600356345,0.14024621931579417,0.24014685917387374
+S3 opponent B,"100% of bets are bluffs, checks weak",16,4,full Bayesian,0.725092764792299,0.5127885399199956,0.21230422487230338,0.3831208535355686
+S3 opponent B,"100% of bets are bluffs, checks weak",16,4,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"100% of bets are bluffs, checks weak",16,4,frequency heuristic,0.6092857085912226,0.6092857085912226,0.0,5.551115123125783e-17
+S3 opponent B,"100% of bets are bluffs, checks weak",16,4,forgetting,0.6743822376435257,0.517392012441711,0.15699022520181471,0.27739015919594534
+S3 opponent B,"100% of bets are bluffs, checks weak",16,5,full Bayesian,0.725092764792299,0.5127885399199956,0.21230422487230338,0.3831208535355686
+S3 opponent B,"100% of bets are bluffs, checks weak",16,5,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"100% of bets are bluffs, checks weak",16,5,frequency heuristic,0.6092857085912226,0.6092857085912226,0.0,0.0
+S3 opponent B,"100% of bets are bluffs, checks weak",16,5,forgetting,0.6795244891641863,0.5109173886386503,0.16860710052553596,0.30428039083103753
+S3 opponent B,"100% of bets are bluffs, checks weak",16,6,full Bayesian,0.725092764792299,0.5127885399199956,0.21230422487230338,0.3831208535355686
+S3 opponent B,"100% of bets are bluffs, checks weak",16,6,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"100% of bets are bluffs, checks weak",16,6,frequency heuristic,0.6092857085912226,0.6092857085912226,0.0,0.0
+S3 opponent B,"100% of bets are bluffs, checks weak",16,6,forgetting,0.6763328663620904,0.4955908907158535,0.18074197564623695,0.329917931543908
+S3 opponent B,"100% of bets are bluffs, checks weak",16,7,full Bayesian,0.725092764792299,0.5127885399199956,0.21230422487230338,0.3831208535355686
+S3 opponent B,"100% of bets are bluffs, checks weak",16,7,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"100% of bets are bluffs, checks weak",16,7,frequency heuristic,0.6092857085912226,0.6092857085912226,0.0,0.0
+S3 opponent B,"100% of bets are bluffs, checks weak",16,7,forgetting,0.6845183862710867,0.5022600994710572,0.18225828680002953,0.33629314082946904
+S3 opponent B,"100% of bets are bluffs, checks weak",16,8,full Bayesian,0.725092764792299,0.5127885399199956,0.21230422487230338,0.3831208535355686
+S3 opponent B,"100% of bets are bluffs, checks weak",16,8,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"100% of bets are bluffs, checks weak",16,8,frequency heuristic,0.6092857085912226,0.6092857085912226,0.0,0.0
+S3 opponent B,"100% of bets are bluffs, checks weak",16,8,forgetting,0.6749444863583975,0.5260864074061841,0.14885807895221348,0.26040001890933245
+S3 opponent B,"100% of bets are bluffs, checks weak",16,9,full Bayesian,0.725092764792299,0.5127885399199956,0.21230422487230338,0.3831208535355686
+S3 opponent B,"100% of bets are bluffs, checks weak",16,9,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"100% of bets are bluffs, checks weak",16,9,frequency heuristic,0.6092857085912226,0.6092857085912226,0.0,-5.551115123125783e-17
+S3 opponent B,"100% of bets are bluffs, checks weak",16,9,forgetting,0.6805445014513554,0.5486786053794169,0.13186589607193844,0.22821054554991974
+S3 opponent B,"75% of bets are bluffs, checks weak",8,0,full Bayesian,0.6990208714887509,0.5640082052574543,0.1350126662312966,0.2555842228451039
+S3 opponent B,"75% of bets are bluffs, checks weak",8,0,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"75% of bets are bluffs, checks weak",8,0,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"75% of bets are bluffs, checks weak",8,0,forgetting,0.669222295302064,0.5308712440916313,0.13835105121043267,0.25014215889341307
+S3 opponent B,"75% of bets are bluffs, checks weak",8,1,full Bayesian,0.6990208714887509,0.5640082052574543,0.1350126662312966,0.2555842228451039
+S3 opponent B,"75% of bets are bluffs, checks weak",8,1,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"75% of bets are bluffs, checks weak",8,1,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"75% of bets are bluffs, checks weak",8,1,forgetting,0.6690750091046538,0.5435551078126799,0.12551990129197388,0.24145104729475797
+S3 opponent B,"75% of bets are bluffs, checks weak",8,2,full Bayesian,0.6990208714887509,0.5640082052574543,0.1350126662312966,0.2555842228451039
+S3 opponent B,"75% of bets are bluffs, checks weak",8,2,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"75% of bets are bluffs, checks weak",8,2,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"75% of bets are bluffs, checks weak",8,2,forgetting,0.6707048551197579,0.5647167269373075,0.1059881281824504,0.18419306835629407
+S3 opponent B,"75% of bets are bluffs, checks weak",8,3,full Bayesian,0.6990208714887509,0.5640082052574543,0.1350126662312966,0.2555842228451039
+S3 opponent B,"75% of bets are bluffs, checks weak",8,3,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"75% of bets are bluffs, checks weak",8,3,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"75% of bets are bluffs, checks weak",8,3,forgetting,0.6709258840770019,0.6071920904480749,0.06373379362892706,0.1114143907689005
+S3 opponent B,"75% of bets are bluffs, checks weak",8,4,full Bayesian,0.6990208714887509,0.5640082052574543,0.1350126662312966,0.2555842228451039
+S3 opponent B,"75% of bets are bluffs, checks weak",8,4,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"75% of bets are bluffs, checks weak",8,4,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"75% of bets are bluffs, checks weak",8,4,forgetting,0.6651411863675665,0.582299514782644,0.0828416715849225,0.15440350769046915
+S3 opponent B,"75% of bets are bluffs, checks weak",8,5,full Bayesian,0.6990208714887509,0.5640082052574543,0.1350126662312966,0.2555842228451039
+S3 opponent B,"75% of bets are bluffs, checks weak",8,5,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"75% of bets are bluffs, checks weak",8,5,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"75% of bets are bluffs, checks weak",8,5,forgetting,0.6602146930573588,0.6102930927923137,0.04992160026504511,0.08517587756402975
+S3 opponent B,"75% of bets are bluffs, checks weak",8,6,full Bayesian,0.6990208714887509,0.5640082052574543,0.1350126662312966,0.2555842228451039
+S3 opponent B,"75% of bets are bluffs, checks weak",8,6,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"75% of bets are bluffs, checks weak",8,6,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"75% of bets are bluffs, checks weak",8,6,forgetting,0.6680835620086677,0.5846303352493436,0.0834532267593241,0.15277658641061725
+S3 opponent B,"75% of bets are bluffs, checks weak",8,7,full Bayesian,0.6990208714887509,0.5640082052574543,0.1350126662312966,0.2555842228451039
+S3 opponent B,"75% of bets are bluffs, checks weak",8,7,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"75% of bets are bluffs, checks weak",8,7,frequency heuristic,0.6036519772767003,0.6036519772767004,-1.1102230246251565e-16,0.0
+S3 opponent B,"75% of bets are bluffs, checks weak",8,7,forgetting,0.6621004029909919,0.6074567230482874,0.05464367994270458,0.08617873115440769
+S3 opponent B,"75% of bets are bluffs, checks weak",8,8,full Bayesian,0.6990208714887509,0.5640082052574543,0.1350126662312966,0.2555842228451039
+S3 opponent B,"75% of bets are bluffs, checks weak",8,8,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"75% of bets are bluffs, checks weak",8,8,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"75% of bets are bluffs, checks weak",8,8,forgetting,0.6669640287306144,0.6061235406915514,0.060840488039063056,0.09517716800281997
+S3 opponent B,"75% of bets are bluffs, checks weak",8,9,full Bayesian,0.6990208714887509,0.5640082052574543,0.1350126662312966,0.2555842228451039
+S3 opponent B,"75% of bets are bluffs, checks weak",8,9,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"75% of bets are bluffs, checks weak",8,9,frequency heuristic,0.6036519772767004,0.6036519772767003,1.1102230246251565e-16,0.0
+S3 opponent B,"75% of bets are bluffs, checks weak",8,9,forgetting,0.6774710968529575,0.5339306100822544,0.14354048677070308,0.27562573199271445
+S3 opponent B,"75% of bets are bluffs, checks weak",16,0,full Bayesian,0.725092764792299,0.565580477863065,0.15951228692923403,0.32136869098749166
+S3 opponent B,"75% of bets are bluffs, checks weak",16,0,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"75% of bets are bluffs, checks weak",16,0,frequency heuristic,0.6092857085912224,0.6092857085912226,-1.1102230246251565e-16,-1.1102230246251565e-16
+S3 opponent B,"75% of bets are bluffs, checks weak",16,0,forgetting,0.6812921275664389,0.5602893987145822,0.1210027288518567,0.22619997000378939
+S3 opponent B,"75% of bets are bluffs, checks weak",16,1,full Bayesian,0.725092764792299,0.565580477863065,0.15951228692923403,0.32136869098749166
+S3 opponent B,"75% of bets are bluffs, checks weak",16,1,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"75% of bets are bluffs, checks weak",16,1,frequency heuristic,0.6092857085912226,0.6092857085912224,1.1102230246251565e-16,0.0
+S3 opponent B,"75% of bets are bluffs, checks weak",16,1,forgetting,0.6784693753524401,0.515897715591505,0.16257165976093513,0.2957833582919551
+S3 opponent B,"75% of bets are bluffs, checks weak",16,2,full Bayesian,0.725092764792299,0.565580477863065,0.15951228692923403,0.32136869098749166
+S3 opponent B,"75% of bets are bluffs, checks weak",16,2,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"75% of bets are bluffs, checks weak",16,2,frequency heuristic,0.6092857085912226,0.6092857085912226,0.0,0.0
+S3 opponent B,"75% of bets are bluffs, checks weak",16,2,forgetting,0.6635075817580927,0.5356853921395269,0.12782218961856573,0.23329836268535845
+S3 opponent B,"75% of bets are bluffs, checks weak",16,3,full Bayesian,0.725092764792299,0.565580477863065,0.15951228692923403,0.32136869098749166
+S3 opponent B,"75% of bets are bluffs, checks weak",16,3,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"75% of bets are bluffs, checks weak",16,3,frequency heuristic,0.6092857085912226,0.6092857085912226,0.0,-5.551115123125783e-17
+S3 opponent B,"75% of bets are bluffs, checks weak",16,3,forgetting,0.6775961100317912,0.5362943125372107,0.1413017974945805,0.2497937897446954
+S3 opponent B,"75% of bets are bluffs, checks weak",16,4,full Bayesian,0.725092764792299,0.565580477863065,0.15951228692923403,0.32136869098749166
+S3 opponent B,"75% of bets are bluffs, checks weak",16,4,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"75% of bets are bluffs, checks weak",16,4,frequency heuristic,0.6092857085912226,0.6092857085912226,0.0,0.0
+S3 opponent B,"75% of bets are bluffs, checks weak",16,4,forgetting,0.6776532119749832,0.602667374409292,0.07498583756569122,0.12906186662013863
+S3 opponent B,"75% of bets are bluffs, checks weak",16,5,full Bayesian,0.725092764792299,0.565580477863065,0.15951228692923403,0.32136869098749166
+S3 opponent B,"75% of bets are bluffs, checks weak",16,5,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"75% of bets are bluffs, checks weak",16,5,frequency heuristic,0.6092857085912226,0.6092857085912226,0.0,5.551115123125783e-17
+S3 opponent B,"75% of bets are bluffs, checks weak",16,5,forgetting,0.6859200323681911,0.6093905756086192,0.0765294567595719,0.13653171638531789
+S3 opponent B,"75% of bets are bluffs, checks weak",16,6,full Bayesian,0.725092764792299,0.565580477863065,0.15951228692923403,0.32136869098749166
+S3 opponent B,"75% of bets are bluffs, checks weak",16,6,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"75% of bets are bluffs, checks weak",16,6,frequency heuristic,0.6092857085912226,0.6092857085912226,0.0,0.0
+S3 opponent B,"75% of bets are bluffs, checks weak",16,6,forgetting,0.6695447070596895,0.5837440195656165,0.08580068749407299,0.17081851201190762
+S3 opponent B,"75% of bets are bluffs, checks weak",16,7,full Bayesian,0.725092764792299,0.565580477863065,0.15951228692923403,0.32136869098749166
+S3 opponent B,"75% of bets are bluffs, checks weak",16,7,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"75% of bets are bluffs, checks weak",16,7,frequency heuristic,0.6092857085912226,0.6092857085912226,0.0,5.551115123125783e-17
+S3 opponent B,"75% of bets are bluffs, checks weak",16,7,forgetting,0.6608346248135138,0.6412216145862132,0.019613010227300665,0.008597474588555643
+S3 opponent B,"75% of bets are bluffs, checks weak",16,8,full Bayesian,0.725092764792299,0.565580477863065,0.15951228692923403,0.32136869098749166
+S3 opponent B,"75% of bets are bluffs, checks weak",16,8,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"75% of bets are bluffs, checks weak",16,8,frequency heuristic,0.6092857085912226,0.6092857085912226,0.0,5.551115123125783e-17
+S3 opponent B,"75% of bets are bluffs, checks weak",16,8,forgetting,0.673016726496895,0.6205296954600495,0.05248703103684549,0.08235592098156377
+S3 opponent B,"75% of bets are bluffs, checks weak",16,9,full Bayesian,0.725092764792299,0.565580477863065,0.15951228692923403,0.32136869098749166
+S3 opponent B,"75% of bets are bluffs, checks weak",16,9,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"75% of bets are bluffs, checks weak",16,9,frequency heuristic,0.6092857085912226,0.6092857085912226,0.0,-1.6653345369377348e-16
+S3 opponent B,"75% of bets are bluffs, checks weak",16,9,forgetting,0.6791222731261121,0.5912646327538147,0.08785764037229737,0.14868663673669444
+S3 opponent B,"50% of bets are bluffs, checks weak",8,0,full Bayesian,0.6990208714887509,0.6030893899893112,0.09593148149943975,0.19005551867297527
+S3 opponent B,"50% of bets are bluffs, checks weak",8,0,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"50% of bets are bluffs, checks weak",8,0,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"50% of bets are bluffs, checks weak",8,0,forgetting,0.670924265903906,0.6085470335334943,0.062377232370411706,0.11555754071051025
+S3 opponent B,"50% of bets are bluffs, checks weak",8,1,full Bayesian,0.6990208714887509,0.6030893899893112,0.09593148149943975,0.19005551867297527
+S3 opponent B,"50% of bets are bluffs, checks weak",8,1,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"50% of bets are bluffs, checks weak",8,1,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"50% of bets are bluffs, checks weak",8,1,forgetting,0.67360946521288,0.5980007057511986,0.07560875946168144,0.14637414170985072
+S3 opponent B,"50% of bets are bluffs, checks weak",8,2,full Bayesian,0.6990208714887509,0.6030893899893112,0.09593148149943975,0.19005551867297527
+S3 opponent B,"50% of bets are bluffs, checks weak",8,2,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"50% of bets are bluffs, checks weak",8,2,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"50% of bets are bluffs, checks weak",8,2,forgetting,0.6690750091046538,0.6301099179243265,0.038965091180327316,0.06330145342481258
+S3 opponent B,"50% of bets are bluffs, checks weak",8,3,full Bayesian,0.6990208714887509,0.6030893899893112,0.09593148149943975,0.19005551867297527
+S3 opponent B,"50% of bets are bluffs, checks weak",8,3,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"50% of bets are bluffs, checks weak",8,3,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"50% of bets are bluffs, checks weak",8,3,forgetting,0.6651411863675665,0.5956214393631187,0.06951974700444774,0.12795227395820483
+S3 opponent B,"50% of bets are bluffs, checks weak",8,4,full Bayesian,0.6990208714887509,0.6030893899893112,0.09593148149943975,0.19005551867297527
+S3 opponent B,"50% of bets are bluffs, checks weak",8,4,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"50% of bets are bluffs, checks weak",8,4,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"50% of bets are bluffs, checks weak",8,4,forgetting,0.665541765579035,0.5942791813976606,0.07126258418137443,0.12415736722244292
+S3 opponent B,"50% of bets are bluffs, checks weak",8,5,full Bayesian,0.6990208714887509,0.6030893899893112,0.09593148149943975,0.19005551867297527
+S3 opponent B,"50% of bets are bluffs, checks weak",8,5,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"50% of bets are bluffs, checks weak",8,5,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"50% of bets are bluffs, checks weak",8,5,forgetting,0.6659615873375028,0.6026858189870176,0.0632757683504852,0.1158162537119449
+S3 opponent B,"50% of bets are bluffs, checks weak",8,6,full Bayesian,0.6990208714887509,0.6030893899893112,0.09593148149943975,0.19005551867297527
+S3 opponent B,"50% of bets are bluffs, checks weak",8,6,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"50% of bets are bluffs, checks weak",8,6,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"50% of bets are bluffs, checks weak",8,6,forgetting,0.6560667819527306,0.5980007057511986,0.058066076201532035,0.10262546514529641
+S3 opponent B,"50% of bets are bluffs, checks weak",8,7,full Bayesian,0.6990208714887509,0.6030893899893112,0.09593148149943975,0.19005551867297527
+S3 opponent B,"50% of bets are bluffs, checks weak",8,7,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"50% of bets are bluffs, checks weak",8,7,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"50% of bets are bluffs, checks weak",8,7,forgetting,0.6680853273967052,0.6210155809164085,0.047069746480296715,0.08516327349406544
+S3 opponent B,"50% of bets are bluffs, checks weak",8,8,full Bayesian,0.6990208714887509,0.6030893899893112,0.09593148149943975,0.19005551867297527
+S3 opponent B,"50% of bets are bluffs, checks weak",8,8,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"50% of bets are bluffs, checks weak",8,8,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"50% of bets are bluffs, checks weak",8,8,forgetting,0.6690732948275254,0.5908672733438615,0.07820602148366396,0.15252758323802942
+S3 opponent B,"50% of bets are bluffs, checks weak",8,9,full Bayesian,0.6990208714887509,0.6030893899893112,0.09593148149943975,0.19005551867297527
+S3 opponent B,"50% of bets are bluffs, checks weak",8,9,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"50% of bets are bluffs, checks weak",8,9,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"50% of bets are bluffs, checks weak",8,9,forgetting,0.6659615873375028,0.5528055227089121,0.11315606462859062,0.22019871273760414
+S3 opponent B,"50% of bets are bluffs, checks weak",16,0,full Bayesian,0.725092764792299,0.6102904313694086,0.11480233342289037,0.24377942108183548
+S3 opponent B,"50% of bets are bluffs, checks weak",16,0,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"50% of bets are bluffs, checks weak",16,0,frequency heuristic,0.6092857085912226,0.6092857085912226,0.0,0.0
+S3 opponent B,"50% of bets are bluffs, checks weak",16,0,forgetting,0.6882329917560818,0.5760187296809808,0.11221426207510099,0.22364683322611464
+S3 opponent B,"50% of bets are bluffs, checks weak",16,1,full Bayesian,0.725092764792299,0.6102904313694086,0.11480233342289037,0.24377942108183548
+S3 opponent B,"50% of bets are bluffs, checks weak",16,1,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"50% of bets are bluffs, checks weak",16,1,frequency heuristic,0.6092857085912226,0.6092857085912224,1.1102230246251565e-16,0.0
+S3 opponent B,"50% of bets are bluffs, checks weak",16,1,forgetting,0.676001073023366,0.6172016597456927,0.05879941327767324,0.10470323248473093
+S3 opponent B,"50% of bets are bluffs, checks weak",16,2,full Bayesian,0.725092764792299,0.6102904313694086,0.11480233342289037,0.24377942108183548
+S3 opponent B,"50% of bets are bluffs, checks weak",16,2,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"50% of bets are bluffs, checks weak",16,2,frequency heuristic,0.6092857085912226,0.6092857085912226,0.0,0.0
+S3 opponent B,"50% of bets are bluffs, checks weak",16,2,forgetting,0.6756921554752494,0.5555572385850054,0.12013491689024403,0.23869459484853686
+S3 opponent B,"50% of bets are bluffs, checks weak",16,3,full Bayesian,0.725092764792299,0.6102904313694086,0.11480233342289037,0.24377942108183548
+S3 opponent B,"50% of bets are bluffs, checks weak",16,3,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"50% of bets are bluffs, checks weak",16,3,frequency heuristic,0.6092857085912226,0.6092857085912226,0.0,0.0
+S3 opponent B,"50% of bets are bluffs, checks weak",16,3,forgetting,0.678779623846947,0.6083483995731047,0.0704312242738423,0.14412921395321024
+S3 opponent B,"50% of bets are bluffs, checks weak",16,4,full Bayesian,0.725092764792299,0.6102904313694086,0.11480233342289037,0.24377942108183548
+S3 opponent B,"50% of bets are bluffs, checks weak",16,4,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"50% of bets are bluffs, checks weak",16,4,frequency heuristic,0.6092857085912226,0.6092857085912224,1.1102230246251565e-16,0.0
+S3 opponent B,"50% of bets are bluffs, checks weak",16,4,forgetting,0.6751592294642408,0.6344570358811226,0.04070219358311822,0.06819429542373887
+S3 opponent B,"50% of bets are bluffs, checks weak",16,5,full Bayesian,0.725092764792299,0.6102904313694086,0.11480233342289037,0.24377942108183548
+S3 opponent B,"50% of bets are bluffs, checks weak",16,5,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"50% of bets are bluffs, checks weak",16,5,frequency heuristic,0.6092857085912226,0.6092857085912226,0.0,0.0
+S3 opponent B,"50% of bets are bluffs, checks weak",16,5,forgetting,0.6668485004468067,0.6542456264529837,0.012602873993822983,0.01150109035845906
+S3 opponent B,"50% of bets are bluffs, checks weak",16,6,full Bayesian,0.725092764792299,0.6102904313694086,0.11480233342289037,0.24377942108183548
+S3 opponent B,"50% of bets are bluffs, checks weak",16,6,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"50% of bets are bluffs, checks weak",16,6,frequency heuristic,0.6092857085912226,0.6092857085912226,0.0,0.0
+S3 opponent B,"50% of bets are bluffs, checks weak",16,6,forgetting,0.6745377509860209,0.5130148543927106,0.16152289659331032,0.31873483795830604
+S3 opponent B,"50% of bets are bluffs, checks weak",16,7,full Bayesian,0.725092764792299,0.6102904313694086,0.11480233342289037,0.24377942108183548
+S3 opponent B,"50% of bets are bluffs, checks weak",16,7,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"50% of bets are bluffs, checks weak",16,7,frequency heuristic,0.6092857085912226,0.6092857085912226,0.0,0.0
+S3 opponent B,"50% of bets are bluffs, checks weak",16,7,forgetting,0.6845213606999132,0.5793086904927617,0.10521267020715153,0.20604337677470538
+S3 opponent B,"50% of bets are bluffs, checks weak",16,8,full Bayesian,0.725092764792299,0.6102904313694086,0.11480233342289037,0.24377942108183548
+S3 opponent B,"50% of bets are bluffs, checks weak",16,8,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"50% of bets are bluffs, checks weak",16,8,frequency heuristic,0.6092857085912226,0.6092857085912224,1.1102230246251565e-16,5.551115123125783e-17
+S3 opponent B,"50% of bets are bluffs, checks weak",16,8,forgetting,0.6848054017998334,0.5584235077481835,0.1263818940516499,0.25030942730042954
+S3 opponent B,"50% of bets are bluffs, checks weak",16,9,full Bayesian,0.725092764792299,0.6102904313694086,0.11480233342289037,0.24377942108183548
+S3 opponent B,"50% of bets are bluffs, checks weak",16,9,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"50% of bets are bluffs, checks weak",16,9,frequency heuristic,0.6092857085912226,0.6092857085912226,0.0,0.0
+S3 opponent B,"50% of bets are bluffs, checks weak",16,9,forgetting,0.6754036175496863,0.6096280227296871,0.06577559481999917,0.12807140934817643
+S3 opponent B,"25% of bets are bluffs, checks weak",8,0,full Bayesian,0.6990208714887509,0.6464118023313842,0.05260906915736674,0.10816663714326957
+S3 opponent B,"25% of bets are bluffs, checks weak",8,0,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"25% of bets are bluffs, checks weak",8,0,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"25% of bets are bluffs, checks weak",8,0,forgetting,0.6680835620086677,0.6175813811589387,0.05050218084972902,0.10043255232823622
+S3 opponent B,"25% of bets are bluffs, checks weak",8,1,full Bayesian,0.6990208714887509,0.6464118023313842,0.05260906915736674,0.10816663714326957
+S3 opponent B,"25% of bets are bluffs, checks weak",8,1,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"25% of bets are bluffs, checks weak",8,1,frequency heuristic,0.6036519772767003,0.6036519772767004,-1.1102230246251565e-16,0.0
+S3 opponent B,"25% of bets are bluffs, checks weak",8,1,forgetting,0.669222295302064,0.6472547288197454,0.021967566482318568,0.03472398663807727
+S3 opponent B,"25% of bets are bluffs, checks weak",8,2,full Bayesian,0.6990208714887509,0.6464118023313842,0.05260906915736674,0.10816663714326957
+S3 opponent B,"25% of bets are bluffs, checks weak",8,2,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"25% of bets are bluffs, checks weak",8,2,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"25% of bets are bluffs, checks weak",8,2,forgetting,0.6659615873375028,0.6236326595152485,0.04232892782225428,0.0782456410812172
+S3 opponent B,"25% of bets are bluffs, checks weak",8,3,full Bayesian,0.6990208714887509,0.6464118023313842,0.05260906915736674,0.10816663714326957
+S3 opponent B,"25% of bets are bluffs, checks weak",8,3,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"25% of bets are bluffs, checks weak",8,3,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"25% of bets are bluffs, checks weak",8,3,forgetting,0.6648793709238962,0.6546264301426336,0.010252940781262598,0.01662407654442155
+S3 opponent B,"25% of bets are bluffs, checks weak",8,4,full Bayesian,0.6990208714887509,0.6464118023313842,0.05260906915736674,0.10816663714326957
+S3 opponent B,"25% of bets are bluffs, checks weak",8,4,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"25% of bets are bluffs, checks weak",8,4,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"25% of bets are bluffs, checks weak",8,4,forgetting,0.6781793038576867,0.6378464585810215,0.04033284527666514,0.09153829467399266
+S3 opponent B,"25% of bets are bluffs, checks weak",8,5,full Bayesian,0.6990208714887509,0.6464118023313842,0.05260906915736674,0.10816663714326957
+S3 opponent B,"25% of bets are bluffs, checks weak",8,5,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"25% of bets are bluffs, checks weak",8,5,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"25% of bets are bluffs, checks weak",8,5,forgetting,0.674891398380293,0.660066986388737,0.014824411991556041,0.0274137486833268
+S3 opponent B,"25% of bets are bluffs, checks weak",8,6,full Bayesian,0.6990208714887509,0.6464118023313842,0.05260906915736674,0.10816663714326957
+S3 opponent B,"25% of bets are bluffs, checks weak",8,6,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"25% of bets are bluffs, checks weak",8,6,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"25% of bets are bluffs, checks weak",8,6,forgetting,0.6621004029909919,0.601762198673031,0.060338204317960886,0.12012648597781098
+S3 opponent B,"25% of bets are bluffs, checks weak",8,7,full Bayesian,0.6990208714887509,0.6464118023313842,0.05260906915736674,0.10816663714326957
+S3 opponent B,"25% of bets are bluffs, checks weak",8,7,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"25% of bets are bluffs, checks weak",8,7,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"25% of bets are bluffs, checks weak",8,7,forgetting,0.6651411863675665,0.6265184182652425,0.03862276810232401,0.0758534548867961
+S3 opponent B,"25% of bets are bluffs, checks weak",8,8,full Bayesian,0.6990208714887509,0.6464118023313842,0.05260906915736674,0.10816663714326957
+S3 opponent B,"25% of bets are bluffs, checks weak",8,8,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"25% of bets are bluffs, checks weak",8,8,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"25% of bets are bluffs, checks weak",8,8,forgetting,0.6709258840770019,0.6424838103954286,0.028442073681573365,0.05288899589374113
+S3 opponent B,"25% of bets are bluffs, checks weak",8,9,full Bayesian,0.6990208714887509,0.6464118023313842,0.05260906915736674,0.10816663714326957
+S3 opponent B,"25% of bets are bluffs, checks weak",8,9,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"25% of bets are bluffs, checks weak",8,9,frequency heuristic,0.6036519772767003,0.6036519772767003,0.0,0.0
+S3 opponent B,"25% of bets are bluffs, checks weak",8,9,forgetting,0.6664796515473653,0.6502165801601202,0.016263071387245143,0.03206434212653825
+S3 opponent B,"25% of bets are bluffs, checks weak",16,0,full Bayesian,0.725092764792299,0.6608201844073253,0.06427258038497374,0.14229643334449094
+S3 opponent B,"25% of bets are bluffs, checks weak",16,0,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"25% of bets are bluffs, checks weak",16,0,frequency heuristic,0.6092857085912226,0.6092857085912226,0.0,0.0
+S3 opponent B,"25% of bets are bluffs, checks weak",16,0,forgetting,0.6864362484715761,0.6105852100764276,0.0758510383951485,0.1664781051951821
+S3 opponent B,"25% of bets are bluffs, checks weak",16,1,full Bayesian,0.725092764792299,0.6608201844073253,0.06427258038497374,0.14229643334449094
+S3 opponent B,"25% of bets are bluffs, checks weak",16,1,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"25% of bets are bluffs, checks weak",16,1,frequency heuristic,0.6092857085912226,0.6092857085912226,0.0,5.551115123125783e-17
+S3 opponent B,"25% of bets are bluffs, checks weak",16,1,forgetting,0.6814188668890253,0.6718532660390927,0.009565600849932632,0.01923702812964337
+S3 opponent B,"25% of bets are bluffs, checks weak",16,2,full Bayesian,0.725092764792299,0.6608201844073253,0.06427258038497374,0.14229643334449094
+S3 opponent B,"25% of bets are bluffs, checks weak",16,2,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"25% of bets are bluffs, checks weak",16,2,frequency heuristic,0.6092857085912226,0.6092857085912226,0.0,5.551115123125783e-17
+S3 opponent B,"25% of bets are bluffs, checks weak",16,2,forgetting,0.6670542781413665,0.5941186929439277,0.07293558519743881,0.1411987263656999
+S3 opponent B,"25% of bets are bluffs, checks weak",16,3,full Bayesian,0.725092764792299,0.6608201844073253,0.06427258038497374,0.14229643334449094
+S3 opponent B,"25% of bets are bluffs, checks weak",16,3,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"25% of bets are bluffs, checks weak",16,3,frequency heuristic,0.6092857085912226,0.6092857085912226,0.0,-5.551115123125783e-17
+S3 opponent B,"25% of bets are bluffs, checks weak",16,3,forgetting,0.6712525681526506,0.6456224434029995,0.025630124749651095,0.04890882086704257
+S3 opponent B,"25% of bets are bluffs, checks weak",16,4,full Bayesian,0.725092764792299,0.6608201844073253,0.06427258038497374,0.14229643334449094
+S3 opponent B,"25% of bets are bluffs, checks weak",16,4,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"25% of bets are bluffs, checks weak",16,4,frequency heuristic,0.6092857085912226,0.6092857085912226,0.0,0.0
+S3 opponent B,"25% of bets are bluffs, checks weak",16,4,forgetting,0.6897939761596191,0.6710093905927154,0.018784585566903766,0.046143412759781205
+S3 opponent B,"25% of bets are bluffs, checks weak",16,5,full Bayesian,0.725092764792299,0.6608201844073253,0.06427258038497374,0.14229643334449094
+S3 opponent B,"25% of bets are bluffs, checks weak",16,5,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"25% of bets are bluffs, checks weak",16,5,frequency heuristic,0.6092857085912226,0.6092857085912226,0.0,0.0
+S3 opponent B,"25% of bets are bluffs, checks weak",16,5,forgetting,0.6737546645823312,0.6134281086680253,0.06032655591430591,0.12075557726820499
+S3 opponent B,"25% of bets are bluffs, checks weak",16,6,full Bayesian,0.725092764792299,0.6608201844073253,0.06427258038497374,0.14229643334449094
+S3 opponent B,"25% of bets are bluffs, checks weak",16,6,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"25% of bets are bluffs, checks weak",16,6,frequency heuristic,0.6092857085912226,0.6092857085912226,0.0,0.0
+S3 opponent B,"25% of bets are bluffs, checks weak",16,6,forgetting,0.6852201510386892,0.661632288026694,0.023587863011995114,0.056506009785545375
+S3 opponent B,"25% of bets are bluffs, checks weak",16,7,full Bayesian,0.725092764792299,0.6608201844073253,0.06427258038497374,0.14229643334449094
+S3 opponent B,"25% of bets are bluffs, checks weak",16,7,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"25% of bets are bluffs, checks weak",16,7,frequency heuristic,0.6092857085912226,0.6092857085912226,0.0,0.0
+S3 opponent B,"25% of bets are bluffs, checks weak",16,7,forgetting,0.6885075942156526,0.6384144190827649,0.05009317513288769,0.1042414726018672
+S3 opponent B,"25% of bets are bluffs, checks weak",16,8,full Bayesian,0.725092764792299,0.6608201844073253,0.06427258038497374,0.14229643334449094
+S3 opponent B,"25% of bets are bluffs, checks weak",16,8,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"25% of bets are bluffs, checks weak",16,8,frequency heuristic,0.6092857085912226,0.6092857085912226,0.0,0.0
+S3 opponent B,"25% of bets are bluffs, checks weak",16,8,forgetting,0.6820512682711372,0.6105342331125468,0.07151703515859031,0.12616400645480816
+S3 opponent B,"25% of bets are bluffs, checks weak",16,9,full Bayesian,0.725092764792299,0.6608201844073253,0.06427258038497374,0.14229643334449094
+S3 opponent B,"25% of bets are bluffs, checks weak",16,9,fixed style,0.6010432875536963,0.6010432875536963,0.0,0.0
+S3 opponent B,"25% of bets are bluffs, checks weak",16,9,frequency heuristic,0.6092857085912226,0.6092857085912226,0.0,0.0
+S3 opponent B,"25% of bets are bluffs, checks weak",16,9,forgetting,0.6742669528427676,0.668974827754936,0.005292125087831612,0.0035743319655026917

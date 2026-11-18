@@ -1,8 +1,9 @@
 """Seeded simulation experiments. Each returns a list of row dicts (one CSV each).
 
-E1  Explaining away: opponents A and B bet equally often, but A's shown bets
-    came with strong hands and B's with weak ones. How does each model read
-    their next bet, as the history grows?
+E1  Explaining away: opponents A, B and C bet equally often, but A's shown
+    bets came with strong hands, B's with weak ones (B also checks its strong
+    hands), and C's with a mix (C checks only weak hands). How does each model
+    read their next bet, as the history grows?
 E2  Learning: simulated opponents of known style; how fast does each model's
     estimate of the bluffing tendency b approach the truth?
 E3  Cover-story prior: "this player bluffs a lot" vs. the default prior; how
@@ -20,7 +21,11 @@ import numpy as np
 from .inference import LOSE, Prior
 from .models import ALL_MODELS, FullBayes
 from .opponent import Style, simulate_history
-from .stimuli import ab_histories, controlled_history, sample_test_hands
+from .stimuli import ab_histories, opponent_history, sample_test_hands
+
+# Labels for the three constructed opponents (see stimuli.OPPONENTS).
+HISTORY_LABELS = {"A": "A: bets strong hands", "B": "B: bets weak hands", "C": "C: bets strong + some weak"}
+SHOWN_LABELS = {"A": "bets were strong", "B": "bets were weak", "C": "bets were mixed"}
 
 STYLES = {"tight": Style(0.1, 0.9), "balanced": Style(0.3, 0.7), "loose": Style(0.6, 0.8)}
 BLUFFER_PRIOR = Prior(b=(5.0, 2.0))  # cover story: "this player bluffs a lot"
@@ -53,9 +58,12 @@ def e1_explaining_away(cfg: Config) -> list[dict]:
     rows = []
     for stim_seed in range(cfg.n_stimulus_seeds):
         rng = np.random.default_rng([cfg.seed, 1, stim_seed])
+        rng_c = np.random.default_rng([cfg.seed, 1, stim_seed, 99])  # own stream: A/B draws unchanged
         for n in cfg.e1_lengths:
             hist_a, hist_b = ab_histories(rng, n)
-            for label, hist in (("A: bets strong hands", hist_a), ("B: bets weak hands", hist_b)):
+            hist_c = opponent_history(rng_c, "C", n, n // 2)
+            for kind, hist in (("A", hist_a), ("B", hist_b), ("C", hist_c)):
+                label = HISTORY_LABELS[kind]
                 for model in ALL_MODELS:
                     preds = [model.predict(hist, t) for t in tests]
                     rows.append({
@@ -86,9 +94,12 @@ def e3_prior(cfg: Config) -> list[dict]:
     rows = []
     for stim_seed in range(cfg.n_stimulus_seeds):
         rng = np.random.default_rng([cfg.seed, 3, stim_seed])
+        rng_c = np.random.default_rng([cfg.seed, 3, stim_seed, 99])
         for n in cfg.e3_lengths:
             hist_a, hist_b = ab_histories(rng, n)
-            for label, hist in (("A: bets strong hands", hist_a), ("B: bets weak hands", hist_b)):
+            hist_c = opponent_history(rng_c, "C", n, n // 2)
+            for kind, hist in (("A", hist_a), ("B", hist_b), ("C", hist_c)):
+                label = HISTORY_LABELS[kind]
                 for prior_name, prior in (("default prior", Prior()), ('told "bluffs a lot"', BLUFFER_PRIOR)):
                     preds = [FullBayes(prior=prior).predict(hist, t) for t in tests]
                     rows.append({
@@ -105,18 +116,19 @@ def e4_conditions(cfg: Config) -> list[dict]:
     rows = []
     for n in cfg.e4_lengths:
         for freq_name, frac in (("low", 1 / 3), ("high", 2 / 3)):
-            for shown_name, bets_strong in (("bets were strong", True), ("bets were weak", False)):
+            for kind, code in (("A", 1), ("B", 0), ("C", 2)):
+                shown_name = SHOWN_LABELS[kind]
                 per_model = {m.name: [] for m in ALL_MODELS}
                 bluffs = {m.name: [] for m in ALL_MODELS}
                 for stim_seed in range(cfg.n_stimulus_seeds):
-                    rng = np.random.default_rng([cfg.seed, 4, n, int(frac * 3), int(bets_strong), stim_seed])
-                    hist = controlled_history(rng, n, round(frac * n), bets_strong)
+                    rng = np.random.default_rng([cfg.seed, 4, n, int(frac * 3), code, stim_seed])
+                    hist = opponent_history(rng, kind, n, round(frac * n))
                     for m in ALL_MODELS:
                         preds = [m.predict(hist, t) for t in tests]
                         per_model[m.name].append(np.mean([p.outcome[LOSE] for p in preds]))
                         bluffs[m.name].append(np.mean([p.bluff for p in preds]))
                 means = {k: float(np.mean(v)) for k, v in per_model.items()}
-                row = {"n_hands": n, "bet_frequency": freq_name, "shown_hands": shown_name}
+                row = {"n_hands": n, "bet_frequency": freq_name, "opponent": kind, "shown_hands": shown_name}
                 row.update({f"p_lose[{k}]": v for k, v in means.items()})
                 row.update({f"bluff[{k}]": float(np.mean(v)) for k, v in bluffs.items()})
                 row["model_spread_p_lose"] = max(means.values()) - min(means.values())

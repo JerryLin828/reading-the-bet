@@ -26,23 +26,27 @@
       12
     ]
   },
-  "git_commit": "ccf5b6b",
-  "runtime_s": 6.0,
+  "git_commit": "8124ae4",
+  "runtime_s": 7.8,
   "timings_s": {
-    "e1": 1.7,
+    "e1": 2.5,
     "e2": 1.5,
-    "e3": 1.0,
-    "e4": 1.1
+    "e3": 1.4,
+    "e4": 1.6
   },
   "e1_p_lose_at_max_history": {
     "full Bayesian | A: bets strong hands": 0.725,
     "full Bayesian | B: bets weak hands": 0.159,
+    "full Bayesian | C: bets strong + some weak": 0.61,
     "fixed style | A: bets strong hands": 0.601,
     "fixed style | B: bets weak hands": 0.601,
+    "fixed style | C: bets strong + some weak": 0.601,
     "frequency heuristic | A: bets strong hands": 0.609,
     "frequency heuristic | B: bets weak hands": 0.609,
+    "frequency heuristic | C: bets strong + some weak": 0.609,
     "forgetting | A: bets strong hands": 0.676,
-    "forgetting | B: bets weak hands": 0.333
+    "forgetting | B: bets weak hands": 0.333,
+    "forgetting | C: bets strong + some weak": 0.582
   },
   "e2_b_estimate_after_all_hands": {
     "tight | full Bayesian": 0.143,
@@ -61,11 +65,15 @@
   "e4_model_spread": {
     "3 hands, low betting, bets were strong": 0.062,
     "3 hands, low betting, bets were weak": 0.2,
+    "3 hands, low betting, bets were mixed": 0.024,
     "3 hands, high betting, bets were strong": 0.063,
     "3 hands, high betting, bets were weak": 0.189,
+    "3 hands, high betting, bets were mixed": 0.033,
     "12 hands, low betting, bets were strong": 0.122,
     "12 hands, low betting, bets were weak": 0.447,
+    "12 hands, low betting, bets were mixed": 0.05,
     "12 hands, high betting, bets were strong": 0.136,
-    "12 hands, high betting, bets were weak": 0.376
+    "12 hands, high betting, bets were weak": 0.376,
+    "12 hands, high betting, bets were mixed": 0.042
   }
 }

@@ -25,9 +25,10 @@ from functools import lru_cache
 
 import numpy as np
 
+from . import inference as _inf
 from .game import BET
 from .inference import (
-    GRID, LOSE, Prior, TestHand, WIN, _bet_probs, call_value, hand_groups, history_counts,
+    LOSE, Prior, TestHand, WIN, _bet_probs, call_value, hand_groups, history_counts,
     history_log_lik, infer_from_log_theta, theta_log_prior,
 )
 from .opponent import PastHand, Style, bucket
@@ -123,7 +124,7 @@ class CardBlind(_GridModel):
     name: str = "frequency heuristic"
 
     def log_theta(self, history: list[PastHand]) -> np.ndarray:
-        B, V = np.meshgrid(GRID, GRID, indexing="ij")
+        B, V = np.meshgrid(_inf.GRID, _inf.GRID, indexing="ij")  # read at call time (sweepable)
         p = _bet_probs(B, V)
         log_lik = np.zeros_like(B)
         for h in history:
