@@ -10,18 +10,24 @@ from bluff.game import BET, CHECK, deal
 from bluff.inference import (
     GRID, LOSE, Prior, TestHand, call_value, hand_class, hand_groups, infer,
 )
-from bluff.opponent import STRONG, WEAK, PastHand, Style, bucket, play_hand, simulate_history, strength
+from bluff.opponent import (
+    STRONG, WEAK, PastHand, Style, bucket, find_past_hand, play_hand, simulate_history,
+)
 from bluff.strength import get_tables
 
 TEST = TestHand(own=cards("Kc 9d"), shared=cards("2h")[0], opponent_actions=(BET, BET))
 
 
-def find_hand(rng, k1, k2) -> PastHand:
-    """A random past hand whose opponent cards fall in buckets (k1, k2)."""
-    while True:
-        d = deal(rng)
-        if (bucket(strength(d.private[0], None)), bucket(strength(d.private[0], d.shared))) == (k1, k2):
-            return PastHand(d.private[0], d.private[1], d.shared, (CHECK, CHECK))
+def ab_histories(n_pairs: int, seed: int = 11) -> tuple[list[PastHand], list[PastHand]]:
+    """Equal betting rates: A bets its strong hands and checks weak ones; B does the reverse."""
+    rng = np.random.default_rng(seed)
+    a_hist, b_hist = [], []
+    for _ in range(n_pairs):
+        strong = find_past_hand(rng, STRONG, STRONG, (CHECK, CHECK))
+        weak = find_past_hand(rng, WEAK, WEAK, (CHECK, CHECK))
+        a_hist += [with_actions(strong, (BET, BET)), with_actions(weak, (CHECK, CHECK))]
+        b_hist += [with_actions(weak, (BET, BET)), with_actions(strong, (CHECK, CHECK))]
+    return a_hist, b_hist
 
 
 def with_actions(h: PastHand, actions) -> PastHand:
@@ -85,12 +91,7 @@ def test_prior_alone_without_history():
 
 def test_explaining_away():
     """Same betting rate, different shown cards: A bet strong hands, B bet weak ones."""
-    rng = np.random.default_rng(11)
-    a_hist, b_hist = [], []
-    for _ in range(6):
-        strong, weak = find_hand(rng, STRONG, STRONG), find_hand(rng, WEAK, WEAK)
-        a_hist += [with_actions(strong, (BET, BET)), with_actions(weak, (CHECK, CHECK))]
-        b_hist += [with_actions(weak, (BET, BET)), with_actions(strong, (CHECK, CHECK))]
+    a_hist, b_hist = ab_histories(6)
     # Equal betting frequency in both histories.
     assert sum(a.count(BET) for h in a_hist for a in [h.opponent_actions]) == \
            sum(a.count(BET) for h in b_hist for a in [h.opponent_actions])

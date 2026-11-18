@@ -52,3 +52,28 @@ def score(c1: int, c2: int, c3: int) -> int:
 
 def category(c1: int, c2: int, c3: int) -> int:
     return category_and_tiebreak(c1, c2, c3)[0]
+
+
+_RANK_NAMES = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight",
+               9: "nine", 10: "ten", 11: "jack", 12: "queen", 13: "king", 14: "ace"}
+_PLURAL = {6: "sixes"}
+
+
+def _plural(r: int) -> str:
+    return _PLURAL.get(r, _RANK_NAMES[r] + "s")
+
+
+def describe(c1: int, c2: int, c3: int) -> str:
+    """Plain-English name, e.g. 'pair of kings', 'ace high', 'straight to the queen'."""
+    cat, tb = category_and_tiebreak(c1, c2, c3)
+    if cat == STRAIGHT_FLUSH:
+        return f"straight flush to the {_RANK_NAMES[tb[0]]}"
+    if cat == TRIPS:
+        return f"three {_plural(tb[0])}"
+    if cat == STRAIGHT:
+        return f"straight to the {_RANK_NAMES[tb[0]]}"
+    if cat == FLUSH:
+        return f"{_RANK_NAMES[tb[0]]}-high flush"
+    if cat == PAIR:
+        return f"pair of {_plural(tb[0])}"
+    return f"{_RANK_NAMES[tb[0]]} high"

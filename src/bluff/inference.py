@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from collections import Counter
 from dataclasses import dataclass, field
+from functools import lru_cache
 from itertools import combinations
 
 import numpy as np
@@ -45,7 +46,7 @@ class TestHand:
     opponent_actions: tuple[str, str]
 
 
-@dataclass
+@dataclass(frozen=True)
 class HandGroup:
     k1: int
     k2: int
@@ -87,7 +88,8 @@ def history_counts(history: list[PastHand]) -> np.ndarray:
     return counts
 
 
-def hand_groups(test: TestHand) -> list[HandGroup]:
+@lru_cache(maxsize=4096)
+def hand_groups(test: TestHand) -> tuple[HandGroup, ...]:
     t = get_tables()
     known = {*test.own, test.shared}
     mine = t["scores"][test.own[0], test.own[1], test.shared]
@@ -98,7 +100,7 @@ def hand_groups(test: TestHand) -> list[HandGroup]:
         theirs = t["scores"][x, y, test.shared]
         outcome = WIN if mine > theirs else TIE if mine == theirs else LOSE
         groups[(k1, k2, hand_class(int(t["categories"][x, y, test.shared])), outcome)] += 1
-    return [HandGroup(*key, n) for key, n in sorted(groups.items())]
+    return tuple(HandGroup(*key, n) for key, n in sorted(groups.items()))
 
 
 def _bet_probs(B: np.ndarray, V: np.ndarray) -> np.ndarray:
@@ -112,6 +114,7 @@ def theta_log_prior(prior: Prior) -> np.ndarray:
 
 
 def history_log_lik(counts: np.ndarray) -> np.ndarray:
+    """Log-likelihood on the (b, v) grid; counts may be fractional (weighted)."""
     B, V = np.meshgrid(GRID, GRID, indexing="ij")
     p = _bet_probs(B, V)
     return sum(counts[k, 0] * np.log(p[k]) + counts[k, 1] * np.log(1 - p[k]) for k in range(3))
@@ -119,6 +122,11 @@ def history_log_lik(counts: np.ndarray) -> np.ndarray:
 
 def infer(history: list[PastHand], test: TestHand | None, prior: Prior = Prior()) -> Posterior:
     log_theta = theta_log_prior(prior) + history_log_lik(history_counts(history))
+    return infer_from_log_theta(log_theta, test)
+
+
+def infer_from_log_theta(log_theta: np.ndarray, test: TestHand | None) -> Posterior:
+    """Posterior given unnormalized log P(b, v | history) on the grid."""
     if test is None:
         w = np.exp(log_theta - log_theta.max())
         w /= w.sum()

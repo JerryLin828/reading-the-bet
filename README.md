@@ -20,7 +20,24 @@ npm install
 .venv/bin/python -m pytest -q                    # tests
 .venv/bin/python scripts/build_strength_tables.py # writes data/tables.npz and data/tables.json
 npx webppl webppl/hello.wppl                      # WebPPL smoke test
+.venv/bin/python scripts/run_simulations.py --quick  # small smoke run -> results/quick/
+.venv/bin/python scripts/run_simulations.py          # full seeded run (~6 s) -> results/full/
 ```
+
+```bash
+.venv/bin/python scripts/make_stimuli.py             # experiment scenarios -> stimuli/
+```
+
+`stimuli/version_<k>.json` holds one counterbalanced set of 12 scenarios (4 cover-story trials, 8 history trials) plus "which hand wins?" comprehension items. Each scenario has what the participant sees (`cover_story`, `history`, `test`), every model's predictions, and a hidden `answer` for scoring. **Never show `answer` before the participant responds.** `stimuli/summary.csv` lists all scenarios in one table.
+
+`results/full/` holds `tables/e1-e4.csv`, `figures/fig_e1-e4*.png`, and `metrics.json` (config, seed, git commit, key numbers). Re-running with the same seed gives identical output.
+
+| Experiment | Question |
+|---|---|
+| E1 explaining away | Opponents A and B bet equally often, but A's shown bets came with strong hands and B's with weak ones. How does each model read their next bet? |
+| E2 learning | How fast does each model's estimate of the bluffing tendency approach the truth, for simulated tight, balanced and loose opponents? |
+| E3 prior | How long does a cover story ("this player bluffs a lot") keep affecting the full Bayesian model's judgment? |
+| E4 conditions | For the planned study conditions, where do the four models disagree most? |
 
 ## Layout
 
@@ -32,8 +49,11 @@ npx webppl webppl/hello.wppl                      # WebPPL smoke test
 | `src/bluff/strength.py` | Hand-strength tables (probability of beating a random hand) |
 | `src/bluff/opponent.py` | Opponent styles (b, v), strength buckets, hand and history simulation |
 | `src/bluff/inference.py` | Exact Bayesian inference over style and current hand (Python reference) |
+| `src/bluff/models.py` | The four candidate models (full Bayesian, fixed style, frequency heuristic, forgetting) with a shared prediction format |
+| `src/bluff/stimuli.py` | Controlled histories and test hands |
+| `src/bluff/experiments.py` | Seeded simulation experiments E1-E4 |
+| `src/bluff/scenarios.py` | Experiment scenarios: picks histories where the models disagree most, attaches predictions |
 | `src/bluff/wppl.py` | Runs the WebPPL model from Python |
 | `webppl/opponent_model.wppl` | The same Bayesian model in WebPPL (cross-checked against Python in the tests) |
 | `scripts/` | Table building and, later, simulations |
 | `webppl/` | WebPPL models |
-| `docs/AI_USE.md` | Declaration of AI coding assistance (course requirement) |

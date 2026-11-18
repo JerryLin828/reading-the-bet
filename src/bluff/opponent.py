@@ -76,3 +76,16 @@ def play_hand(style: Style, d: Deal, rng: np.random.Generator) -> PastHand:
 
 def simulate_history(style: Style, n: int, rng: np.random.Generator) -> list[PastHand]:
     return [play_hand(style, deal(rng), rng) for _ in range(n)]
+
+
+def find_past_hand(
+    rng: np.random.Generator, k1: int, k2: int, actions: tuple[str, str], max_tries: int = 20_000,
+) -> PastHand:
+    """A random deal whose opponent cards fall in strength buckets (k1, k2),
+    played with the given opponent actions. Used to build controlled histories."""
+    for _ in range(max_tries):
+        d = deal(rng)
+        h = PastHand(d.private[0], d.private[1], d.shared, actions)
+        if h.buckets == (k1, k2):
+            return h
+    raise ValueError(f"no hand with buckets {(k1, k2)} found in {max_tries} deals")

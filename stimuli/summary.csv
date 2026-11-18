@@ -1,0 +1,25 @@
+id,part,cond_cover_story,cond_n_hands,cond_bet_frequency,cond_shown_hands,opponent,n_history,own_hand,own_strength,p_lose[full Bayesian],p_lose[fixed style],p_lose[frequency heuristic],p_lose[forgetting],model_spread_p_lose,answer_outcome
+v0-p1-00,1,none,,,,Hare,0,queen high,0.463,0.7321,0.7458,0.7321,0.7321,0.0137,lose
+v0-p1-01,1,none,,,,Crane,0,king high,0.592,0.6327,0.6453,0.6327,0.6327,0.0126,lose
+v0-p1-02,1,bluffs a lot,,,,Ibis,0,king high,0.62,0.3773,0.3759,0.3773,0.3773,0.0014,win
+v0-p1-03,1,bluffs a lot,,,,Gecko,0,king high,0.508,0.4883,0.4881,0.4883,0.4883,0.0002,lose
+v0-p2-04,2,,3,low,bets were strong,Heron,3,king high,0.593,0.6929,0.6219,0.631,0.6826,0.071,lose
+v0-p2-05,2,,3,low,bets were weak,Owl,3,queen high,0.46,0.5376,0.7529,0.7594,0.5757,0.2218,win
+v0-p2-06,2,,3,high,bets were strong,Otter,3,king high,0.574,0.6729,0.6254,0.6055,0.6646,0.0674,lose
+v0-p2-07,2,,3,high,bets were weak,Lynx,3,king high,0.537,0.4661,0.6759,0.6543,0.4961,0.2098,win
+v0-p2-08,2,,12,low,bets were strong,Badger,12,queen high,0.451,0.8889,0.7621,0.7863,0.8547,0.1268,lose
+v0-p2-09,2,,12,low,bets were weak,Fox,12,king high,0.574,0.1737,0.629,0.6566,0.3487,0.4829,win
+v0-p2-10,2,,12,high,bets were strong,Wolf,12,queen high,0.472,0.8371,0.7286,0.6916,0.799,0.1455,lose
+v0-p2-11,2,,12,high,bets were weak,Stoat,12,queen high,0.453,0.3397,0.7435,0.7078,0.492,0.4038,win
+v1-p1-00,1,none,,,,Otter,0,king high,0.555,0.6319,0.643,0.6319,0.6319,0.0111,lose
+v1-p1-01,1,none,,,,Marten,0,queen high,0.498,0.7135,0.7282,0.7135,0.7135,0.0147,lose
+v1-p1-02,1,bluffs a lot,,,,Raven,0,king high,0.575,0.4228,0.4218,0.4228,0.4228,0.001,win
+v1-p1-03,1,bluffs a lot,,,,Owl,0,ace high,0.554,0.4426,0.4422,0.4426,0.4426,0.0004,win
+v1-p2-04,2,,3,low,bets were strong,Badger,3,king high,0.582,0.6849,0.6168,0.6262,0.675,0.0681,lose
+v1-p2-05,2,,3,low,bets were weak,Fox,3,ace high,0.596,0.4055,0.6323,0.6425,0.4357,0.237,win
+v1-p2-06,2,,3,high,bets were strong,Lynx,3,king high,0.546,0.6991,0.6517,0.6318,0.6908,0.0673,win
+v1-p2-07,2,,3,high,bets were weak,Bison,3,king high,0.568,0.4358,0.6614,0.6383,0.4622,0.2256,win
+v1-p2-08,2,,12,low,bets were strong,Heron,12,king high,0.537,0.8095,0.6757,0.7028,0.763,0.1338,lose
+v1-p2-09,2,,12,low,bets were weak,Wolf,12,king high,0.581,0.162,0.6334,0.6616,0.3521,0.4996,lose
+v1-p2-10,2,,12,high,bets were strong,Gecko,12,king high,0.559,0.7677,0.6546,0.616,0.7271,0.1517,lose
+v1-p2-11,2,,12,high,bets were weak,Ibis,12,king high,0.56,0.2231,0.6614,0.6215,0.3997,0.4383,win

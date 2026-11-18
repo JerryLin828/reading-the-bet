@@ -1,0 +1,71 @@
+{
+  "config": {
+    "seed": 0,
+    "n_test_hands": 12,
+    "n_stimulus_seeds": 10,
+    "e1_lengths": [
+      2,
+      4,
+      6,
+      8,
+      12,
+      16
+    ],
+    "e2_sessions": 20,
+    "e2_hands": 30,
+    "e3_lengths": [
+      0,
+      2,
+      4,
+      8,
+      12,
+      16
+    ],
+    "e4_lengths": [
+      3,
+      12
+    ]
+  },
+  "git_commit": "ccf5b6b",
+  "runtime_s": 6.0,
+  "timings_s": {
+    "e1": 1.7,
+    "e2": 1.5,
+    "e3": 1.0,
+    "e4": 1.1
+  },
+  "e1_p_lose_at_max_history": {
+    "full Bayesian | A: bets strong hands": 0.725,
+    "full Bayesian | B: bets weak hands": 0.159,
+    "fixed style | A: bets strong hands": 0.601,
+    "fixed style | B: bets weak hands": 0.601,
+    "frequency heuristic | A: bets strong hands": 0.609,
+    "frequency heuristic | B: bets weak hands": 0.609,
+    "forgetting | A: bets strong hands": 0.676,
+    "forgetting | B: bets weak hands": 0.333
+  },
+  "e2_b_estimate_after_all_hands": {
+    "tight | full Bayesian": 0.143,
+    "tight | fixed style": 0.286,
+    "tight | frequency heuristic": 0.265,
+    "tight | forgetting": 0.235,
+    "balanced | full Bayesian": 0.28,
+    "balanced | fixed style": 0.286,
+    "balanced | frequency heuristic": 0.255,
+    "balanced | forgetting": 0.264,
+    "loose | full Bayesian": 0.506,
+    "loose | fixed style": 0.286,
+    "loose | frequency heuristic": 0.464,
+    "loose | forgetting": 0.374
+  },
+  "e4_model_spread": {
+    "3 hands, low betting, bets were strong": 0.062,
+    "3 hands, low betting, bets were weak": 0.2,
+    "3 hands, high betting, bets were strong": 0.063,
+    "3 hands, high betting, bets were weak": 0.189,
+    "12 hands, low betting, bets were strong": 0.122,
+    "12 hands, low betting, bets were weak": 0.447,
+    "12 hands, high betting, bets were strong": 0.136,
+    "12 hands, high betting, bets were weak": 0.376
+  }
+}
