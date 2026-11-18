@@ -1,0 +1,11 @@
+{
+  "name": "reading-the-bluff",
+  "private": true,
+  "description": "WebPPL models for the Reading the Bluff project",
+  "scripts": {
+    "wppl": "webppl"
+  },
+  "dependencies": {
+    "webppl": "0.9.15"
+  }
+}

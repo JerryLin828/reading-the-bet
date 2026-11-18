@@ -1,0 +1,57 @@
+// Full Bayesian opponent model: joint inference over the opponent's style
+// (b, v) and their current hand.
+//
+// Expects a global `data` object (prepended by src/bluff/wppl.py):
+//   data.grid            values for b and v
+//   data.prior           {b: [alpha, beta], v: [alpha, beta]}
+//   data.counts          counts[bucket] = [bets, checks] from past shown hands
+//   data.groups          opponent hands grouped by {k1, k2, hand_class, outcome, count}
+//   data.actions         opponent's action in round 1 and round 2 of the test hand
+//                        (empty list: style inference only)
+// Buckets: 0 weak, 1 medium, 2 strong.
+
+var betProb = function(b, v, k) {
+  return k == 0 ? b : (k == 2 ? v : (b + v) / 2)
+}
+
+var actionLogLik = function(b, v, k, action) {
+  var p = betProb(b, v, k)
+  return Math.log(action == 'bet' ? p : 1 - p)
+}
+
+var model = function() {
+  // Style persists across hands.
+  var b = uniformDraw(data.grid)
+  var v = uniformDraw(data.grid)
+  factor(Beta({a: data.prior.b[0], b: data.prior.b[1]}).score(b) +
+         Beta({a: data.prior.v[0], b: data.prior.v[1]}).score(v))
+
+  // Past hands were shown, so their strength buckets are known.
+  mapIndexed(function(k, c) {
+    factor(c[0] * Math.log(betProb(b, v, k)) + c[1] * Math.log(1 - betProb(b, v, k)))
+  }, data.counts)
+
+  if (data.actions.length == 0) {
+    return {b: b, v: v}
+  }
+
+  // Current hand: uniform over the opponent's possible hands, grouped exactly.
+  var g = categorical({vs: data.groups, ps: map(function(x) { return x.count }, data.groups)})
+  factor(actionLogLik(b, v, g.k1, data.actions[0]) + actionLogLik(b, v, g.k2, data.actions[1]))
+  return {b: b, v: v, hand_class: g.hand_class, outcome: g.outcome}
+}
+
+var dist = Infer({method: 'enumerate'}, model)
+
+var marginal = function(key, values) {
+  return map(function(x) {
+    return expectation(dist, function(s) { return s[key] == x ? 1 : 0 })
+  }, values)
+}
+
+var out = data.actions.length == 0 ?
+  {b: marginal('b', data.grid), v: marginal('v', data.grid)} :
+  {b: marginal('b', data.grid), v: marginal('v', data.grid),
+   hand_class: marginal('hand_class', [0, 1, 2]), outcome: marginal('outcome', [0, 1, 2])}
+
+console.log('RESULT ' + JSON.stringify(out))

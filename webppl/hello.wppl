@@ -1,0 +1,8 @@
+// Smoke test: P(fair | T, T) for a fair vs. 0.72-heads coin (PS2 1a).
+var dist = Infer({method: 'enumerate'}, function() {
+  var fair = flip()
+  var p = fair ? 0.5 : 0.72
+  condition(!flip(p) && !flip(p))
+  return fair
+})
+console.log(Math.exp(dist.score(true)))
