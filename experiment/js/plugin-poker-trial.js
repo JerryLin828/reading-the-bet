@@ -198,7 +198,7 @@ var jsPsychPokerTrial = (function (jspsych) {
             $("pk-shared").innerHTML = cardHTML(t.shared, {});
             $("pk-shared").firstChild.classList.add("pk-flip");
             $("pk-myhand").innerHTML = `Your hand: ${t.own_hand}<br>${strengthHTML(t.own_strength, true)}`;
-            log(`The shared card is turned over. You have ${t.own_hand} (strength ${strength10(t.own_strength)}/10).`);
+            log(`The shared card is turned over. You have ${t.own_hand}, which beats ${strengthPct(t.own_strength)}% of hands.`);
           },
           () => {
             if (t.opponent_actions[1] === "bet") { setPot(pot + 4); log(`<b>${name} bets 4.</b>`); }

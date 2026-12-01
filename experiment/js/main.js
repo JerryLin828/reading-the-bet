@@ -117,7 +117,7 @@
       <p>With three cards, hands rank from best to worst like this. Within a type, higher cards win.</p>
       <table class="pk-table pk-rankings"><thead><tr><th>Type</th><th>Examples</th><th>Name</th></tr></thead><tbody>${exampleRows}</tbody></table>
       <p class="pk-muted">Most hands are just "high card", so even an ace-high hand beats many others. A straight beats a flush here because it is rarer with three cards.</p>
-      <p>To make this easier, every hand you see comes with its <b>strength after the shared card</b> (like the flop in Texas Hold'em), from 1 (weakest) to 10 (strongest). For example, ${strengthHTML(0.82)} means the hand beats about 80% of the hands the other player could have. The same name can mean different strengths: if the shared card is an ace, <i>everyone</i> has at least ace high, so ace high is then weak.</p>`),
+      <p>To make this easier, every hand you see comes with its <b>strength after the shared card</b> (like the flop in Texas Hold'em): the share of possible hands it beats. For example, ${strengthHTML(0.82)} means the hand beats 82% of the hands the other player could have. The same name can mean different strengths: if the shared card is an ace, <i>everyone</i> has at least ace high, so ace high is then weak.</p>`),
     page(`<h2>What you will do</h2>
       <p>You will meet several different players. For most of them, you first see <b>their last few hands</b> against other people: their cards, whether they bet or checked, and how each hand ended.</p>
       <p>Then you play one hand against them. They bet in round 1, and you call. After the shared card, they either <b>bet again</b> or <b>check</b>. Before you decide, you answer two questions on a scale from 1 to 10:</p>
