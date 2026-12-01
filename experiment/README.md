@@ -32,7 +32,7 @@ The page must be served over HTTP: opening `index.html` as a file blocks loading
 
 Every hand shown (history hands and the participant's own hand) comes with its **strength after the shared card** as a percentage ("beats 73%": the share of possible hands it beats), so that hand names like "ace high" cannot mislead.
 
-Each poker trial: the opponent's earlier hands appear one row at a time (or all at once with "Show all now"); an animated deal in which the opponent bets in round 1 and then bets or checks; two 1-10 ratings that must be moved ("How likely is it that you will win this hand?" and "When [player] has a weak hand, how often do you think [player] bets anyway?"); then call or fold after a bet, or check or bet 4 after a check. If the participant bets, the simulated opponent calls with a medium or strong hand and folds a weak one. The participant's own hands are high cards, pairs, and in Part 1 and the practice hand, a straight or flush.
+Each poker trial: the opponent's earlier hands appear one row at a time (or all at once with "Show all now"); an animated deal in which the opponent bets in round 1 and then bets or checks; two 1-10 ratings that start at 5 (an untouched slider counts as 5; `slider_moves` shows whether it was moved) ("How likely is it that you will win this hand?" and "When [player] has a weak hand, how often do you think [player] bets anyway?"); then call or fold after a bet, or check or bet 4 after a check. If the participant bets, the simulated opponent calls with a medium or strong hand and folds a weak one. The participant's own hands are high cards, pairs, and in Part 1 and the practice hand, a straight or flush.
 
 ## Saving the data
 

@@ -119,8 +119,8 @@ var jsPsychPokerTrial = (function (jspsych) {
 
       const scale = (id, low, high) => `
         <div class="pk-slider-row"><span class="pk-muted pk-end">1 ${low}</span>
-          <input type="range" min="1" max="10" step="1" value="5" id="${id}" class="pk-untouched" list="pk-ticks">
-          <span class="pk-muted pk-end">10 ${high}</span><output id="${id}-out">move the slider</output></div>`;
+          <input type="range" min="1" max="10" step="1" value="5" id="${id}" list="pk-ticks">
+          <span class="pk-muted pk-end">10 ${high}</span><output id="${id}-out">5 / 10</output></div>`;
 
       display_element.innerHTML = `
         <div class="pk">
@@ -210,25 +210,19 @@ var jsPsychPokerTrial = (function (jspsych) {
       });
 
       // --- 3. questions ------------------------------------------------------------
-      const touched = { win: false, bluff: false };
+      // Sliders start at 5 and count as answered without moving; slider_moves
+      // records how often each was moved, so untouched answers can be told apart.
       const bindSlider = (key, id) => {
         const el = $(id);
         el.addEventListener("input", () => {
-          touched[key] = true;
           state.moves[key] += 1;
-          el.classList.remove("pk-untouched");
           $(id + "-out").textContent = `${el.value} / 10`;
-          $("pk-error").textContent = "";
         });
       };
       bindSlider("win", "pk-win");
       bindSlider("bluff", "pk-bluff");
 
       const decide = (choice) => {
-        if (!touched.win || !touched.bluff) {
-          $("pk-error").textContent = "Move both sliders first, even if you keep them near the middle.";
-          return;
-        }
         const now = performance.now();
         const chips = netChips(t, s.answer, choice);
         const win = Number($("pk-win").value);

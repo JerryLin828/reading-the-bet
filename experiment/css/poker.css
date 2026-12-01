@@ -104,7 +104,6 @@ body { background: var(--surface); color: var(--ink); font-family: system-ui, -a
 .pk-slider-row { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
 .pk-slider-row input { flex: 1; }
 .pk-slider-row output { min-width: 140px; font-weight: 600; font-size: 14px; }
-.pk-untouched { opacity: 0.55; }
 .pk-decide { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .pk-decide span { flex: 1; color: var(--ink-2); }
 .pk-call { border-color: #1d5a44; }
