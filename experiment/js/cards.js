@@ -34,12 +34,17 @@ function avatarHTML(name) {
   return `<span class="pk-avatar" style="background:${color}">${name[0]}</span>`;
 }
 
-// Hand strength = share of possible hands it beats, as a small bar plus a label.
+// Hand strength after the shared card, shown on a 1-10 scale: the share of
+// possible hands it beats, mapped linearly (0% -> 1, 100% -> 10).
+function strength10(strength) {
+  return Math.round(1 + 9 * strength);
+}
+
 function strengthHTML(strength, onFelt = false) {
-  const pct = Math.round(strength * 100);
-  return `<span class="pk-str${onFelt ? " pk-str-felt" : ""}" title="beats ${pct}% of possible hands">` +
-    `<span class="pk-str-track"><span class="pk-str-bar" style="width:${pct}%"></span></span>` +
-    `<span class="pk-str-label">beats ${pct}%</span></span>`;
+  const s = strength10(strength);
+  return `<span class="pk-str${onFelt ? " pk-str-felt" : ""}" title="beats about ${Math.round(strength * 100)}% of possible hands">` +
+    `<span class="pk-str-track"><span class="pk-str-bar" style="width:${s * 10}%"></span></span>` +
+    `<span class="pk-str-label">${s}/10</span></span>`;
 }
 
 function actionPills(actions) {

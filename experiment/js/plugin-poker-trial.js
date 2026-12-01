@@ -2,11 +2,14 @@
 //
 // 1. History: the opponent's earlier hands appear one row at a time (or all at
 //    once with "Show all"). Each row shows the opponent's cards, the shared
-//    card, what they did, and how the hand ended.
+//    card, what they did, the hand's strength after the shared card, and how
+//    the hand ended.
 // 2. The hand: an animated deal. The opponent's cards stay face down; the
-//    opponent acts in each round and the shared card is turned over.
-// 3. Questions: two sliders (chance the opponent's hand is better; how often
-//    the opponent bluffs), then call or fold.
+//    opponent bets in round 1 (you call), the shared card is turned over, and
+//    the opponent either bets again or checks.
+// 3. Questions: two 1-10 ratings (how likely you are to win; how often the
+//    opponent bluffs), then a decision: call or fold after a bet, check or bet
+//    after a check.
 // 4. Optional feedback: the opponent's cards are revealed with the chip result.
 //
 // The history stays on screen while the participant answers.
@@ -16,7 +19,7 @@ var jsPsychPokerTrial = (function (jspsych) {
 
   const info = {
     name: "poker-trial",
-    version: "1.0.0",
+    version: "2.0.0",
     parameters: {
       scenario: { type: jspsych.ParameterType.OBJECT, default: undefined },
       label: { type: jspsych.ParameterType.STRING, default: "" },
@@ -30,11 +33,14 @@ var jsPsychPokerTrial = (function (jspsych) {
       condition: { type: jspsych.ParameterType.OBJECT },
       opponent_name: { type: jspsych.ParameterType.STRING },
       n_history: { type: jspsych.ParameterType.INT },
-      p_better: { type: jspsych.ParameterType.FLOAT },
-      bluff_rating: { type: jspsych.ParameterType.FLOAT },
+      decision_type: { type: jspsych.ParameterType.STRING },
+      win_rating: { type: jspsych.ParameterType.INT },
+      bluff_rating: { type: jspsych.ParameterType.INT },
+      p_win: { type: jspsych.ParameterType.FLOAT },
+      p_bluff: { type: jspsych.ParameterType.FLOAT },
       choice: { type: jspsych.ParameterType.STRING },
       outcome: { type: jspsych.ParameterType.STRING },
-      chips_vs_fold: { type: jspsych.ParameterType.FLOAT },
+      chips: { type: jspsych.ParameterType.FLOAT },
       rt_history_ms: { type: jspsych.ParameterType.INT },
       rt_decision_ms: { type: jspsych.ParameterType.INT },
       slider_moves: { type: jspsych.ParameterType.OBJECT },
@@ -43,13 +49,19 @@ var jsPsychPokerTrial = (function (jspsych) {
     },
   };
 
-  // Chips won by calling instead of folding: folding loses what you already
-  // paid; calling wins the pot or loses the extra call (ties split the pot).
-  function chipsVsFold(test, outcome, choice) {
-    if (choice === "fold") return 0;
-    const paid = (test.pot_before_call - test.to_call) / 2;
-    return { win: test.pot_before_call, lose: -test.to_call, tie: paid }[outcome];
+  // Net chips won or lost on the hand (relative to before the ante).
+  // At a showdown with equal stakes the winner takes the loser's stake.
+  function netChips(test, answer, choice) {
+    const showdown = (stake) => ({ win: stake, lose: -stake, tie: 0 })[answer.observer_outcome];
+    if (choice === "fold") return -test.my_paid;
+    if (choice === "call") return showdown(test.opp_paid);
+    if (choice === "check") return showdown(test.my_paid);
+    // choice === "bet" after a check: the opponent calls or folds (see the answer).
+    return answer.opponent_calls_bet ? showdown(test.my_paid + 4) : test.opp_paid;
   }
+
+  // A 1-10 rating maps to a probability in [0, 1] for comparison with the models.
+  const toProb = (rating) => (rating - 1) / 9;
 
   class PokerTrialPlugin {
     static info = info;
@@ -62,9 +74,10 @@ var jsPsychPokerTrial = (function (jspsych) {
       const s = trial.scenario;
       const name = s.opponent_name;
       const t = s.test;
+      const facingBet = t.decision === "call_fold";
       const api = this.jsPsych.pluginAPI;
       const start = performance.now();
-      const state = { usedShowAll: false, shown: 0, historyDone: performance.now(), moves: { p: 0, bluff: 0 } };
+      const state = { usedShowAll: false, shown: 0, historyDone: performance.now(), moves: { win: 0, bluff: 0 } };
 
       const storyLine = s.cover_story
         ? `<div class="pk-story">${s.cover_story}</div>`
@@ -90,11 +103,24 @@ var jsPsychPokerTrial = (function (jspsych) {
           <h3>${name}'s last ${s.history.length} hand${s.history.length > 1 ? "s" : ""} against other players</h3>
           <p class="pk-muted">Every hand went to a showdown, so you can see ${name}'s cards.</p>
           <table class="pk-table">
-            <thead><tr><th>#</th><th>${name} had</th><th>Shared</th><th>${name} did</th><th>${name}'s hand</th><th>Strength</th><th>Result</th></tr></thead>
+            <thead><tr><th>#</th><th>${name} had</th><th>Shared</th><th>${name} did</th><th>${name}'s hand</th><th>Strength after shared card</th><th>Result</th></tr></thead>
             <tbody>${historyRows}</tbody>
           </table>
           <div class="pk-controls"><button class="jspsych-btn pk-link" id="pk-show-all">Show all now</button></div>
         </section>`;
+
+      const decisionHTML = facingBet
+        ? `<span>${name} bet ${t.to_call}. The pot is ${t.pot}.</span>
+           <button class="jspsych-btn pk-call" id="pk-a" data-choice="call">Call ${t.to_call}</button>
+           <button class="jspsych-btn pk-fold" id="pk-b-btn" data-choice="fold">Fold</button>`
+        : `<span>${name} checked. The pot is ${t.pot}.</span>
+           <button class="jspsych-btn pk-call" id="pk-a" data-choice="check">Check</button>
+           <button class="jspsych-btn pk-fold" id="pk-b-btn" data-choice="bet">Bet 4</button>`;
+
+      const scale = (id, low, high) => `
+        <div class="pk-slider-row"><span class="pk-muted pk-end">1 ${low}</span>
+          <input type="range" min="1" max="10" step="1" value="5" id="${id}" class="pk-untouched" list="pk-ticks">
+          <span class="pk-muted pk-end">10 ${high}</span><output id="${id}-out">move the slider</output></div>`;
 
       display_element.innerHTML = `
         <div class="pk">
@@ -112,17 +138,14 @@ var jsPsychPokerTrial = (function (jspsych) {
             <ol class="pk-log" id="pk-log"></ol>
           </section>
           <section class="pk-questions" id="pk-questions" hidden>
-            <label class="pk-q">How likely is it that ${name}'s hand is <b>better than yours</b>?
-              <div class="pk-slider-row"><span class="pk-muted">0%</span><input type="range" min="0" max="100" step="1" value="50" id="pk-p" class="pk-untouched"><span class="pk-muted">100%</span><output id="pk-p-out">move the slider</output></div>
+            <datalist id="pk-ticks">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((v) => `<option value="${v}"></option>`).join("")}</datalist>
+            <label class="pk-q">How likely is it that <b>you will win this hand</b>?
+              ${scale("pk-win", "= very unlikely", "= very likely")}
             </label>
             <label class="pk-q">When ${name} has a weak hand, how often do you think ${name} <b>bets anyway (bluffs)</b>?
-              <div class="pk-slider-row"><span class="pk-muted">never</span><input type="range" min="0" max="100" step="1" value="50" id="pk-b" class="pk-untouched"><span class="pk-muted">always</span><output id="pk-b-out">move the slider</output></div>
+              ${scale("pk-bluff", "= never", "= always")}
             </label>
-            <div class="pk-decide">
-              <span>${name} bet ${t.to_call}. The pot is ${t.pot_before_call}.</span>
-              <button class="jspsych-btn pk-call" id="pk-call">Call ${t.to_call}</button>
-              <button class="jspsych-btn pk-fold" id="pk-fold">Fold</button>
-            </div>
+            <div class="pk-decide">${decisionHTML}</div>
             <div class="pk-error" id="pk-error" role="alert"></div>
           </section>
           <section class="pk-feedback" id="pk-feedback" hidden></section>
@@ -175,11 +198,11 @@ var jsPsychPokerTrial = (function (jspsych) {
             $("pk-shared").innerHTML = cardHTML(t.shared, {});
             $("pk-shared").firstChild.classList.add("pk-flip");
             $("pk-myhand").innerHTML = `Your hand: ${t.own_hand}<br>${strengthHTML(t.own_strength, true)}`;
-            log(`The shared card is turned over. You have ${t.own_hand}, which beats ${Math.round(t.own_strength * 100)}% of hands.`);
+            log(`The shared card is turned over. You have ${t.own_hand} (strength ${strength10(t.own_strength)}/10).`);
           },
           () => {
             if (t.opponent_actions[1] === "bet") { setPot(pot + 4); log(`<b>${name} bets 4.</b>`); }
-            else log(`${name} checks.`);
+            else log(`<b>${name} checks.</b>`);
           },
           () => { $("pk-questions").hidden = false; state.questionsShown = performance.now(); $("pk-questions").scrollIntoView({ behavior: "smooth", block: "nearest" }); },
         ];
@@ -187,38 +210,43 @@ var jsPsychPokerTrial = (function (jspsych) {
       });
 
       // --- 3. questions ------------------------------------------------------------
-      const touched = { p: false, b: false };
-      const bindSlider = (key, id, outId, suffix) => {
+      const touched = { win: false, bluff: false };
+      const bindSlider = (key, id) => {
         const el = $(id);
         el.addEventListener("input", () => {
           touched[key] = true;
-          state.moves[key === "p" ? "p" : "bluff"] += 1;
+          state.moves[key] += 1;
           el.classList.remove("pk-untouched");
-          $(outId).textContent = el.value + suffix;
+          $(id + "-out").textContent = `${el.value} / 10`;
           $("pk-error").textContent = "";
         });
       };
-      bindSlider("p", "pk-p", "pk-p-out", "%");
-      bindSlider("b", "pk-b", "pk-b-out", "% of the time");
+      bindSlider("win", "pk-win");
+      bindSlider("bluff", "pk-bluff");
 
       const decide = (choice) => {
-        if (!touched.p || !touched.b) {
+        if (!touched.win || !touched.bluff) {
           $("pk-error").textContent = "Move both sliders first, even if you keep them near the middle.";
           return;
         }
         const now = performance.now();
-        const chips = chipsVsFold(t, s.answer.observer_outcome, choice);
+        const chips = netChips(t, s.answer, choice);
+        const win = Number($("pk-win").value);
+        const bluff = Number($("pk-bluff").value);
         const data = {
           scenario_id: s.id,
           part: s.part,
           condition: s.condition,
           opponent_name: name,
           n_history: s.history.length,
-          p_better: Number($("pk-p").value) / 100,
-          bluff_rating: Number($("pk-b").value) / 100,
+          decision_type: t.decision,
+          win_rating: win,
+          bluff_rating: bluff,
+          p_win: toProb(win),
+          p_bluff: toProb(bluff),
           choice,
           outcome: s.answer.observer_outcome,
-          chips_vs_fold: chips,
+          chips,
           rt_history_ms: Math.round(state.historyDone - start),
           rt_decision_ms: Math.round(now - state.questionsShown),
           slider_moves: state.moves,
@@ -232,38 +260,44 @@ var jsPsychPokerTrial = (function (jspsych) {
         }
         $("pk-opp-cards").innerHTML = cardsHTML(s.answer.opponent_cards);
         [...$("pk-opp-cards").children].forEach((c) => c.classList.add("pk-flip"));
-        const verdict = { win: "Your hand was better.", lose: `${name}'s hand was better.`, tie: "It was a tie." }[s.answer.observer_outcome];
-        const money = choice === "fold"
-          ? "You folded, so you gave up the chips you had already put in."
-          : chips > 0 ? `Calling won you ${chips} more chips than folding would have.`
-          : chips < 0 ? `Calling cost you ${-chips} more chips than folding would have.`
-          : "Calling and folding would have come out the same.";
         $("pk-feedback").hidden = false;
-        $("pk-feedback").innerHTML = `<p><b>${name} had ${s.answer.opponent_hand}.</b> ${verdict} ${money}</p>
+        $("pk-feedback").innerHTML = `<p>${feedbackText(name, s.answer, choice, chips)}</p>
           <button class="jspsych-btn" id="pk-next">Continue</button>`;
         $("pk-next").addEventListener("click", () => this.jsPsych.finishTrial(data));
       };
-      $("pk-call").addEventListener("click", () => decide("call"));
-      $("pk-fold").addEventListener("click", () => decide("fold"));
+      $("pk-a").addEventListener("click", (e) => decide(e.currentTarget.dataset.choice));
+      $("pk-b-btn").addEventListener("click", (e) => decide(e.currentTarget.dataset.choice));
     }
 
     // Data-only simulation for testing the pipeline: random but valid responses.
     simulate(trial, simulation_mode, simulation_options, load_callback) {
       const s = trial.scenario;
       const r = this.jsPsych.randomization;
-      const choice = Math.random() < 0.5 ? "call" : "fold";
+      const options = s.test.decision === "call_fold" ? ["call", "fold"] : ["check", "bet"];
+      const choice = options[Math.floor(Math.random() * 2)];
+      const win = 1 + Math.floor(Math.random() * 10);
+      const bluff = 1 + Math.floor(Math.random() * 10);
       const defaults = {
         scenario_id: s.id, part: s.part, condition: s.condition, opponent_name: s.opponent_name,
-        n_history: s.history.length, p_better: Math.round(Math.random() * 100) / 100,
-        bluff_rating: Math.round(Math.random() * 100) / 100, choice,
-        outcome: s.answer.observer_outcome, chips_vs_fold: chipsVsFold(s.test, s.answer.observer_outcome, choice),
+        n_history: s.history.length, decision_type: s.test.decision,
+        win_rating: win, bluff_rating: bluff, p_win: toProb(win), p_bluff: toProb(bluff), choice,
+        outcome: s.answer.observer_outcome, chips: netChips(s.test, s.answer, choice),
         rt_history_ms: r.sampleExGaussian(8000, 1500, 1 / 2000, true),
         rt_decision_ms: r.sampleExGaussian(6000, 1000, 1 / 1500, true),
-        slider_moves: { p: 3, bluff: 3 }, used_show_all: false, feedback_shown: trial.feedback,
+        slider_moves: { win: 3, bluff: 3 }, used_show_all: false, feedback_shown: trial.feedback,
       };
       const data = this.jsPsych.pluginAPI.mergeSimulationData(defaults, simulation_options);
       this.jsPsych.finishTrial(data);
     }
+  }
+
+  function feedbackText(name, answer, choice, chips) {
+    const had = `<b>${name} had ${answer.opponent_hand}.</b>`;
+    const result = chips > 0 ? `You won ${chips} chips.` : chips < 0 ? `You lost ${-chips} chips.` : "You broke even.";
+    if (choice === "fold") return `${had} You folded. ${result}`;
+    if (choice === "bet" && !answer.opponent_calls_bet) return `${had} ${name} folded to your bet. ${result}`;
+    const verdict = { win: "Your hand was better.", lose: `${name}'s hand was better.`, tie: "It was a tie." }[answer.observer_outcome];
+    return `${had} ${verdict} ${result}`;
   }
 
   return PokerTrialPlugin;

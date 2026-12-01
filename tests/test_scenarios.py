@@ -25,7 +25,7 @@ def test_describe():
 
 def test_scenario_counts_and_parts(version):
     parts = [s["part"] for s in version["scenarios"]]
-    assert parts.count(1) == 4 and parts.count(2) == 6  # opponents A, B, C x 2 replicates
+    assert parts.count(1) == 4 and parts.count(2) == 5  # A, B, C at one length + extra B and C (test config)
 
 
 def test_reproducible_and_json_serializable(version):
@@ -67,9 +67,35 @@ def test_predictions_present_for_all_models(version):
 def test_pot_accounting(version):
     for s in version["scenarios"]:
         t = s["test"]
-        # Both ante 1; a round-1 bet of 2 was called; the opponent then bets 4.
-        r1 = 2 if t["opponent_actions"][0] == BET else 0
-        assert t["to_call"] == 4 and t["pot_before_call"] == 2 + 2 * r1 + 4
+        # Both ante 1 and the round-1 bet of 2 was called: 3 each before round 2.
+        if t["decision"] == "call_fold":
+            assert (t["my_paid"], t["opp_paid"], t["to_call"]) == (3, 7, 4)
+        else:
+            assert (t["my_paid"], t["opp_paid"], t["to_call"]) == (3, 3, 0)
+        assert t["pot"] == t["my_paid"] + t["opp_paid"]
+
+
+def test_design_balance():
+    for v in (0, 1):
+        full = build_version(StimulusConfig(candidates_per_condition=2), v)
+        p2 = [s for s in full["scenarios"] if s["part"] == 2]
+        assert len(full["scenarios"]) == 12 and len(p2) == 8
+        for opp in "ABC":
+            acts = {s["condition"]["test_actions"] for s in p2 if s["condition"]["opponent"] == opp}
+            assert acts == {"bet-bet", "bet-check"}
+        for opp in "BC":  # both actions after 12 shown hands
+            acts = sorted(s["condition"]["test_actions"] for s in p2
+                          if s["condition"]["opponent"] == opp and s["condition"]["n_hands"] == 12)
+            assert acts == ["bet-bet", "bet-check"]
+        assert sorted(s["condition"]["hand_kind"] for s in p2) == ["high"] * 4 + ["pair"] * 4
+        for s in full["scenarios"]:
+            kind, name = s["condition"]["hand_kind"], s["test"]["own_hand"]
+            if kind == "pair":
+                assert name.startswith("pair of")
+            if kind == "high":
+                assert name.endswith(" high") and "flush" not in name
+            if kind == "big":
+                assert "flush" in name or "straight" in name
 
 
 def test_comprehension_answers(version):

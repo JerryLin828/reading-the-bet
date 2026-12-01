@@ -23,7 +23,7 @@ from scipy.stats import beta as beta_dist
 
 from .evaluator import FLUSH, PAIR
 from .game import BET
-from .opponent import PastHand, bucket
+from .opponent import WEAK, PastHand, bucket
 from .strength import get_tables
 
 GRID = np.round(np.arange(0.025, 1.0, 0.05), 3)  # 20 values per parameter
@@ -62,6 +62,9 @@ class Posterior:
     hand_class: np.ndarray       # P(high card, pair, flush or better)
     outcome: np.ndarray          # P(observer wins, ties, loses)
     joint_theta: np.ndarray = field(repr=False)  # (20, 20) over (b, v)
+    # The opponent-hand groups of the test hand and their posterior probabilities.
+    groups: tuple = field(default=(), repr=False)
+    group_probs: np.ndarray | None = field(default=None, repr=False)
 
     @property
     def b_mean(self) -> float:
@@ -150,7 +153,24 @@ def infer_from_log_theta(log_theta: np.ndarray, test: TestHand | None) -> Poster
     for g_i, g in enumerate(groups):
         hand_cls[g.hand_class] += per_group[g_i]
         outcome[g.outcome] += per_group[g_i]
-    return Posterior(theta.sum(1), theta.sum(0), hand_cls, outcome, theta)
+    return Posterior(theta.sum(1), theta.sum(0), hand_cls, outcome, theta, groups, per_group)
+
+
+def action_values(test: TestHand, post: Posterior, my_paid: int, opp_paid: int) -> dict[str, float]:
+    """Expected net chips of each available round-2 action under a posterior.
+
+    Facing a bet: call (showdown for opp_paid each) or fold (lose my_paid).
+    After a check: check (showdown for my_paid each) or bet 4, where the
+    opponent folds a weak hand (we win opp_paid) and calls otherwise (showdown
+    for my_paid + 4 each). Ties pay nothing.
+    """
+    sign = {WIN: 1.0, TIE: 0.0, LOSE: -1.0}
+    edge = sum(pr * sign[g.outcome] for g, pr in zip(post.groups, post.group_probs))  # P(win) - P(lose)
+    if test.opponent_actions[1] == BET:
+        return {"call": opp_paid * edge, "fold": -float(my_paid)}
+    bet = sum(pr * (opp_paid if g.k2 == WEAK else (my_paid + 4) * sign[g.outcome])
+              for g, pr in zip(post.groups, post.group_probs))
+    return {"check": my_paid * edge, "bet": float(bet)}
 
 
 def call_value(test: TestHand, outcome: np.ndarray) -> float:

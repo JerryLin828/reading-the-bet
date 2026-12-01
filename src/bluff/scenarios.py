@@ -1,18 +1,27 @@
 """Build experiment scenarios (stimuli) with every model's predictions attached.
 
 Each scenario shows one opponent: optionally a cover story, a history of shown
-hands against another player, then a test hand where the opponent bets both
-rounds against the participant's cards. Part 1 varies the cover story with no
-history; Part 2 crosses history length (4 or 12 hands) x opponent (A, B or C;
-see stimuli.OPPONENTS), two trials per cell. Every opponent bets in half of its
-shown hands, so betting frequency never distinguishes them.
+hands against another player, then a test hand against the participant. The
+opponent bets in round 1, then either bets again (the participant calls or
+folds) or checks (the participant checks or bets).
 
-For each Part 2 condition several random card draws are tried and the one where
-the models disagree most is kept, so each trial is as informative as possible.
+12 scored hands per version:
+  Part 1 (4): no history; cover story "none" or "bluffs a lot", each with one
+    bet-bet hand and one bet-check hand.
+  Part 2 (8): opponent A, B or C (see stimuli.OPPONENTS) x history of 4 or 12
+    hands, plus a second 12-hand trial for B and C. Every opponent bets in half
+    of its shown hands, so betting frequency never distinguishes them.
+Within a version each opponent gets both a bet-bet and a bet-check hand (B and
+C after 12 shown hands as well), and the participant holds four high-card hands
+and four pairs. The two versions swap these assignments, so across participants
+every combination appears.
+
+For each Part 2 hand several random histories are tried and the one where the
+models disagree most is kept, so each trial is as informative as possible.
 
 Every scenario also stores a hidden `answer`: an opponent hand sampled from a
-"true" style consistent with the history, for scoring and feedback. It must
-never be shown before the participant responds.
+"true" style consistent with the history, for scoring and the end summary. It
+must never be shown before the participant responds.
 """
 
 from __future__ import annotations
@@ -24,11 +33,11 @@ import numpy as np
 
 from .cards import card_to_str
 from .evaluator import describe, score
-from .game import BET, CALL, Deal, State
-from .inference import LOSE, Prior, TestHand
+from .game import BET, CALL, CHECK, Deal, State
+from .inference import LOSE, Prior, TestHand, action_values, infer_from_log_theta
 from .models import ALL_MODELS, CardBlind, FixedStyle, Forgetting, FullBayes
-from .opponent import PastHand, Style, bucket
-from .stimuli import opponent_history, sample_test_hands
+from .opponent import MEDIUM, PastHand, Style, bucket
+from .stimuli import opponent_history, sample_test_hand
 from .strength import get_tables
 
 DEFAULT_PRIOR = Prior()
@@ -51,15 +60,16 @@ OPPONENT_NAMES = ["Fox", "Owl", "Otter", "Heron", "Badger", "Lynx", "Raven", "Ha
                   "Marten", "Stoat", "Bison", "Gecko", "Ibis", "Koala"]
 
 
+BET_BET, BET_CHECK = (BET, BET), (BET, CHECK)
+EXTRA_LONG = ("B", "C")  # opponents that get a second 12-hand trial
+
+
 @dataclass(frozen=True)
 class StimulusConfig:
     seed: int = 0
     n_versions: int = 2
-    part1_hands_per_story: int = 2
     part2_lengths: tuple[int, ...] = (4, 12)  # even, so every opponent bets in exactly half its hands
-    part2_replicates: int = 2  # trials per (length x opponent) cell, each with different cards
     candidates_per_condition: int = 20
-    test_strength: tuple[float, float] = (0.45, 0.65)  # observer hands matched in strength
 
 
 def _models(prior: Prior):
@@ -111,11 +121,12 @@ def build_scenario(sid: str, part: int, condition: dict, history: list[PastHand]
     t = get_tables()
     opp = _sample_answer(test, true_style, rng)
     state = State(Deal((opp, test.own), test.shared))
-    for a in (test.opponent_actions[0], CALL if test.opponent_actions[0] == BET else "check",
+    for a in (test.opponent_actions[0], CALL if test.opponent_actions[0] == BET else CHECK,
               test.opponent_actions[1]):
         state = state.apply(a)
     paid_opp, paid_me = state.contributions()
     mine, theirs = score(*test.own, test.shared), score(*opp, test.shared)
+    opp_strength = float(t["round2"][opp[0], opp[1], test.shared])
 
     predictions = {}
     for m in _models(prior):
@@ -127,6 +138,25 @@ def build_scenario(sid: str, part: int, condition: dict, history: list[PastHand]
             "call_value": round(float(p.call_value), 4),
         }
     p_lose = [v["outcome"][LOSE] for v in predictions.values()]
+
+    # Benchmarks for the end-of-study summary. The ideal reader is the full
+    # Bayesian model: it picks the action with the highest expected chips.
+    # Hindsight is the best action knowing the opponent's actual cards.
+    post = infer_from_log_theta(FullBayes(prior).log_theta(history), test)
+    values = action_values(test, post, paid_me, paid_opp)
+    ideal_choice = max(values, key=values.get)
+    outcome = "win" if mine > theirs else "lose" if theirs > mine else "tie"
+    showdown = lambda stake: {"win": stake, "lose": -stake, "tie": 0}[outcome]  # noqa: E731
+    calls = bool(bucket(opp_strength) >= MEDIUM)
+    actual = ({"call": showdown(paid_opp), "fold": -paid_me} if test.opponent_actions[1] == BET
+              else {"check": showdown(paid_me), "bet": showdown(paid_me + 4) if calls else paid_opp})
+    benchmarks = {
+        "ideal_expected": {a: round(v, 3) for a, v in values.items()},
+        "ideal_choice": ideal_choice,
+        "ideal_chips": actual[ideal_choice],  # what the ideal choice actually won on this deal
+        "hindsight_choice": max(actual, key=actual.get),
+        "hindsight_chips": max(actual.values()),
+    }
     return {
         "id": sid,
         "part": part,
@@ -140,16 +170,25 @@ def build_scenario(sid: str, part: int, condition: dict, history: list[PastHand]
             "own_hand": describe(*test.own, test.shared),
             "own_strength": round(float(t["round2"][test.own[0], test.own[1], test.shared]), 3),
             "opponent_actions": list(test.opponent_actions),
-            "pot_before_call": paid_opp + paid_me,
+            # facing a bet: call or fold; after a check: check or bet
+            "decision": "call_fold" if test.opponent_actions[1] == BET else "check_bet",
+            "my_paid": paid_me,
+            "opp_paid": paid_opp,
+            "pot": paid_opp + paid_me,
             "to_call": paid_opp - paid_me,
         },
         "answer": {  # hidden until after the response
             "opponent_cards": [card_to_str(c) for c in opp],
             "opponent_hand": describe(*opp, test.shared),
             "observer_outcome": "win" if mine > theirs else "lose" if theirs > mine else "tie",
+            "opponent_strength": round(opp_strength, 3),
+            # If the participant bets after a check, the simulated opponent calls
+            # with a medium or strong hand and folds a weak one.
+            "opponent_calls_bet": bool(bucket(opp_strength) >= MEDIUM),
             "true_style": {"b": true_style.b, "v": true_style.v},
         },
         "predictions": predictions,
+        "benchmarks": benchmarks,
         "model_spread_p_lose": round(max(p_lose) - min(p_lose), 4),
     }
 
@@ -171,34 +210,57 @@ def comprehension_items(rng: np.random.Generator, n: int = 4) -> list[dict]:
 
 def build_version(cfg: StimulusConfig, version: int) -> dict:
     rng = np.random.default_rng([cfg.seed, 8, version])
-    n_part1 = len(COVER_STORIES) * cfg.part1_hands_per_story
-    n_part2 = len(cfg.part2_lengths) * len(SHOWN) * cfg.part2_replicates
-    tests = sample_test_hands(rng, n_part1 + n_part2, cfg.test_strength)
     names = list(rng.permutation(OPPONENT_NAMES))
     scenarios = []
-
     i = 0
-    for story, (text, prior) in COVER_STORIES.items():
-        for _ in range(cfg.part1_hands_per_story):
+
+    # Part 1: one bet-bet hand (high card) and one bet-check hand per cover story;
+    # the bet-check hands are a big hand or a pair, swapped between versions.
+    second_kinds = ["big", "pair"] if version % 2 == 0 else ["pair", "big"]
+    for (story, (text, prior)), second in zip(COVER_STORIES.items(), second_kinds):
+        for actions, kind in ((BET_BET, "high"), (BET_CHECK, second)):
+            test = sample_test_hand(rng, kind, actions)
             scenarios.append(build_scenario(
-                f"v{version}-p1-{i:02d}", 1, {"cover_story": story}, [], tests[i], prior, text,
-                TRUE_STYLE[story], names[i % len(names)], rng))
+                f"v{version}-p1-{i:02d}", 1,
+                {"cover_story": story, "test_actions": "-".join(actions), "hand_kind": kind},
+                [], test, prior, text, TRUE_STYLE[story], names[i % len(names)], rng))
             i += 1
 
-    # Every opponent bets in half of its shown hands; only which hands it bets differs.
-    for n in cfg.part2_lengths:
-        for kind, shown in SHOWN.items():
-            for rep in range(cfg.part2_replicates):
-                test = tests[i]
-                candidates = [opponent_history(rng, kind, n, n // 2)
-                              for _ in range(cfg.candidates_per_condition)]
-                history = max(candidates, key=lambda h: _spread(h, test, DEFAULT_PRIOR))
-                scenarios.append(build_scenario(
-                    f"v{version}-p2-{i:02d}", 2,
-                    {"n_hands": n, "opponent": kind, "shown_hands": shown, "replicate": rep},
-                    history, test, DEFAULT_PRIOR, None, TRUE_STYLE[shown],
-                    names[i % len(names)], rng))
-                i += 1
+    # Part 2: one hand per opponent x history length. Actions alternate so each
+    # opponent gets one bet-bet and one bet-check hand; hand kind follows length.
+    for li, n in enumerate(cfg.part2_lengths):
+        for ki, (kind, shown) in enumerate(SHOWN.items()):
+            actions = BET_BET if (li + ki + version) % 2 == 0 else BET_CHECK
+            hand_kind = "high" if (li + version) % 2 == 0 else "pair"
+            test = sample_test_hand(rng, hand_kind, actions)
+            candidates = [opponent_history(rng, kind, n, n // 2) for _ in range(cfg.candidates_per_condition)]
+            history = max(candidates, key=lambda h: _spread(h, test, DEFAULT_PRIOR))
+            scenarios.append(build_scenario(
+                f"v{version}-p2-{i:02d}", 2,
+                {"n_hands": n, "opponent": kind, "shown_hands": shown,
+                 "test_actions": "-".join(actions), "hand_kind": hand_kind},
+                history, test, DEFAULT_PRIOR, None, TRUE_STYLE[shown], names[i % len(names)], rng))
+            i += 1
+
+    # Two extra hands for the most informative cells: B and C with the longest
+    # history, each with the other opponent action, so within a version B and C
+    # get both a bet-bet and a bet-check hand after 12 shown hands. Hand kinds
+    # differ between them, giving 4 high-card hands and 4 pairs in Part 2.
+    li, n = len(cfg.part2_lengths) - 1, cfg.part2_lengths[-1]
+    for ki, (kind, shown) in enumerate(SHOWN.items()):
+        if kind not in EXTRA_LONG:
+            continue
+        actions = BET_CHECK if (li + ki + version) % 2 == 0 else BET_BET
+        hand_kind = "high" if (ki + version) % 2 == 0 else "pair"
+        test = sample_test_hand(rng, hand_kind, actions)
+        candidates = [opponent_history(rng, kind, n, n // 2) for _ in range(cfg.candidates_per_condition)]
+        history = max(candidates, key=lambda h: _spread(h, test, DEFAULT_PRIOR))
+        scenarios.append(build_scenario(
+            f"v{version}-p2-{i:02d}", 2,
+            {"n_hands": n, "opponent": kind, "shown_hands": shown,
+             "test_actions": "-".join(actions), "hand_kind": hand_kind},
+            history, test, DEFAULT_PRIOR, None, TRUE_STYLE[shown], names[i % len(names)], rng))
+        i += 1
 
     return {
         "version": version,

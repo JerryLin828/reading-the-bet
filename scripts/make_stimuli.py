@@ -35,7 +35,7 @@ def main():
         with open(out / f"version_{v}.json", "w") as f:
             json.dump(version, f, indent=1)
         for s in version["scenarios"]:
-            cond = {f"cond_{k}": "" for k in ("cover_story", "n_hands", "opponent", "shown_hands", "replicate")}
+            cond = {f"cond_{k}": "" for k in ("cover_story", "n_hands", "opponent", "shown_hands", "test_actions", "hand_kind")}
             cond.update({f"cond_{k}": val for k, val in s["condition"].items()})
             rows.append({
                 "id": s["id"], "part": s["part"], **cond,

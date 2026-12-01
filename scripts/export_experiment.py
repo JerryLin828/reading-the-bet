@@ -14,18 +14,18 @@ import numpy as np
 
 from bluff.cards import card_to_str
 from bluff.evaluator import CATEGORY_NAMES, category, describe, score
-from bluff.scenarios import COVER_STORIES, TRUE_STYLE, build_scenario
-from bluff.stimuli import opponent_history, sample_test_hands
+from bluff.scenarios import BET_BET, COVER_STORIES, TRUE_STYLE, build_scenario
+from bluff.stimuli import opponent_history, sample_test_hand
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC, OUT = ROOT / "stimuli", ROOT / "experiment" / "stimuli"
-CLIENT_FIELDS = ("id", "part", "condition", "opponent_name", "cover_story", "history", "test", "answer")
+CLIENT_FIELDS = ("id", "part", "condition", "opponent_name", "cover_story", "history", "test", "answer", "benchmarks")
 
 
 def practice_scenario() -> dict:
     """One short, easy hand used only to teach the interface (not analyzed)."""
     rng = np.random.default_rng([2026, 12, 1])
-    test = sample_test_hands(rng, 1, (0.45, 0.65))[0]
+    test = sample_test_hand(rng, "big", BET_BET)  # a big hand: a fun, easy start
     history = opponent_history(rng, "A", 3, 1)
     s = build_scenario("practice", 0, {"practice": True}, history, test, COVER_STORIES["none"][1],
                        None, TRUE_STYLE["bets were strong"], "Moth", rng)

@@ -20,19 +20,19 @@ Then open:
 
 The page must be served over HTTP: opening `index.html` as a file blocks loading the stimuli.
 
-## Flow (about 15 minutes)
+## Flow (about 12 minutes)
 
 1. Consent and two background questions (poker experience, knowledge of hand rankings)
 2. Tutorial: rules, hand rankings with examples, what participants will do
 3. Comprehension check: four "which hand wins?" questions, each followed by the answer
 4. Practice hand, always followed by the opponent's cards
-5. **Part 1:** four players with no history, two with the cover story "Regulars at this table say this player bluffs a lot" (random order)
-6. **Part 2:** twelve players, each with 4 or 12 shown hands: opponents A, B and C × 2 history lengths × 2 trials (random order), with an attention check halfway. Every opponent bets in half of its shown hands.
-7. Two optional open questions, a summary of how every hand turned out, saving the data
+5. **Part 1 (4 hands):** players with no history; two with the cover story "Regulars at this table say this player bluffs a lot". Each story gets one hand where the opponent bets twice and one where they bet, then check (random order).
+6. **Part 2 (8 hands):** opponents A, B and C × 4 or 12 shown hands, plus a second 12-hand trial for B and C (random order), with an attention check halfway. Every opponent bets in half of its shown hands. In each version every opponent gets both a bet-bet and a bet-check hand (B and C also after 12 shown hands), and the participant holds four high-card hands and four pairs; the two versions swap these.
+7. Two optional open questions, then **How you did**: the participant's chips next to two benchmarks (a perfect reader of the players, i.e. the full Bayesian model choosing the best action from each history, and the best possible knowing every card), with every hand's outcome. Then saving the data.
 
-Every hand shown (history hands and the participant's own hand) comes with its strength, the share of possible hands it beats, so that hand names like "ace high" cannot mislead.
+Every hand shown (history hands and the participant's own hand) comes with its **strength after the shared card** on a 1-10 scale (share of possible hands it beats, mapped linearly), so that hand names like "ace high" cannot mislead.
 
-Each poker trial: the opponent's earlier hands appear one row at a time (or all at once with "Show all now"); an animated deal; two sliders that must be moved; then call or fold.
+Each poker trial: the opponent's earlier hands appear one row at a time (or all at once with "Show all now"); an animated deal in which the opponent bets in round 1 and then bets or checks; two 1-10 ratings that must be moved ("How likely is it that you will win this hand?" and "When [player] has a weak hand, how often do you think [player] bets anyway?"); then call or fold after a bet, or check or bet 4 after a check. If the participant bets, the simulated opponent calls with a medium or strong hand and folds a weak one. The participant's own hands are high cards, pairs, and in Part 1 and the practice hand, a straight or flush.
 
 ## Saving the data
 
@@ -57,7 +57,7 @@ One JSON file per participant (`<participant_id>_v<version>.json`), a list of js
 | `consent` | `response` (0 = agree) |
 | `background` | `response.poker_experience`, `response.knows_rankings` |
 | `comprehension` | `item`, `answer`, `correct` |
-| `practice`, `poker` | `scenario_id`, `part`, `condition`, `opponent_name`, `n_history`, `p_better` (0-1), `bluff_rating` (0-1), `choice` (call/fold), `outcome`, `chips_vs_fold`, `rt_history_ms`, `rt_decision_ms`, `slider_moves`, `used_show_all`, `feedback_shown` |
+| `practice`, `poker` | `scenario_id`, `part`, `condition` (incl. `test_actions`, `hand_kind`), `opponent_name`, `n_history`, `decision_type` (call_fold / check_bet), `win_rating` and `bluff_rating` (1-10), `p_win` and `p_bluff` (the same mapped to 0-1), `choice` (call/fold/check/bet), `outcome`, `chips` (net chips on the hand), `rt_history_ms`, `rt_decision_ms`, `slider_moves`, `used_show_all`, `feedback_shown` |
 | `attention` | `passed` |
 | `debrief_questions` | `response.strategy`, `response.confusing` |
 

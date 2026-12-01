@@ -76,7 +76,7 @@
     type: jsPsychHtmlButtonResponse,
     stimulus: `<div class="pk-page">
       <h2>Reading the bet</h2>
-      <p>This is a short study about how people read other players in a simple card game. It takes about 15 minutes.</p>
+      <p>This is a short study about how people read other players in a simple card game. It takes about 12 minutes.</p>
       <p>You will watch some players' earlier hands, then decide whether to call their bets. There are no right or wrong ways to think about it; we are interested in your judgments.</p>
       <p>Participation is voluntary and anonymous: we do not record your name or any contact details. You can stop at any time by closing this window. Questions: ${CFG.contact}.</p>
       <p>Do you agree to take part?</p></div>`,
@@ -117,12 +117,12 @@
       <p>With three cards, hands rank from best to worst like this. Within a type, higher cards win.</p>
       <table class="pk-table pk-rankings"><thead><tr><th>Type</th><th>Examples</th><th>Name</th></tr></thead><tbody>${exampleRows}</tbody></table>
       <p class="pk-muted">Most hands are just "high card", so even an ace-high hand beats many others. A straight beats a flush here because it is rarer with three cards.</p>
-      <p>To make this easier, every hand you see comes with its <b>strength</b>: the share of possible hands it beats. For example, ${strengthHTML(0.82)} means the hand beats 82% of the hands the other player could have. The same name can mean different strengths: if the shared card is an ace, <i>everyone</i> has at least ace high, so ace high is then weak.</p>`),
+      <p>To make this easier, every hand you see comes with its <b>strength after the shared card</b> (like the flop in Texas Hold'em), from 1 (weakest) to 10 (strongest). For example, ${strengthHTML(0.82)} means the hand beats about 80% of the hands the other player could have. The same name can mean different strengths: if the shared card is an ace, <i>everyone</i> has at least ace high, so ace high is then weak.</p>`),
     page(`<h2>What you will do</h2>
       <p>You will meet several different players. For most of them, you first see <b>their last few hands</b> against other people: their cards, whether they bet or checked, and how each hand ended.</p>
-      <p>Then you play one hand against them. They bet in both rounds. Before you decide, you answer two questions:</p>
-      <ol><li>How likely is it that their hand is better than yours?</li><li>When they have a weak hand, how often do they bet anyway (bluff)?</li></ol>
-      <p>Then you choose to <b>call</b> or <b>fold</b>.</p>
+      <p>Then you play one hand against them. They bet in round 1, and you call. After the shared card, they either <b>bet again</b> or <b>check</b>. Before you decide, you answer two questions on a scale from 1 to 10:</p>
+      <ol><li>How likely is it that you will win this hand?</li><li>When they have a weak hand, how often do they bet anyway (bluff)?</li></ol>
+      <p>Then you choose: if they bet, <b>call</b> or <b>fold</b>; if they checked, <b>check</b> or <b>bet</b> 4 chips yourself.</p>
       <p>Each player has their own style, and what you learn about one player says nothing about the next. First, a quick check of the hand rankings.</p>`),
   ];
 
@@ -194,14 +194,26 @@
     type: jsPsychHtmlButtonResponse,
     stimulus: () => {
       const trials = jsPsych.data.get().filter({ task: "poker" }).values();
-      const chips = trials.reduce((a, d) => a + d.chips_vs_fold, 0);
+      const scen = (d) => S.scenarios.find((x) => x.id === d.scenario_id);
+      const total = (f) => trials.reduce((a, d) => a + f(d), 0);
+      const mine = total((d) => d.chips);
+      const ideal = total((d) => scen(d).benchmarks.ideal_chips);
+      const best = total((d) => scen(d).benchmarks.hindsight_chips);
+      const signed = (x) => (x > 0 ? `+${x}` : `${x}`);
       const rows = trials.map((d) => {
-        const sc = S.scenarios.find((x) => x.id === d.scenario_id);
-        return `<tr><td>${d.opponent_name}</td><td>${d.choice}</td><td>${cardsHTML(sc.answer.opponent_cards, { small: true })} ${sc.answer.opponent_hand}</td><td>${{ win: "you", lose: d.opponent_name, tie: "tie" }[d.outcome]}</td></tr>`;
+        const sc = scen(d);
+        return `<tr><td>${d.opponent_name}</td><td>${sc.test.own_hand}</td><td>${d.choice}</td>
+          <td>${cardsHTML(sc.answer.opponent_cards, { small: true })} ${sc.answer.opponent_hand}</td>
+          <td>${signed(d.chips)}</td><td>${signed(sc.benchmarks.ideal_chips)}</td><td>${signed(sc.benchmarks.hindsight_chips)}</td></tr>`;
       }).join("");
-      return `<div class="pk-page"><h2>How your hands turned out</h2>
-        <p>Compared with folding every time, your calls ${chips >= 0 ? "won" : "lost"} <b>${Math.abs(chips)} chips</b>.</p>
-        <table class="pk-table"><thead><tr><th>Player</th><th>You</th><th>They had</th><th>Better hand</th></tr></thead><tbody>${rows}</tbody></table>
+      return `<div class="pk-page"><h2>How you did</h2>
+        <div class="pk-score-cards">
+          <div><span class="pk-muted">Your chips</span><b>${signed(mine)}</b></div>
+          <div><span class="pk-muted">A perfect reader of the players</span><b>${signed(ideal)}</b></div>
+          <div><span class="pk-muted">Best possible, knowing every card</span><b>${signed(best)}</b></div>
+        </div>
+        <p class="pk-muted">The "perfect reader" makes the best choice from each player's history alone, without seeing their cards. That is the realistic target; "best possible" needs perfect knowledge, so nobody can expect to reach it.</p>
+        <table class="pk-table"><thead><tr><th>Player</th><th>Your hand</th><th>You</th><th>They had</th><th>You won</th><th>Perfect reader</th><th>Best possible</th></tr></thead><tbody>${rows}</tbody></table>
         <p class="pk-muted">The players were simulated, each with a fixed style of betting. We are studying how people learn a player's style from their earlier hands.</p></div>`;
     },
     choices: ["Finish"],

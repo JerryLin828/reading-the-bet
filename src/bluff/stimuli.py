@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from .evaluator import FLUSH, HIGH_CARD, PAIR, STRAIGHT
 from .game import BET, CHECK, deal
 from .inference import TestHand
 from .opponent import STRONG, WEAK, PastHand, find_past_hand
@@ -68,6 +69,26 @@ def abc_histories(rng: np.random.Generator, n: int) -> dict[str, list[PastHand]]
 def ab_histories(rng: np.random.Generator, n: int) -> tuple[list[PastHand], list[PastHand]]:
     """Opponents A (bets strong hands) and B (bets weak hands), each betting in half of n hands."""
     return controlled_history(rng, n, n // 2, True), controlled_history(rng, n, n // 2, False)
+
+
+HAND_KINDS = {
+    # kind: (allowed hand categories, strength range once the shared card is out)
+    "high": ((HIGH_CARD,), (0.45, 0.65)),      # middling: the decision depends on reading the opponent
+    "pair": ((PAIR,), (0.0, 0.9)),            # low to middle pairs; top pairs are near-certain winners
+    "big": ((FLUSH, STRAIGHT), (0.0, 1.0)),    # mostly for variety
+}
+
+
+def sample_test_hand(rng: np.random.Generator, kind: str, actions: tuple[str, str]) -> TestHand:
+    """One observer hand of a given kind (see HAND_KINDS)."""
+    t = get_tables()
+    categories, (lo, hi) = HAND_KINDS[kind]
+    while True:
+        d = deal(rng)
+        own = d.private[1]
+        if t["categories"][own[0], own[1], d.shared] in categories \
+                and lo <= t["round2"][own[0], own[1], d.shared] <= hi:
+            return TestHand(own, d.shared, actions)
 
 
 def sample_test_hands(

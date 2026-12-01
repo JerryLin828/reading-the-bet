@@ -3,78 +3,72 @@
  "config": {
   "seed": 0,
   "n_versions": 2,
-  "part1_hands_per_story": 2,
   "part2_lengths": [
    4,
    12
   ],
-  "part2_replicates": 2,
-  "candidates_per_condition": 20,
-  "test_strength": [
-   0.45,
-   0.65
-  ]
+  "candidates_per_condition": 20
  },
  "comprehension": [
   {
    "hand_a": [
-    "4s",
-    "7h",
-    "3d"
+    "6d",
+    "5s",
+    "5d"
    ],
    "hand_b": [
-    "Ah",
-    "Jh",
-    "Kh"
+    "8s",
+    "Kc",
+    "7h"
    ],
-   "hand_a_name": "seven high",
-   "hand_b_name": "ace-high flush",
+   "hand_a_name": "pair of fives",
+   "hand_b_name": "king high",
+   "answer": "a"
+  },
+  {
+   "hand_a": [
+    "8s",
+    "Jh",
+    "9d"
+   ],
+   "hand_b": [
+    "9h",
+    "Td",
+    "9c"
+   ],
+   "hand_a_name": "jack high",
+   "hand_b_name": "pair of nines",
    "answer": "b"
   },
   {
    "hand_a": [
-    "9h",
-    "9c",
-    "Kd"
+    "6h",
+    "Kd",
+    "Kc"
    ],
    "hand_b": [
-    "3h",
-    "5d",
-    "Jd"
+    "7s",
+    "4d",
+    "Qh"
    ],
-   "hand_a_name": "pair of nines",
-   "hand_b_name": "jack high",
+   "hand_a_name": "pair of kings",
+   "hand_b_name": "queen high",
    "answer": "a"
   },
   {
    "hand_a": [
-    "Qh",
-    "Qs",
-    "Ad"
-   ],
-   "hand_b": [
-    "6s",
-    "5d",
-    "5s"
-   ],
-   "hand_a_name": "pair of queens",
-   "hand_b_name": "pair of fives",
-   "answer": "a"
-  },
-  {
-   "hand_a": [
-    "5h",
-    "Kh",
+    "6d",
+    "Jh",
     "6h"
    ],
    "hand_b": [
-    "6d",
-    "Qc",
-    "Jc"
+    "4d",
+    "Kd",
+    "Ks"
    ],
-   "hand_a_name": "king-high flush",
-   "hand_b_name": "queen high",
-   "answer": "a"
+   "hand_a_name": "pair of sixes",
+   "hand_b_name": "pair of kings",
+   "answer": "b"
   }
  ],
  "scenarios": [
@@ -82,129 +76,40 @@
    "id": "v0-p1-00",
    "part": 1,
    "condition": {
-    "cover_story": "none"
-   },
-   "opponent_name": "Gecko",
-   "cover_story": null,
-   "history": [],
-   "test": {
-    "own_cards": [
-     "Qd",
-     "9s"
-    ],
-    "shared": "7s",
-    "own_hand": "queen high",
-    "own_strength": 0.463,
-    "opponent_actions": [
-     "bet",
-     "bet"
-    ],
-    "pot_before_call": 10,
-    "to_call": 4
-   },
-   "answer": {
-    "opponent_cards": [
-     "5h",
-     "Ad"
-    ],
-    "opponent_hand": "ace high",
-    "observer_outcome": "lose",
-    "true_style": {
-     "b": 0.2857142857142857,
-     "v": 0.7142857142857143
-    }
-   },
-   "predictions": {
-    "full Bayesian": {
-     "hand_class": [
-      0.6411,
-      0.2492,
-      0.1096
-     ],
-     "outcome": [
-      0.2608,
-      0.0071,
-      0.7321
-     ],
-     "bluff": 0.3266,
-     "call_value": -0.299
-    },
-    "fixed style": {
-     "hand_class": [
-      0.6331,
-      0.2544,
-      0.1125
-     ],
-     "outcome": [
-      0.247,
-      0.0072,
-      0.7458
-     ],
-     "bluff": 0.2857,
-     "call_value": -0.4915
-    },
-    "frequency heuristic": {
-     "hand_class": [
-      0.6411,
-      0.2492,
-      0.1096
-     ],
-     "outcome": [
-      0.2608,
-      0.0071,
-      0.7321
-     ],
-     "bluff": 0.3266,
-     "call_value": -0.299
-    },
-    "forgetting": {
-     "hand_class": [
-      0.6411,
-      0.2492,
-      0.1096
-     ],
-     "outcome": [
-      0.2608,
-      0.0071,
-      0.7321
-     ],
-     "bluff": 0.3266,
-     "call_value": -0.299
-    }
-   },
-   "model_spread_p_lose": 0.0137
-  },
-  {
-   "id": "v0-p1-01",
-   "part": 1,
-   "condition": {
-    "cover_story": "none"
+    "cover_story": "none",
+    "test_actions": "bet-bet",
+    "hand_kind": "high"
    },
    "opponent_name": "Bison",
    "cover_story": null,
    "history": [],
    "test": {
     "own_cards": [
-     "6c",
-     "Qd"
+     "Kh",
+     "2h"
     ],
-    "shared": "Kc",
+    "shared": "Ts",
     "own_hand": "king high",
-    "own_strength": 0.592,
+    "own_strength": 0.509,
     "opponent_actions": [
      "bet",
      "bet"
     ],
-    "pot_before_call": 10,
+    "decision": "call_fold",
+    "my_paid": 3,
+    "opp_paid": 7,
+    "pot": 10,
     "to_call": 4
    },
    "answer": {
     "opponent_cards": [
-     "Tc",
+     "Td",
      "Ad"
     ],
-    "opponent_hand": "ace high",
+    "opponent_hand": "pair of tens",
     "observer_outcome": "lose",
+    "opponent_strength": 0.884,
+    "opponent_calls_bet": true,
     "true_style": {
      "b": 0.2857142857142857,
      "v": 0.7142857142857143
@@ -213,190 +118,337 @@
    "predictions": {
     "full Bayesian": {
      "hand_class": [
-      0.6243,
-      0.2768,
-      0.0989
+      0.6078,
+      0.2571,
+      0.1352
      ],
      "outcome": [
-      0.3604,
-      0.0069,
-      0.6327
+      0.2953,
+      0.0061,
+      0.6986
      ],
-     "bluff": 0.3223,
-     "call_value": 1.094
+     "bluff": 0.3234,
+     "call_value": 0.1765
     },
     "fixed style": {
      "hand_class": [
-      0.6161,
-      0.2826,
-      0.1013
+      0.5991,
+      0.2625,
+      0.1384
      ],
      "outcome": [
-      0.3477,
-      0.007,
-      0.6453
+      0.281,
+      0.0062,
+      0.7127
      ],
      "bluff": 0.2857,
-     "call_value": 0.917
+     "call_value": -0.0219
     },
     "frequency heuristic": {
      "hand_class": [
-      0.6243,
-      0.2768,
-      0.0989
+      0.6078,
+      0.2571,
+      0.1352
      ],
      "outcome": [
-      0.3604,
-      0.0069,
-      0.6327
+      0.2953,
+      0.0061,
+      0.6986
      ],
-     "bluff": 0.3223,
-     "call_value": 1.094
+     "bluff": 0.3234,
+     "call_value": 0.1765
     },
     "forgetting": {
      "hand_class": [
-      0.6243,
-      0.2768,
-      0.0989
+      0.6078,
+      0.2571,
+      0.1352
      ],
      "outcome": [
-      0.3604,
-      0.0069,
-      0.6327
+      0.2953,
+      0.0061,
+      0.6986
      ],
-     "bluff": 0.3223,
-     "call_value": 1.094
+     "bluff": 0.3234,
+     "call_value": 0.1765
     }
    },
-   "model_spread_p_lose": 0.0126
+   "benchmarks": {
+    "ideal_expected": {
+     "call": -2.823,
+     "fold": -3.0
+    },
+    "ideal_choice": "call",
+    "ideal_chips": -7,
+    "hindsight_choice": "fold",
+    "hindsight_chips": -3
+   },
+   "model_spread_p_lose": 0.0141
+  },
+  {
+   "id": "v0-p1-01",
+   "part": 1,
+   "condition": {
+    "cover_story": "none",
+    "test_actions": "bet-check",
+    "hand_kind": "big"
+   },
+   "opponent_name": "Raven",
+   "cover_story": null,
+   "history": [],
+   "test": {
+    "own_cards": [
+     "8d",
+     "7d"
+    ],
+    "shared": "4d",
+    "own_hand": "eight-high flush",
+    "own_strength": 0.923,
+    "opponent_actions": [
+     "bet",
+     "check"
+    ],
+    "decision": "check_bet",
+    "my_paid": 3,
+    "opp_paid": 3,
+    "pot": 6,
+    "to_call": 0
+   },
+   "answer": {
+    "opponent_cards": [
+     "Jd",
+     "Ah"
+    ],
+    "opponent_hand": "ace high",
+    "observer_outcome": "win",
+    "opponent_strength": 0.716,
+    "opponent_calls_bet": true,
+    "true_style": {
+     "b": 0.2857142857142857,
+     "v": 0.7142857142857143
+    }
+   },
+   "predictions": {
+    "full Bayesian": {
+     "hand_class": [
+      0.8549,
+      0.1031,
+      0.0419
+     ],
+     "outcome": [
+      0.9593,
+      0.0,
+      0.0407
+     ],
+     "bluff": 0.2855,
+     "call_value": NaN
+    },
+    "fixed style": {
+     "hand_class": [
+      0.8503,
+      0.1069,
+      0.0428
+     ],
+     "outcome": [
+      0.9585,
+      0.0,
+      0.0415
+     ],
+     "bluff": 0.2857,
+     "call_value": NaN
+    },
+    "frequency heuristic": {
+     "hand_class": [
+      0.8549,
+      0.1031,
+      0.0419
+     ],
+     "outcome": [
+      0.9593,
+      0.0,
+      0.0407
+     ],
+     "bluff": 0.2855,
+     "call_value": NaN
+    },
+    "forgetting": {
+     "hand_class": [
+      0.8549,
+      0.1031,
+      0.0419
+     ],
+     "outcome": [
+      0.9593,
+      0.0,
+      0.0407
+     ],
+     "bluff": 0.2855,
+     "call_value": NaN
+    }
+   },
+   "benchmarks": {
+    "ideal_expected": {
+     "check": 2.756,
+     "bet": 4.825
+    },
+    "ideal_choice": "bet",
+    "ideal_chips": 7,
+    "hindsight_choice": "bet",
+    "hindsight_chips": 7
+   },
+   "model_spread_p_lose": 0.0008
   },
   {
    "id": "v0-p1-02",
    "part": 1,
    "condition": {
-    "cover_story": "bluffs a lot"
+    "cover_story": "bluffs a lot",
+    "test_actions": "bet-bet",
+    "hand_kind": "high"
+   },
+   "opponent_name": "Koala",
+   "cover_story": "Regulars at this table say this player bluffs a lot.",
+   "history": [],
+   "test": {
+    "own_cards": [
+     "9d",
+     "Kd"
+    ],
+    "shared": "7c",
+    "own_hand": "king high",
+    "own_strength": 0.568,
+    "opponent_actions": [
+     "bet",
+     "bet"
+    ],
+    "decision": "call_fold",
+    "my_paid": 3,
+    "opp_paid": 7,
+    "pot": 10,
+    "to_call": 4
+   },
+   "answer": {
+    "opponent_cards": [
+     "9h",
+     "Ts"
+    ],
+    "opponent_hand": "ten high",
+    "observer_outcome": "win",
+    "opponent_strength": 0.272,
+    "opponent_calls_bet": false,
+    "true_style": {
+     "b": 0.7,
+     "v": 0.7
+    }
+   },
+   "predictions": {
+    "full Bayesian": {
+     "hand_class": [
+      0.7341,
+      0.1731,
+      0.0928
+     ],
+     "outcome": [
+      0.5649,
+      0.0068,
+      0.4284
+     ],
+     "bluff": 0.748,
+     "call_value": 3.9554
+    },
+    "fixed style": {
+     "hand_class": [
+      0.733,
+      0.1735,
+      0.0935
+     ],
+     "outcome": [
+      0.5646,
+      0.0068,
+      0.4286
+     ],
+     "bluff": 0.7143,
+     "call_value": 3.9524
+    },
+    "frequency heuristic": {
+     "hand_class": [
+      0.7341,
+      0.1731,
+      0.0928
+     ],
+     "outcome": [
+      0.5649,
+      0.0068,
+      0.4284
+     ],
+     "bluff": 0.748,
+     "call_value": 3.9554
+    },
+    "forgetting": {
+     "hand_class": [
+      0.7341,
+      0.1731,
+      0.0928
+     ],
+     "outcome": [
+      0.5649,
+      0.0068,
+      0.4284
+     ],
+     "bluff": 0.748,
+     "call_value": 3.9554
+    }
+   },
+   "benchmarks": {
+    "ideal_expected": {
+     "call": 0.955,
+     "fold": -3.0
+    },
+    "ideal_choice": "call",
+    "ideal_chips": 7,
+    "hindsight_choice": "call",
+    "hindsight_chips": 7
+   },
+   "model_spread_p_lose": 0.0002
+  },
+  {
+   "id": "v0-p1-03",
+   "part": 1,
+   "condition": {
+    "cover_story": "bluffs a lot",
+    "test_actions": "bet-check",
+    "hand_kind": "pair"
    },
    "opponent_name": "Wolf",
    "cover_story": "Regulars at this table say this player bluffs a lot.",
    "history": [],
    "test": {
     "own_cards": [
-     "Qd",
-     "9c"
+     "7c",
+     "9d"
     ],
-    "shared": "Kc",
-    "own_hand": "king high",
-    "own_strength": 0.62,
+    "shared": "7d",
+    "own_hand": "pair of sevens",
+    "own_strength": 0.847,
     "opponent_actions": [
      "bet",
-     "bet"
+     "check"
     ],
-    "pot_before_call": 10,
-    "to_call": 4
+    "decision": "check_bet",
+    "my_paid": 3,
+    "opp_paid": 3,
+    "pot": 6,
+    "to_call": 0
    },
    "answer": {
     "opponent_cards": [
-     "5c",
-     "Th"
-    ],
-    "opponent_hand": "king high",
-    "observer_outcome": "win",
-    "true_style": {
-     "b": 0.7,
-     "v": 0.7
-    }
-   },
-   "predictions": {
-    "full Bayesian": {
-     "hand_class": [
-      0.7583,
-      0.1739,
-      0.0678
-     ],
-     "outcome": [
-      0.6151,
-      0.0076,
-      0.3773
-     ],
-     "bluff": 0.7477,
-     "call_value": 4.6643
-    },
-    "fixed style": {
-     "hand_class": [
-      0.7585,
-      0.1735,
-      0.068
-     ],
-     "outcome": [
-      0.6165,
-      0.0077,
-      0.3759
-     ],
-     "bluff": 0.7143,
-     "call_value": 4.6845
-    },
-    "frequency heuristic": {
-     "hand_class": [
-      0.7583,
-      0.1739,
-      0.0678
-     ],
-     "outcome": [
-      0.6151,
-      0.0076,
-      0.3773
-     ],
-     "bluff": 0.7477,
-     "call_value": 4.6643
-    },
-    "forgetting": {
-     "hand_class": [
-      0.7583,
-      0.1739,
-      0.0678
-     ],
-     "outcome": [
-      0.6151,
-      0.0076,
-      0.3773
-     ],
-     "bluff": 0.7477,
-     "call_value": 4.6643
-    }
-   },
-   "model_spread_p_lose": 0.0014
-  },
-  {
-   "id": "v0-p1-03",
-   "part": 1,
-   "condition": {
-    "cover_story": "bluffs a lot"
-   },
-   "opponent_name": "Stoat",
-   "cover_story": "Regulars at this table say this player bluffs a lot.",
-   "history": [],
-   "test": {
-    "own_cards": [
-     "9d",
+     "Tc",
      "Jc"
     ],
-    "shared": "Kd",
-    "own_hand": "king high",
-    "own_strength": 0.508,
-    "opponent_actions": [
-     "bet",
-     "bet"
-    ],
-    "pot_before_call": 10,
-    "to_call": 4
-   },
-   "answer": {
-    "opponent_cards": [
-     "7d",
-     "Js"
-    ],
-    "opponent_hand": "king high",
+    "opponent_hand": "jack high",
     "observer_outcome": "win",
+    "opponent_strength": 0.364,
+    "opponent_calls_bet": true,
     "true_style": {
      "b": 0.7,
      "v": 0.7
@@ -405,62 +457,72 @@
    "predictions": {
     "full Bayesian": {
      "hand_class": [
-      0.7548,
-      0.1739,
-      0.0712
+      0.7761,
+      0.1384,
+      0.0854
      ],
      "outcome": [
-      0.5041,
-      0.0076,
-      0.4883
+      0.8436,
+      0.0052,
+      0.1512
      ],
-     "bluff": 0.7477,
-     "call_value": 3.1109
+     "bluff": 0.6871,
+     "call_value": NaN
     },
     "fixed style": {
      "hand_class": [
-      0.7551,
-      0.1735,
-      0.0714
+      0.7781,
+      0.1386,
+      0.0833
      ],
      "outcome": [
-      0.5043,
-      0.0077,
-      0.4881
+      0.8444,
+      0.0051,
+      0.1505
      ],
      "bluff": 0.7143,
-     "call_value": 3.1131
+     "call_value": NaN
     },
     "frequency heuristic": {
      "hand_class": [
-      0.7548,
-      0.1739,
-      0.0712
+      0.7761,
+      0.1384,
+      0.0854
      ],
      "outcome": [
-      0.5041,
-      0.0076,
-      0.4883
+      0.8436,
+      0.0052,
+      0.1512
      ],
-     "bluff": 0.7477,
-     "call_value": 3.1109
+     "bluff": 0.6871,
+     "call_value": NaN
     },
     "forgetting": {
      "hand_class": [
-      0.7548,
-      0.1739,
-      0.0712
+      0.7761,
+      0.1384,
+      0.0854
      ],
      "outcome": [
-      0.5041,
-      0.0076,
-      0.4883
+      0.8436,
+      0.0052,
+      0.1512
      ],
-     "bluff": 0.7477,
-     "call_value": 3.1109
+     "bluff": 0.6871,
+     "call_value": NaN
     }
    },
-   "model_spread_p_lose": 0.0002
+   "benchmarks": {
+    "ideal_expected": {
+     "check": 2.077,
+     "bet": 3.458
+    },
+    "ideal_choice": "bet",
+    "ideal_chips": 7,
+    "hindsight_choice": "bet",
+    "hindsight_chips": 7
+   },
+   "model_spread_p_lose": 0.0007
   },
   {
    "id": "v0-p2-04",
@@ -469,2064 +531,63 @@
     "n_hands": 4,
     "opponent": "A",
     "shown_hands": "bets were strong",
-    "replicate": 0
-   },
-   "opponent_name": "Fox",
-   "cover_story": null,
-   "history": [
-    {
-     "opponent_cards": [
-      "Qc",
-      "Kd"
-     ],
-     "other_cards": [
-      "Kh",
-      "Ks"
-     ],
-     "shared": "Jc",
-     "opponent_actions": [
-      "bet",
-      "bet"
-     ],
-     "opponent_hand": "straight to the king",
-     "opponent_strength": 0.993,
-     "other_hand": "pair of kings",
-     "winner": "opponent"
-    },
-    {
-     "opponent_cards": [
-      "6s",
-      "8d"
-     ],
-     "other_cards": [
-      "9d",
-      "Kc"
-     ],
-     "shared": "4h",
-     "opponent_actions": [
-      "check",
-      "check"
-     ],
-     "opponent_hand": "eight high",
-     "opponent_strength": 0.111,
-     "other_hand": "king high",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
-      "9d",
-      "9c"
-     ],
-     "other_cards": [
-      "2d",
-      "Ks"
-     ],
-     "shared": "Th",
-     "opponent_actions": [
-      "bet",
-      "bet"
-     ],
-     "opponent_hand": "pair of nines",
-     "opponent_strength": 0.778,
-     "other_hand": "king high",
-     "winner": "opponent"
-    },
-    {
-     "opponent_cards": [
-      "5h",
-      "4c"
-     ],
-     "other_cards": [
-      "Qs",
-      "5c"
-     ],
-     "shared": "2s",
-     "opponent_actions": [
-      "check",
-      "check"
-     ],
-     "opponent_hand": "five high",
-     "opponent_strength": 0.013,
-     "other_hand": "queen high",
-     "winner": "other"
-    }
-   ],
-   "test": {
-    "own_cards": [
-     "Qh",
-     "Kc"
-    ],
-    "shared": "9s",
-    "own_hand": "king high",
-    "own_strength": 0.593,
-    "opponent_actions": [
-     "bet",
-     "bet"
-    ],
-    "pot_before_call": 10,
-    "to_call": 4
-   },
-   "answer": {
-    "opponent_cards": [
-     "6s",
-     "8s"
-    ],
-    "opponent_hand": "nine-high flush",
-    "observer_outcome": "lose",
-    "true_style": {
-     "b": 0.15,
-     "v": 0.85
-    }
-   },
-   "predictions": {
-    "full Bayesian": {
-     "hand_class": [
-      0.5698,
-      0.2743,
-      0.156
-     ],
-     "outcome": [
-      0.2919,
-      0.0097,
-      0.6984
-     ],
-     "bluff": 0.1984,
-     "call_value": 0.1547
-    },
-    "fixed style": {
-     "hand_class": [
-      0.6071,
-      0.251,
-      0.1419
-     ],
-     "outcome": [
-      0.3689,
-      0.0092,
-      0.6219
-     ],
-     "bluff": 0.2857,
-     "call_value": 1.2291
-    },
-    "frequency heuristic": {
-     "hand_class": [
-      0.6108,
-      0.2485,
-      0.1407
-     ],
-     "outcome": [
-      0.3716,
-      0.009,
-      0.6194
-     ],
-     "bluff": 0.3023,
-     "call_value": 1.2655
-    },
-    "forgetting": {
-     "hand_class": [
-      0.5758,
-      0.2705,
-      0.1537
-     ],
-     "outcome": [
-      0.3041,
-      0.0096,
-      0.6863
-     ],
-     "bluff": 0.2141,
-     "call_value": 0.3244
-    }
-   },
-   "model_spread_p_lose": 0.079
-  },
-  {
-   "id": "v0-p2-05",
-   "part": 2,
-   "condition": {
-    "n_hands": 4,
-    "opponent": "A",
-    "shown_hands": "bets were strong",
-    "replicate": 1
-   },
-   "opponent_name": "Ibis",
-   "cover_story": null,
-   "history": [
-    {
-     "opponent_cards": [
-      "2c",
-      "Ts"
-     ],
-     "other_cards": [
-      "Th",
-      "6d"
-     ],
-     "shared": "4c",
-     "opponent_actions": [
-      "check",
-      "check"
-     ],
-     "opponent_hand": "ten high",
-     "opponent_strength": 0.221,
-     "other_hand": "ten high",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
-      "6h",
-      "4c"
-     ],
-     "other_cards": [
-      "Ah",
-      "Kc"
-     ],
-     "shared": "7d",
-     "opponent_actions": [
-      "check",
-      "check"
-     ],
-     "opponent_hand": "seven high",
-     "opponent_strength": 0.088,
-     "other_hand": "ace high",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
-      "9d",
-      "9s"
-     ],
-     "other_cards": [
-      "5d",
-      "Kc"
-     ],
-     "shared": "5s",
-     "opponent_actions": [
-      "bet",
-      "bet"
-     ],
-     "opponent_hand": "pair of nines",
-     "opponent_strength": 0.886,
-     "other_hand": "pair of fives",
-     "winner": "opponent"
-    },
-    {
-     "opponent_cards": [
-      "Ac",
-      "Kd"
-     ],
-     "other_cards": [
-      "Ks",
-      "4h"
-     ],
-     "shared": "Qd",
-     "opponent_actions": [
-      "bet",
-      "bet"
-     ],
-     "opponent_hand": "straight to the ace",
-     "opponent_strength": 0.993,
-     "other_hand": "king high",
-     "winner": "opponent"
-    }
-   ],
-   "test": {
-    "own_cards": [
-     "Qh",
-     "9d"
-    ],
-    "shared": "8s",
-    "own_hand": "queen high",
-    "own_strength": 0.46,
-    "opponent_actions": [
-     "bet",
-     "bet"
-    ],
-    "pot_before_call": 10,
-    "to_call": 4
-   },
-   "answer": {
-    "opponent_cards": [
-     "Kd",
-     "Ks"
-    ],
-    "opponent_hand": "pair of kings",
-    "observer_outcome": "lose",
-    "true_style": {
-     "b": 0.15,
-     "v": 0.85
-    }
-   },
-   "predictions": {
-    "full Bayesian": {
-     "hand_class": [
-      0.584,
-      0.2716,
-      0.1444
-     ],
-     "outcome": [
-      0.171,
-      0.0059,
-      0.8231
-     ],
-     "bluff": 0.1982,
-     "call_value": -1.5642
-    },
-    "fixed style": {
-     "hand_class": [
-      0.6198,
-      0.2488,
-      0.1314
-     ],
-     "outcome": [
-      0.2407,
-      0.0063,
-      0.7529
-     ],
-     "bluff": 0.2857,
-     "call_value": -0.5853
-    },
-    "frequency heuristic": {
-     "hand_class": [
-      0.623,
-      0.2466,
-      0.1304
-     ],
-     "outcome": [
-      0.2452,
-      0.0062,
-      0.7485
-     ],
-     "bluff": 0.3017,
-     "call_value": -0.5231
-    },
-    "forgetting": {
-     "hand_class": [
-      0.5949,
-      0.2646,
-      0.1405
-     ],
-     "outcome": [
-      0.192,
-      0.006,
-      0.802
-     ],
-     "bluff": 0.2376,
-     "call_value": -1.2697
-    }
-   },
-   "model_spread_p_lose": 0.0746
-  },
-  {
-   "id": "v0-p2-06",
-   "part": 2,
-   "condition": {
-    "n_hands": 4,
-    "opponent": "B",
-    "shown_hands": "bets were weak",
-    "replicate": 0
-   },
-   "opponent_name": "Crane",
-   "cover_story": null,
-   "history": [
-    {
-     "opponent_cards": [
-      "4d",
-      "6h"
-     ],
-     "other_cards": [
-      "2s",
-      "2d"
-     ],
-     "shared": "Td",
-     "opponent_actions": [
-      "bet",
-      "bet"
-     ],
-     "opponent_hand": "ten high",
-     "opponent_strength": 0.091,
-     "other_hand": "pair of twos",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
-      "As",
-      "Ks"
-     ],
-     "other_cards": [
-      "9s",
-      "9h"
-     ],
-     "shared": "5c",
-     "opponent_actions": [
-      "check",
-      "check"
-     ],
-     "opponent_hand": "ace high",
-     "opponent_strength": 0.726,
-     "other_hand": "pair of nines",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
-      "9h",
-      "3c"
-     ],
-     "other_cards": [
-      "3d",
-      "Ks"
-     ],
-     "shared": "5s",
-     "opponent_actions": [
-      "bet",
-      "bet"
-     ],
-     "opponent_hand": "nine high",
-     "opponent_strength": 0.152,
-     "other_hand": "king high",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
-      "9h",
-      "Ah"
-     ],
-     "other_cards": [
-      "8s",
-      "Jh"
-     ],
-     "shared": "9d",
-     "opponent_actions": [
-      "check",
-      "check"
-     ],
-     "opponent_hand": "pair of nines",
-     "opponent_strength": 0.879,
-     "other_hand": "jack high",
-     "winner": "opponent"
-    }
-   ],
-   "test": {
-    "own_cards": [
-     "Kc",
-     "Ts"
-    ],
-    "shared": "5d",
-    "own_hand": "king high",
-    "own_strength": 0.574,
-    "opponent_actions": [
-     "bet",
-     "bet"
-    ],
-    "pot_before_call": 10,
-    "to_call": 4
-   },
-   "answer": {
-    "opponent_cards": [
-     "7s",
-     "8h"
-    ],
-    "opponent_hand": "eight high",
-    "observer_outcome": "win",
-    "true_style": {
-     "b": 0.85,
-     "v": 0.15
-    }
-   },
-   "predictions": {
-    "full Bayesian": {
-     "hand_class": [
-      0.7557,
-      0.1565,
-      0.0877
-     ],
-     "outcome": [
-      0.6151,
-      0.0067,
-      0.3783
-     ],
-     "bluff": 0.5844,
-     "call_value": 4.6574
-    },
-    "fixed style": {
-     "hand_class": [
-      0.6323,
-      0.2383,
-      0.1294
-     ],
-     "outcome": [
-      0.3679,
-      0.0067,
-      0.6254
-     ],
-     "bluff": 0.2857,
-     "call_value": 1.1982
-    },
-    "frequency heuristic": {
-     "hand_class": [
-      0.6362,
-      0.236,
-      0.1278
-     ],
-     "outcome": [
-      0.3697,
-      0.0066,
-      0.6237
-     ],
-     "bluff": 0.3025,
-     "call_value": 1.2225
-    },
-    "forgetting": {
-     "hand_class": [
-      0.7312,
-      0.1727,
-      0.0961
-     ],
-     "outcome": [
-      0.5687,
-      0.0067,
-      0.4246
-     ],
-     "bluff": 0.5252,
-     "call_value": 4.0088
-    }
-   },
-   "model_spread_p_lose": 0.2471
-  },
-  {
-   "id": "v0-p2-07",
-   "part": 2,
-   "condition": {
-    "n_hands": 4,
-    "opponent": "B",
-    "shown_hands": "bets were weak",
-    "replicate": 1
-   },
-   "opponent_name": "Marten",
-   "cover_story": null,
-   "history": [
-    {
-     "opponent_cards": [
-      "Ks",
-      "7s"
-     ],
-     "other_cards": [
-      "2c",
-      "8h"
-     ],
-     "shared": "9s",
-     "opponent_actions": [
-      "check",
-      "check"
-     ],
-     "opponent_hand": "king-high flush",
-     "opponent_strength": 0.952,
-     "other_hand": "nine high",
-     "winner": "opponent"
-    },
-    {
-     "opponent_cards": [
-      "2d",
-      "7s"
-     ],
-     "other_cards": [
-      "7c",
-      "7d"
-     ],
-     "shared": "6c",
-     "opponent_actions": [
-      "bet",
-      "bet"
-     ],
-     "opponent_hand": "seven high",
-     "opponent_strength": 0.057,
-     "other_hand": "pair of sevens",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
-      "3h",
-      "8c"
-     ],
-     "other_cards": [
-      "7d",
-      "7c"
-     ],
-     "shared": "5d",
-     "opponent_actions": [
-      "bet",
-      "bet"
-     ],
-     "opponent_hand": "eight high",
-     "opponent_strength": 0.092,
-     "other_hand": "pair of sevens",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
-      "2c",
-      "2d"
-     ],
-     "other_cards": [
-      "6h",
-      "9c"
-     ],
-     "shared": "Qh",
-     "opponent_actions": [
-      "check",
-      "check"
-     ],
-     "opponent_hand": "pair of twos",
-     "opponent_strength": 0.729,
-     "other_hand": "queen high",
-     "winner": "opponent"
-    }
-   ],
-   "test": {
-    "own_cards": [
-     "5c",
-     "Kd"
-    ],
-    "shared": "8s",
-    "own_hand": "king high",
-    "own_strength": 0.537,
-    "opponent_actions": [
-     "bet",
-     "bet"
-    ],
-    "pot_before_call": 10,
-    "to_call": 4
-   },
-   "answer": {
-    "opponent_cards": [
-     "5s",
-     "9d"
-    ],
-    "opponent_hand": "nine high",
-    "observer_outcome": "win",
-    "true_style": {
-     "b": 0.85,
-     "v": 0.15
-    }
-   },
-   "predictions": {
-    "full Bayesian": {
-     "hand_class": [
-      0.7581,
-      0.1552,
-      0.0867
-     ],
-     "outcome": [
-      0.5813,
-      0.0066,
-      0.4121
-     ],
-     "bluff": 0.5846,
-     "call_value": 4.1841
-    },
-    "fixed style": {
-     "hand_class": [
-      0.6131,
-      0.2475,
-      0.1394
-     ],
-     "outcome": [
-      0.3174,
-      0.0066,
-      0.6759
-     ],
-     "bluff": 0.2857,
-     "call_value": 0.4905
-    },
-    "frequency heuristic": {
-     "hand_class": [
-      0.6163,
-      0.2454,
-      0.1383
-     ],
-     "outcome": [
-      0.3204,
-      0.0065,
-      0.6731
-     ],
-     "bluff": 0.3012,
-     "call_value": 0.5307
-    },
-    "forgetting": {
-     "hand_class": [
-      0.7299,
-      0.1732,
-      0.0969
-     ],
-     "outcome": [
-      0.5314,
-      0.0067,
-      0.4619
-     ],
-     "bluff": 0.5366,
-     "call_value": 3.4867
-    }
-   },
-   "model_spread_p_lose": 0.2638
-  },
-  {
-   "id": "v0-p2-08",
-   "part": 2,
-   "condition": {
-    "n_hands": 4,
-    "opponent": "C",
-    "shown_hands": "bets were mixed",
-    "replicate": 0
-   },
-   "opponent_name": "Raven",
-   "cover_story": null,
-   "history": [
-    {
-     "opponent_cards": [
-      "2d",
-      "8h"
-     ],
-     "other_cards": [
-      "5c",
-      "Th"
-     ],
-     "shared": "9s",
-     "opponent_actions": [
-      "check",
-      "check"
-     ],
-     "opponent_hand": "nine high",
-     "opponent_strength": 0.178,
-     "other_hand": "ten high",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
-      "4c",
-      "8s"
-     ],
-     "other_cards": [
-      "5s",
-      "8c"
-     ],
-     "shared": "5h",
-     "opponent_actions": [
-      "check",
-      "check"
-     ],
-     "opponent_hand": "eight high",
-     "opponent_strength": 0.105,
-     "other_hand": "pair of fives",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
-      "As",
-      "Jh"
-     ],
-     "other_cards": [
-      "Th",
-      "9h"
-     ],
-     "shared": "Jd",
-     "opponent_actions": [
-      "bet",
-      "bet"
-     ],
-     "opponent_hand": "pair of jacks",
-     "opponent_strength": 0.889,
-     "other_hand": "straight to the jack",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
-      "2d",
-      "5s"
-     ],
-     "other_cards": [
-      "8s",
-      "Tc"
-     ],
-     "shared": "8d",
-     "opponent_actions": [
-      "bet",
-      "bet"
-     ],
-     "opponent_hand": "eight high",
-     "opponent_strength": 0.037,
-     "other_hand": "pair of eights",
-     "winner": "other"
-    }
-   ],
-   "test": {
-    "own_cards": [
-     "Qd",
-     "7c"
-    ],
-    "shared": "8s",
-    "own_hand": "queen high",
-    "own_strength": 0.451,
-    "opponent_actions": [
-     "bet",
-     "bet"
-    ],
-    "pot_before_call": 10,
-    "to_call": 4
-   },
-   "answer": {
-    "opponent_cards": [
-     "2s",
-     "9h"
-    ],
-    "opponent_hand": "nine high",
-    "observer_outcome": "win",
-    "true_style": {
-     "b": 0.5,
-     "v": 0.9
-    }
-   },
-   "predictions": {
-    "full Bayesian": {
-     "hand_class": [
-      0.6228,
-      0.2468,
-      0.1304
-     ],
-     "outcome": [
-      0.2369,
-      0.0063,
-      0.7568
-     ],
-     "bluff": 0.3299,
-     "call_value": -0.6396
-    },
-    "fixed style": {
-     "hand_class": [
-      0.6196,
-      0.2489,
-      0.1314
-     ],
-     "outcome": [
-      0.2316,
-      0.0064,
-      0.7621
-     ],
-     "bluff": 0.2857,
-     "call_value": -0.7138
-    },
-    "frequency heuristic": {
-     "hand_class": [
-      0.6228,
-      0.2467,
-      0.1305
-     ],
-     "outcome": [
-      0.2363,
-      0.0062,
-      0.7574
-     ],
-     "bluff": 0.3017,
-     "call_value": -0.6478
-    },
-    "forgetting": {
-     "hand_class": [
-      0.638,
-      0.237,
-      0.125
-     ],
-     "outcome": [
-      0.2654,
-      0.0064,
-      0.7282
-     ],
-     "bluff": 0.381,
-     "call_value": -0.2398
-    }
-   },
-   "model_spread_p_lose": 0.0339
-  },
-  {
-   "id": "v0-p2-09",
-   "part": 2,
-   "condition": {
-    "n_hands": 4,
-    "opponent": "C",
-    "shown_hands": "bets were mixed",
-    "replicate": 1
-   },
-   "opponent_name": "Hare",
-   "cover_story": null,
-   "history": [
-    {
-     "opponent_cards": [
-      "2s",
-      "9h"
-     ],
-     "other_cards": [
-      "Qd",
-      "5h"
-     ],
-     "shared": "Td",
-     "opponent_actions": [
-      "check",
-      "check"
-     ],
-     "opponent_hand": "ten high",
-     "opponent_strength": 0.251,
-     "other_hand": "queen high",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
-      "5s",
-      "4c"
-     ],
-     "other_cards": [
-      "7d",
-      "Ah"
-     ],
-     "shared": "7s",
-     "opponent_actions": [
-      "check",
-      "check"
-     ],
-     "opponent_hand": "seven high",
-     "opponent_strength": 0.056,
-     "other_hand": "pair of sevens",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
-      "Ac",
-      "5c"
-     ],
-     "other_cards": [
-      "Kd",
-      "2d"
-     ],
-     "shared": "Jc",
-     "opponent_actions": [
-      "bet",
-      "bet"
-     ],
-     "opponent_hand": "ace-high flush",
-     "opponent_strength": 0.957,
-     "other_hand": "king high",
-     "winner": "opponent"
-    },
-    {
-     "opponent_cards": [
-      "8c",
-      "5h"
-     ],
-     "other_cards": [
-      "4d",
-      "Ah"
-     ],
-     "shared": "Ts",
-     "opponent_actions": [
-      "bet",
-      "bet"
-     ],
-     "opponent_hand": "ten high",
-     "opponent_strength": 0.206,
-     "other_hand": "ace high",
-     "winner": "other"
-    }
-   ],
-   "test": {
-    "own_cards": [
-     "Kh",
-     "Th"
-    ],
-    "shared": "6s",
-    "own_hand": "king high",
-    "own_strength": 0.574,
-    "opponent_actions": [
-     "bet",
-     "bet"
-    ],
-    "pot_before_call": 10,
-    "to_call": 4
-   },
-   "answer": {
-    "opponent_cards": [
-     "3h",
-     "Qh"
-    ],
-    "opponent_hand": "queen high",
-    "observer_outcome": "win",
-    "true_style": {
-     "b": 0.5,
-     "v": 0.9
-    }
-   },
-   "predictions": {
-    "full Bayesian": {
-     "hand_class": [
-      0.6313,
-      0.2415,
-      0.1272
-     ],
-     "outcome": [
-      0.3679,
-      0.007,
-      0.6251
-     ],
-     "bluff": 0.3302,
-     "call_value": 1.1992
-    },
-    "fixed style": {
-     "hand_class": [
-      0.628,
-      0.2435,
-      0.1285
-     ],
-     "outcome": [
-      0.364,
-      0.007,
-      0.629
-     ],
-     "bluff": 0.2857,
-     "call_value": 1.1454
-    },
-    "frequency heuristic": {
-     "hand_class": [
-      0.6318,
-      0.2414,
-      0.1267
-     ],
-     "outcome": [
-      0.3661,
-      0.0069,
-      0.627
-     ],
-     "bluff": 0.302,
-     "call_value": 1.1735
-    },
-    "forgetting": {
-     "hand_class": [
-      0.6441,
-      0.2325,
-      0.1234
-     ],
-     "outcome": [
-      0.396,
-      0.007,
-      0.597
-     ],
-     "bluff": 0.3812,
-     "call_value": 1.5932
-    }
-   },
-   "model_spread_p_lose": 0.032
-  },
-  {
-   "id": "v0-p2-10",
-   "part": 2,
-   "condition": {
-    "n_hands": 12,
-    "opponent": "A",
-    "shown_hands": "bets were strong",
-    "replicate": 0
+    "test_actions": "bet-bet",
+    "hand_kind": "high"
    },
    "opponent_name": "Badger",
    "cover_story": null,
    "history": [
     {
      "opponent_cards": [
-      "7h",
-      "2s"
-     ],
-     "other_cards": [
-      "Kh",
-      "8s"
-     ],
-     "shared": "As",
-     "opponent_actions": [
-      "check",
-      "check"
-     ],
-     "opponent_hand": "ace high",
-     "opponent_strength": 0.111,
-     "other_hand": "ace high",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
-      "Ad",
-      "Jc"
-     ],
-     "other_cards": [
-      "2s",
-      "2c"
-     ],
-     "shared": "Kc",
-     "opponent_actions": [
-      "bet",
-      "bet"
-     ],
-     "opponent_hand": "ace high",
-     "opponent_strength": 0.754,
-     "other_hand": "pair of twos",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
-      "As",
-      "9d"
-     ],
-     "other_cards": [
-      "Jh",
-      "2d"
-     ],
-     "shared": "5c",
-     "opponent_actions": [
-      "bet",
-      "bet"
-     ],
-     "opponent_hand": "ace high",
-     "opponent_strength": 0.689,
-     "other_hand": "jack high",
-     "winner": "opponent"
-    },
-    {
-     "opponent_cards": [
-      "Ah",
-      "9h"
-     ],
-     "other_cards": [
-      "9s",
-      "Qs"
-     ],
-     "shared": "Js",
-     "opponent_actions": [
-      "bet",
-      "bet"
-     ],
-     "opponent_hand": "ace high",
-     "opponent_strength": 0.702,
-     "other_hand": "queen-high flush",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
-      "Ac",
-      "6d"
-     ],
-     "other_cards": [
-      "7c",
-      "5h"
-     ],
-     "shared": "2s",
-     "opponent_actions": [
-      "bet",
-      "bet"
-     ],
-     "opponent_hand": "ace high",
-     "opponent_strength": 0.677,
-     "other_hand": "seven high",
-     "winner": "opponent"
-    },
-    {
-     "opponent_cards": [
-      "4h",
-      "4d"
-     ],
-     "other_cards": [
-      "3s",
-      "6d"
-     ],
-     "shared": "8s",
-     "opponent_actions": [
-      "bet",
-      "bet"
-     ],
-     "opponent_hand": "pair of fours",
-     "opponent_strength": 0.739,
-     "other_hand": "eight high",
-     "winner": "opponent"
-    },
-    {
-     "opponent_cards": [
-      "9h",
-      "2c"
-     ],
-     "other_cards": [
-      "9d",
-      "Qs"
-     ],
-     "shared": "3d",
-     "opponent_actions": [
-      "check",
-      "check"
-     ],
-     "opponent_hand": "nine high",
-     "opponent_strength": 0.156,
-     "other_hand": "queen high",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
-      "Qs",
-      "Ad"
-     ],
-     "other_cards": [
-      "9c",
-      "Js"
-     ],
-     "shared": "5s",
-     "opponent_actions": [
-      "bet",
-      "bet"
-     ],
-     "opponent_hand": "ace high",
-     "opponent_strength": 0.726,
-     "other_hand": "jack high",
-     "winner": "opponent"
-    },
-    {
-     "opponent_cards": [
-      "5h",
-      "7s"
-     ],
-     "other_cards": [
-      "6h",
-      "Ah"
-     ],
-     "shared": "8s",
-     "opponent_actions": [
-      "check",
-      "check"
-     ],
-     "opponent_hand": "eight high",
-     "opponent_strength": 0.148,
-     "other_hand": "ace high",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
-      "2s",
-      "4h"
-     ],
-     "other_cards": [
-      "4d",
-      "3d"
-     ],
-     "shared": "Kh",
-     "opponent_actions": [
-      "check",
-      "check"
-     ],
-     "opponent_hand": "king high",
-     "opponent_strength": 0.013,
-     "other_hand": "king high",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
       "5s",
-      "8c"
-     ],
-     "other_cards": [
-      "9h",
-      "7c"
-     ],
-     "shared": "Ts",
-     "opponent_actions": [
-      "check",
-      "check"
-     ],
-     "opponent_hand": "ten high",
-     "opponent_strength": 0.21,
-     "other_hand": "ten high",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
-      "9c",
-      "4h"
-     ],
-     "other_cards": [
-      "7c",
-      "7h"
-     ],
-     "shared": "3s",
-     "opponent_actions": [
-      "check",
-      "check"
-     ],
-     "opponent_hand": "nine high",
-     "opponent_strength": 0.168,
-     "other_hand": "pair of sevens",
-     "winner": "other"
-    }
-   ],
-   "test": {
-    "own_cards": [
-     "Jh",
-     "Qc"
-    ],
-    "shared": "4d",
-    "own_hand": "queen high",
-    "own_strength": 0.472,
-    "opponent_actions": [
-     "bet",
-     "bet"
-    ],
-    "pot_before_call": 10,
-    "to_call": 4
-   },
-   "answer": {
-    "opponent_cards": [
-     "8s",
-     "Jc"
-    ],
-    "opponent_hand": "jack high",
-    "observer_outcome": "win",
-    "true_style": {
-     "b": 0.15,
-     "v": 0.85
-    }
-   },
-   "predictions": {
-    "full Bayesian": {
-     "hand_class": [
-      0.5834,
-      0.2825,
-      0.1341
-     ],
-     "outcome": [
-      0.1421,
-      0.0064,
-      0.8515
-     ],
-     "bluff": 0.1093,
-     "call_value": -1.9655
-    },
-    "fixed style": {
-     "hand_class": [
-      0.6313,
-      0.2438,
-      0.1249
-     ],
-     "outcome": [
-      0.2647,
-      0.0068,
-      0.7286
-     ],
-     "bluff": 0.2857,
-     "call_value": -0.2473
-    },
-    "frequency heuristic": {
-     "hand_class": [
-      0.6315,
-      0.2448,
-      0.1237
-     ],
-     "outcome": [
-      0.2592,
-      0.0067,
-      0.7341
-     ],
-     "bluff": 0.2822,
-     "call_value": -0.3244
-    },
-    "forgetting": {
-     "hand_class": [
-      0.5956,
-      0.2724,
-      0.1319
-     ],
-     "outcome": [
-      0.1745,
-      0.0065,
-      0.819
-     ],
-     "bluff": 0.1574,
-     "call_value": -1.512
-    }
-   },
-   "model_spread_p_lose": 0.1229
-  },
-  {
-   "id": "v0-p2-11",
-   "part": 2,
-   "condition": {
-    "n_hands": 12,
-    "opponent": "A",
-    "shown_hands": "bets were strong",
-    "replicate": 1
-   },
-   "opponent_name": "Koala",
-   "cover_story": null,
-   "history": [
-    {
-     "opponent_cards": [
-      "As",
-      "Kc"
-     ],
-     "other_cards": [
-      "Jd",
-      "9h"
-     ],
-     "shared": "Qc",
-     "opponent_actions": [
-      "bet",
-      "bet"
-     ],
-     "opponent_hand": "straight to the ace",
-     "opponent_strength": 0.993,
-     "other_hand": "queen high",
-     "winner": "opponent"
-    },
-    {
-     "opponent_cards": [
-      "2d",
-      "9h"
-     ],
-     "other_cards": [
-      "Ks",
-      "Ts"
-     ],
-     "shared": "3h",
-     "opponent_actions": [
-      "check",
-      "check"
-     ],
-     "opponent_hand": "nine high",
-     "opponent_strength": 0.156,
-     "other_hand": "king high",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
-      "Ac",
-      "2c"
-     ],
-     "other_cards": [
-      "5d",
-      "Tc"
-     ],
-     "shared": "9c",
-     "opponent_actions": [
-      "bet",
-      "bet"
-     ],
-     "opponent_hand": "ace-high flush",
-     "opponent_strength": 0.957,
-     "other_hand": "ten high",
-     "winner": "opponent"
-    },
-    {
-     "opponent_cards": [
-      "Ac",
-      "Kc"
-     ],
-     "other_cards": [
-      "9s",
-      "Qd"
-     ],
-     "shared": "Th",
-     "opponent_actions": [
-      "bet",
-      "bet"
-     ],
-     "opponent_hand": "ace high",
-     "opponent_strength": 0.726,
-     "other_hand": "queen high",
-     "winner": "opponent"
-    },
-    {
-     "opponent_cards": [
-      "Kc",
-      "6c"
-     ],
-     "other_cards": [
-      "Ah",
-      "Td"
-     ],
-     "shared": "Jc",
-     "opponent_actions": [
-      "bet",
-      "bet"
-     ],
-     "opponent_hand": "king-high flush",
-     "opponent_strength": 0.952,
-     "other_hand": "ace high",
-     "winner": "opponent"
-    },
-    {
-     "opponent_cards": [
-      "Qd",
-      "Jd"
-     ],
-     "other_cards": [
-      "9d",
-      "2s"
-     ],
-     "shared": "8d",
-     "opponent_actions": [
-      "bet",
-      "bet"
-     ],
-     "opponent_hand": "queen-high flush",
-     "opponent_strength": 0.942,
-     "other_hand": "nine high",
-     "winner": "opponent"
-    },
-    {
-     "opponent_cards": [
-      "2d",
-      "8h"
-     ],
-     "other_cards": [
-      "Ks",
-      "Qs"
-     ],
-     "shared": "7c",
-     "opponent_actions": [
-      "check",
-      "check"
-     ],
-     "opponent_hand": "eight high",
-     "opponent_strength": 0.105,
-     "other_hand": "king high",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
-      "6s",
-      "Ad"
-     ],
-     "other_cards": [
-      "Kc",
-      "9c"
-     ],
-     "shared": "8d",
-     "opponent_actions": [
-      "bet",
-      "bet"
-     ],
-     "opponent_hand": "ace high",
-     "opponent_strength": 0.677,
-     "other_hand": "king high",
-     "winner": "opponent"
-    },
-    {
-     "opponent_cards": [
-      "4s",
-      "8d"
-     ],
-     "other_cards": [
-      "Ad",
-      "9c"
-     ],
-     "shared": "Qc",
-     "opponent_actions": [
-      "check",
-      "check"
-     ],
-     "opponent_hand": "queen high",
-     "opponent_strength": 0.196,
-     "other_hand": "ace high",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
-      "7h",
-      "3d"
-     ],
-     "other_cards": [
-      "4d",
-      "6h"
-     ],
-     "shared": "Ks",
-     "opponent_actions": [
-      "check",
-      "check"
-     ],
-     "opponent_hand": "king high",
-     "opponent_strength": 0.127,
-     "other_hand": "king high",
-     "winner": "opponent"
-    },
-    {
-     "opponent_cards": [
-      "4c",
-      "8d"
-     ],
-     "other_cards": [
-      "Ts",
-      "7d"
-     ],
-     "shared": "2s",
-     "opponent_actions": [
-      "check",
-      "check"
-     ],
-     "opponent_hand": "eight high",
-     "opponent_strength": 0.117,
-     "other_hand": "ten high",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
-      "4h",
-      "5d"
-     ],
-     "other_cards": [
-      "Ks",
-      "Tc"
-     ],
-     "shared": "Ts",
-     "opponent_actions": [
-      "check",
-      "check"
-     ],
-     "opponent_hand": "ten high",
-     "opponent_strength": 0.054,
-     "other_hand": "pair of tens",
-     "winner": "other"
-    }
-   ],
-   "test": {
-    "own_cards": [
-     "9d",
-     "Qd"
-    ],
-    "shared": "5h",
-    "own_hand": "queen high",
-    "own_strength": 0.453,
-    "opponent_actions": [
-     "bet",
-     "bet"
-    ],
-    "pot_before_call": 10,
-    "to_call": 4
-   },
-   "answer": {
-    "opponent_cards": [
-     "4h",
-     "4s"
-    ],
-    "opponent_hand": "pair of fours",
-    "observer_outcome": "lose",
-    "true_style": {
-     "b": 0.15,
-     "v": 0.85
-    }
-   },
-   "predictions": {
-    "full Bayesian": {
-     "hand_class": [
-      0.5869,
-      0.271,
-      0.142
-     ],
-     "outcome": [
-      0.1345,
-      0.0056,
-      0.8599
-     ],
-     "bluff": 0.1089,
-     "call_value": -2.0782
-    },
-    "fixed style": {
-     "hand_class": [
-      0.6331,
-      0.2383,
-      0.1286
-     ],
-     "outcome": [
-      0.2502,
-      0.0063,
-      0.7435
-     ],
-     "bluff": 0.2857,
-     "call_value": -0.4529
-    },
-    "frequency heuristic": {
-     "hand_class": [
-      0.633,
-      0.2388,
-      0.1282
-     ],
-     "outcome": [
-      0.2449,
-      0.0062,
-      0.7489
-     ],
-     "bluff": 0.2807,
-     "call_value": -0.5277
-    },
-    "forgetting": {
-     "hand_class": [
-      0.5985,
-      0.2627,
-      0.1387
-     ],
-     "outcome": [
-      0.1644,
-      0.0058,
-      0.8298
-     ],
-     "bluff": 0.1562,
-     "call_value": -1.6573
-    }
-   },
-   "model_spread_p_lose": 0.1164
-  },
-  {
-   "id": "v0-p2-12",
-   "part": 2,
-   "condition": {
-    "n_hands": 12,
-    "opponent": "B",
-    "shown_hands": "bets were weak",
-    "replicate": 0
-   },
-   "opponent_name": "Owl",
-   "cover_story": null,
-   "history": [
-    {
-     "opponent_cards": [
-      "6c",
-      "8d"
-     ],
-     "other_cards": [
-      "6d",
-      "6h"
-     ],
-     "shared": "Jc",
-     "opponent_actions": [
-      "bet",
-      "bet"
-     ],
-     "opponent_hand": "jack high",
-     "opponent_strength": 0.22,
-     "other_hand": "pair of sixes",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
-      "7c",
-      "As"
-     ],
-     "other_cards": [
-      "9d",
-      "Th"
-     ],
-     "shared": "Tc",
-     "opponent_actions": [
-      "check",
-      "check"
-     ],
-     "opponent_hand": "ace high",
-     "opponent_strength": 0.688,
-     "other_hand": "pair of tens",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
-      "5d",
-      "3h"
-     ],
-     "other_cards": [
-      "Ts",
-      "Qd"
-     ],
-     "shared": "9s",
-     "opponent_actions": [
-      "bet",
-      "bet"
-     ],
-     "opponent_hand": "nine high",
-     "opponent_strength": 0.044,
-     "other_hand": "queen high",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
-      "8d",
-      "8c"
-     ],
-     "other_cards": [
-      "2h",
-      "5d"
-     ],
-     "shared": "As",
-     "opponent_actions": [
-      "check",
-      "check"
-     ],
-     "opponent_hand": "pair of eights",
-     "opponent_strength": 0.773,
-     "other_hand": "ace high",
-     "winner": "opponent"
-    },
-    {
-     "opponent_cards": [
-      "Ac",
-      "Kc"
-     ],
-     "other_cards": [
-      "Qs",
-      "6c"
-     ],
-     "shared": "Qh",
-     "opponent_actions": [
-      "check",
-      "check"
-     ],
-     "opponent_hand": "straight to the ace",
-     "opponent_strength": 0.991,
-     "other_hand": "pair of queens",
-     "winner": "opponent"
-    },
-    {
-     "opponent_cards": [
-      "3h",
-      "4s"
-     ],
-     "other_cards": [
-      "7c",
-      "4c"
-     ],
-     "shared": "6s",
-     "opponent_actions": [
-      "bet",
-      "bet"
-     ],
-     "opponent_hand": "six high",
-     "opponent_strength": 0.023,
-     "other_hand": "seven high",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
-      "Tc",
-      "Kc"
-     ],
-     "other_cards": [
-      "2d",
-      "5d"
-     ],
-     "shared": "Ks",
-     "opponent_actions": [
-      "check",
-      "check"
-     ],
-     "opponent_hand": "pair of kings",
-     "opponent_strength": 0.889,
-     "other_hand": "king high",
-     "winner": "opponent"
-    },
-    {
-     "opponent_cards": [
-      "7d",
-      "Ac"
-     ],
-     "other_cards": [
-      "9d",
-      "Ts"
-     ],
-     "shared": "9s",
-     "opponent_actions": [
-      "check",
-      "check"
-     ],
-     "opponent_hand": "ace high",
-     "opponent_strength": 0.683,
-     "other_hand": "pair of nines",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
-      "3s",
-      "6c"
+      "6d"
      ],
      "other_cards": [
       "Jc",
-      "7d"
+      "2d"
      ],
-     "shared": "Ts",
+     "shared": "Td",
      "opponent_actions": [
-      "bet",
-      "bet"
+      "check",
+      "check"
      ],
      "opponent_hand": "ten high",
-     "opponent_strength": 0.082,
+     "opponent_strength": 0.101,
      "other_hand": "jack high",
      "winner": "other"
     },
     {
      "opponent_cards": [
-      "7d",
-      "3c"
+      "Ac",
+      "Qd"
      ],
      "other_cards": [
-      "Ad",
-      "2c"
+      "8d",
+      "3s"
      ],
-     "shared": "Js",
+     "shared": "7d",
      "opponent_actions": [
       "bet",
       "bet"
      ],
-     "opponent_hand": "jack high",
-     "opponent_strength": 0.127,
-     "other_hand": "ace high",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
-      "3c",
-      "3d"
-     ],
-     "other_cards": [
-      "4h",
-      "7c"
-     ],
-     "shared": "8c",
-     "opponent_actions": [
-      "check",
-      "check"
-     ],
-     "opponent_hand": "pair of threes",
-     "opponent_strength": 0.744,
+     "opponent_hand": "ace high",
+     "opponent_strength": 0.726,
      "other_hand": "eight high",
      "winner": "opponent"
     },
     {
      "opponent_cards": [
-      "2c",
-      "6s"
+      "6c",
+      "Ad"
      ],
      "other_cards": [
-      "8d",
-      "Ac"
+      "8c",
+      "Js"
      ],
-     "shared": "3c",
+     "shared": "2d",
      "opponent_actions": [
       "bet",
       "bet"
-     ],
-     "opponent_hand": "six high",
-     "opponent_strength": 0.014,
-     "other_hand": "ace high",
-     "winner": "other"
-    }
-   ],
-   "test": {
-    "own_cards": [
-     "Qc",
-     "3s"
-    ],
-    "shared": "Kh",
-    "own_hand": "king high",
-    "own_strength": 0.556,
-    "opponent_actions": [
-     "bet",
-     "bet"
-    ],
-    "pot_before_call": 10,
-    "to_call": 4
-   },
-   "answer": {
-    "opponent_cards": [
-     "2s",
-     "8h"
-    ],
-    "opponent_hand": "king high",
-    "observer_outcome": "win",
-    "true_style": {
-     "b": 0.85,
-     "v": 0.15
-    }
-   },
-   "predictions": {
-    "full Bayesian": {
-     "hand_class": [
-      0.903,
-      0.064,
-      0.033
-     ],
-     "outcome": [
-      0.8002,
-      0.0062,
-      0.1935
-     ],
-     "bluff": 0.757,
-     "call_value": 7.2469
-    },
-    "fixed style": {
-     "hand_class": [
-      0.6059,
-      0.2809,
-      0.1133
-     ],
-     "outcome": [
-      0.3161,
-      0.0062,
-      0.6777
-     ],
-     "bluff": 0.2857,
-     "call_value": 0.469
-    },
-    "frequency heuristic": {
-     "hand_class": [
-      0.602,
-      0.2846,
-      0.1133
-     ],
-     "outcome": [
-      0.3088,
-      0.006,
-      0.6853
-     ],
-     "bluff": 0.2768,
-     "call_value": 0.3645
-    },
-    "forgetting": {
-     "hand_class": [
-      0.7944,
-      0.1411,
-      0.0645
-     ],
-     "outcome": [
-      0.6257,
-      0.0067,
-      0.3677
-     ],
-     "bluff": 0.6261,
-     "call_value": 4.8059
-    }
-   },
-   "model_spread_p_lose": 0.4918
-  },
-  {
-   "id": "v0-p2-13",
-   "part": 2,
-   "condition": {
-    "n_hands": 12,
-    "opponent": "B",
-    "shown_hands": "bets were weak",
-    "replicate": 1
-   },
-   "opponent_name": "Otter",
-   "cover_story": null,
-   "history": [
-    {
-     "opponent_cards": [
-      "7h",
-      "As"
-     ],
-     "other_cards": [
-      "4s",
-      "Jd"
-     ],
-     "shared": "Tc",
-     "opponent_actions": [
-      "check",
-      "check"
      ],
      "opponent_hand": "ace high",
      "opponent_strength": 0.679,
@@ -2535,236 +596,243 @@
     },
     {
      "opponent_cards": [
-      "3h",
-      "8c"
+      "6h",
+      "5d"
      ],
      "other_cards": [
-      "3d",
-      "As"
+      "Kh",
+      "Td"
      ],
-     "shared": "Js",
-     "opponent_actions": [
-      "bet",
-      "bet"
-     ],
-     "opponent_hand": "jack high",
-     "opponent_strength": 0.187,
-     "other_hand": "ace high",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
-      "Ad",
-      "Jd"
-     ],
-     "other_cards": [
-      "4d",
-      "5c"
-     ],
-     "shared": "3d",
+     "shared": "2d",
      "opponent_actions": [
       "check",
       "check"
-     ],
-     "opponent_hand": "ace-high flush",
-     "opponent_strength": 0.96,
-     "other_hand": "straight to the five",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
-      "2h",
-      "5c"
-     ],
-     "other_cards": [
-      "9d",
-      "6c"
-     ],
-     "shared": "8c",
-     "opponent_actions": [
-      "bet",
-      "bet"
-     ],
-     "opponent_hand": "eight high",
-     "opponent_strength": 0.035,
-     "other_hand": "nine high",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
-      "Jh",
-      "Ah"
-     ],
-     "other_cards": [
-      "5s",
-      "3c"
-     ],
-     "shared": "7h",
-     "opponent_actions": [
-      "check",
-      "check"
-     ],
-     "opponent_hand": "ace-high flush",
-     "opponent_strength": 0.957,
-     "other_hand": "seven high",
-     "winner": "opponent"
-    },
-    {
-     "opponent_cards": [
-      "Ac",
-      "9h"
-     ],
-     "other_cards": [
-      "3s",
-      "Ks"
-     ],
-     "shared": "Qh",
-     "opponent_actions": [
-      "check",
-      "check"
-     ],
-     "opponent_hand": "ace high",
-     "opponent_strength": 0.72,
-     "other_hand": "king high",
-     "winner": "opponent"
-    },
-    {
-     "opponent_cards": [
-      "8s",
-      "6c"
-     ],
-     "other_cards": [
-      "Ah",
-      "9d"
-     ],
-     "shared": "Th",
-     "opponent_actions": [
-      "bet",
-      "bet"
-     ],
-     "opponent_hand": "ten high",
-     "opponent_strength": 0.215,
-     "other_hand": "ace high",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
-      "9c",
-      "6h"
-     ],
-     "other_cards": [
-      "Jc",
-      "Qs"
-     ],
-     "shared": "2c",
-     "opponent_actions": [
-      "bet",
-      "bet"
-     ],
-     "opponent_hand": "nine high",
-     "opponent_strength": 0.196,
-     "other_hand": "queen high",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
-      "Qs",
-      "Ac"
-     ],
-     "other_cards": [
-      "9c",
-      "Kd"
-     ],
-     "shared": "4c",
-     "opponent_actions": [
-      "check",
-      "check"
-     ],
-     "opponent_hand": "ace high",
-     "opponent_strength": 0.725,
-     "other_hand": "king high",
-     "winner": "opponent"
-    },
-    {
-     "opponent_cards": [
-      "Js",
-      "Ac"
-     ],
-     "other_cards": [
-      "Jh",
-      "7h"
-     ],
-     "shared": "4h",
-     "opponent_actions": [
-      "check",
-      "check"
-     ],
-     "opponent_hand": "ace high",
-     "opponent_strength": 0.707,
-     "other_hand": "jack-high flush",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
-      "7c",
-      "5s"
-     ],
-     "other_cards": [
-      "8c",
-      "6h"
-     ],
-     "shared": "Th",
-     "opponent_actions": [
-      "bet",
-      "bet"
-     ],
-     "opponent_hand": "ten high",
-     "opponent_strength": 0.145,
-     "other_hand": "ten high",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
-      "5c",
-      "6h"
-     ],
-     "other_cards": [
-      "4d",
-      "3s"
-     ],
-     "shared": "2s",
-     "opponent_actions": [
-      "bet",
-      "bet"
      ],
      "opponent_hand": "six high",
-     "opponent_strength": 0.041,
-     "other_hand": "straight to the four",
+     "opponent_strength": 0.043,
+     "other_hand": "king high",
      "winner": "other"
     }
    ],
    "test": {
     "own_cards": [
-     "3h",
-     "Kc"
+     "5d",
+     "Jc"
     ],
-    "shared": "4d",
+    "shared": "Kd",
     "own_hand": "king high",
-    "own_strength": 0.525,
+    "own_strength": 0.471,
     "opponent_actions": [
      "bet",
      "bet"
     ],
-    "pot_before_call": 10,
+    "decision": "call_fold",
+    "my_paid": 3,
+    "opp_paid": 7,
+    "pot": 10,
     "to_call": 4
    },
    "answer": {
     "opponent_cards": [
-     "5s",
-     "Js"
+     "2s",
+     "As"
     ],
-    "opponent_hand": "jack high",
+    "opponent_hand": "ace high",
+    "observer_outcome": "lose",
+    "opponent_strength": 0.658,
+    "opponent_calls_bet": true,
+    "true_style": {
+     "b": 0.15,
+     "v": 0.85
+    }
+   },
+   "predictions": {
+    "full Bayesian": {
+     "hand_class": [
+      0.5624,
+      0.319,
+      0.1186
+     ],
+     "outcome": [
+      0.1664,
+      0.0063,
+      0.8273
+     ],
+     "bluff": 0.1955,
+     "call_value": -1.6258
+    },
+    "fixed style": {
+     "hand_class": [
+      0.6098,
+      0.2822,
+      0.108
+     ],
+     "outcome": [
+      0.2372,
+      0.007,
+      0.7558
+     ],
+     "bluff": 0.2857,
+     "call_value": -0.6301
+    },
+    "frequency heuristic": {
+     "hand_class": [
+      0.6116,
+      0.2814,
+      0.107
+     ],
+     "outcome": [
+      0.2417,
+      0.0068,
+      0.7516
+     ],
+     "bluff": 0.2983,
+     "call_value": -0.5693
+    },
+    "forgetting": {
+     "hand_class": [
+      0.5713,
+      0.3121,
+      0.1166
+     ],
+     "outcome": [
+      0.1799,
+      0.0064,
+      0.8137
+     ],
+     "bluff": 0.2167,
+     "call_value": -1.4371
+    }
+   },
+   "benchmarks": {
+    "ideal_expected": {
+     "call": -4.626,
+     "fold": -3.0
+    },
+    "ideal_choice": "fold",
+    "ideal_chips": -3,
+    "hindsight_choice": "fold",
+    "hindsight_chips": -3
+   },
+   "model_spread_p_lose": 0.0757
+  },
+  {
+   "id": "v0-p2-05",
+   "part": 2,
+   "condition": {
+    "n_hands": 4,
+    "opponent": "B",
+    "shown_hands": "bets were weak",
+    "test_actions": "bet-check",
+    "hand_kind": "high"
+   },
+   "opponent_name": "Gecko",
+   "cover_story": null,
+   "history": [
+    {
+     "opponent_cards": [
+      "3h",
+      "3d"
+     ],
+     "other_cards": [
+      "Kd",
+      "Ts"
+     ],
+     "shared": "8h",
+     "opponent_actions": [
+      "check",
+      "check"
+     ],
+     "opponent_hand": "pair of threes",
+     "opponent_strength": 0.744,
+     "other_hand": "king high",
+     "winner": "opponent"
+    },
+    {
+     "opponent_cards": [
+      "4s",
+      "9h"
+     ],
+     "other_cards": [
+      "7c",
+      "Ah"
+     ],
+     "shared": "Jh",
+     "opponent_actions": [
+      "bet",
+      "bet"
+     ],
+     "opponent_hand": "jack high",
+     "opponent_strength": 0.272,
+     "other_hand": "ace high",
+     "winner": "other"
+    },
+    {
+     "opponent_cards": [
+      "Qd",
+      "Kd"
+     ],
+     "other_cards": [
+      "Jd",
+      "Td"
+     ],
+     "shared": "Qc",
+     "opponent_actions": [
+      "check",
+      "check"
+     ],
+     "opponent_hand": "pair of queens",
+     "opponent_strength": 0.895,
+     "other_hand": "straight to the queen",
+     "winner": "other"
+    },
+    {
+     "opponent_cards": [
+      "8h",
+      "3c"
+     ],
+     "other_cards": [
+      "3s",
+      "6h"
+     ],
+     "shared": "Ad",
+     "opponent_actions": [
+      "bet",
+      "bet"
+     ],
+     "opponent_hand": "ace high",
+     "opponent_strength": 0.178,
+     "other_hand": "ace high",
+     "winner": "opponent"
+    }
+   ],
+   "test": {
+    "own_cards": [
+     "Ad",
+     "3d"
+    ],
+    "shared": "Th",
+    "own_hand": "ace high",
+    "own_strength": 0.642,
+    "opponent_actions": [
+     "bet",
+     "check"
+    ],
+    "decision": "check_bet",
+    "my_paid": 3,
+    "opp_paid": 3,
+    "pot": 6,
+    "to_call": 0
+   },
+   "answer": {
+    "opponent_cards": [
+     "2h",
+     "8c"
+    ],
+    "opponent_hand": "ten high",
     "observer_outcome": "win",
+    "opponent_strength": 0.182,
+    "opponent_calls_bet": false,
     "true_style": {
      "b": 0.85,
      "v": 0.15
@@ -2773,326 +841,190 @@
    "predictions": {
     "full Bayesian": {
      "hand_class": [
-      0.8666,
-      0.0858,
-      0.0477
+      0.7106,
+      0.1844,
+      0.105
      ],
      "outcome": [
-      0.7521,
-      0.0065,
-      0.2414
+      0.6238,
+      0.0063,
+      0.37
      ],
-     "bluff": 0.7562,
-     "call_value": 6.5745
+     "bluff": 0.5446,
+     "call_value": NaN
     },
     "fixed style": {
      "hand_class": [
-      0.6397,
-      0.2426,
-      0.1178
+      0.8113,
+      0.1232,
+      0.0654
      ],
      "outcome": [
-      0.3192,
-      0.0064,
-      0.6744
+      0.7154,
+      0.0105,
+      0.2741
      ],
      "bluff": 0.2857,
-     "call_value": 0.5139
+     "call_value": NaN
     },
     "frequency heuristic": {
      "hand_class": [
-      0.6394,
-      0.2436,
-      0.1171
+      0.8189,
+      0.1181,
+      0.063
      ],
      "outcome": [
-      0.3124,
-      0.0063,
-      0.6813
+      0.7244,
+      0.0111,
+      0.2645
      ],
-     "bluff": 0.2818,
-     "call_value": 0.4179
+     "bluff": 0.2833,
+     "call_value": NaN
     },
     "forgetting": {
      "hand_class": [
-      0.7703,
-      0.1505,
-      0.0792
+      0.7304,
+      0.1726,
+      0.097
      ],
      "outcome": [
-      0.5825,
-      0.0068,
-      0.4108
+      0.6411,
+      0.007,
+      0.352
      ],
-     "bluff": 0.6352,
-     "call_value": 4.2017
+     "bluff": 0.5125,
+     "call_value": NaN
     }
    },
-   "model_spread_p_lose": 0.4399
+   "benchmarks": {
+    "ideal_expected": {
+     "check": 0.761,
+     "bet": 0.506
+    },
+    "ideal_choice": "check",
+    "ideal_chips": 3,
+    "hindsight_choice": "check",
+    "hindsight_chips": 3
+   },
+   "model_spread_p_lose": 0.1055
   },
   {
-   "id": "v0-p2-14",
+   "id": "v0-p2-06",
    "part": 2,
    "condition": {
-    "n_hands": 12,
+    "n_hands": 4,
     "opponent": "C",
     "shown_hands": "bets were mixed",
-    "replicate": 0
+    "test_actions": "bet-bet",
+    "hand_kind": "high"
    },
-   "opponent_name": "Heron",
+   "opponent_name": "Crane",
    "cover_story": null,
    "history": [
+    {
+     "opponent_cards": [
+      "4h",
+      "3s"
+     ],
+     "other_cards": [
+      "3d",
+      "7c"
+     ],
+     "shared": "Qh",
+     "opponent_actions": [
+      "check",
+      "check"
+     ],
+     "opponent_hand": "queen high",
+     "opponent_strength": 0.023,
+     "other_hand": "queen high",
+     "winner": "other"
+    },
     {
      "opponent_cards": [
       "As",
       "Jh"
      ],
      "other_cards": [
-      "6c",
-      "Jc"
-     ],
-     "shared": "Qs",
-     "opponent_actions": [
-      "bet",
-      "bet"
-     ],
-     "opponent_hand": "ace high",
-     "opponent_strength": 0.744,
-     "other_hand": "queen high",
-     "winner": "opponent"
-    },
-    {
-     "opponent_cards": [
-      "4c",
-      "9h"
-     ],
-     "other_cards": [
-      "Qh",
-      "9d"
-     ],
-     "shared": "Tc",
-     "opponent_actions": [
-      "check",
-      "check"
-     ],
-     "opponent_hand": "ten high",
-     "opponent_strength": 0.275,
-     "other_hand": "queen high",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
       "6d",
-      "2h"
+      "5c"
      ],
-     "other_cards": [
-      "Jd",
-      "Ts"
-     ],
-     "shared": "Js",
+     "shared": "9c",
      "opponent_actions": [
-      "check",
-      "check"
-     ],
-     "opponent_hand": "jack high",
-     "opponent_strength": 0.07,
-     "other_hand": "pair of jacks",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
-      "8c",
-      "6h"
-     ],
-     "other_cards": [
-      "5h",
-      "4h"
-     ],
-     "shared": "2h",
-     "opponent_actions": [
-      "check",
-      "check"
-     ],
-     "opponent_hand": "eight high",
-     "opponent_strength": 0.136,
-     "other_hand": "five-high flush",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
-      "4s",
-      "6h"
-     ],
-     "other_cards": [
-      "As",
-      "8h"
-     ],
-     "shared": "Ah",
-     "opponent_actions": [
-      "check",
-      "check"
+      "bet",
+      "bet"
      ],
      "opponent_hand": "ace high",
-     "opponent_strength": 0.078,
-     "other_hand": "pair of aces",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
-      "3d",
-      "6c"
-     ],
-     "other_cards": [
-      "Jh",
-      "9c"
-     ],
-     "shared": "2h",
-     "opponent_actions": [
-      "check",
-      "check"
-     ],
-     "opponent_hand": "six high",
-     "opponent_strength": 0.026,
-     "other_hand": "jack high",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
-      "9h",
-      "6s"
-     ],
-     "other_cards": [
-      "Qs",
-      "4d"
-     ],
-     "shared": "8s",
-     "opponent_actions": [
-      "bet",
-      "bet"
-     ],
-     "opponent_hand": "nine high",
-     "opponent_strength": 0.21,
-     "other_hand": "queen high",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
-      "9s",
-      "Ks"
-     ],
-     "other_cards": [
-      "8h",
-      "2h"
-     ],
-     "shared": "2s",
-     "opponent_actions": [
-      "bet",
-      "bet"
-     ],
-     "opponent_hand": "king-high flush",
-     "opponent_strength": 0.963,
-     "other_hand": "pair of twos",
+     "opponent_strength": 0.711,
+     "other_hand": "nine high",
      "winner": "opponent"
-    },
-    {
-     "opponent_cards": [
-      "As",
-      "9d"
-     ],
-     "other_cards": [
-      "2c",
-      "3c"
-     ],
-     "shared": "3s",
-     "opponent_actions": [
-      "bet",
-      "bet"
-     ],
-     "opponent_hand": "ace high",
-     "opponent_strength": 0.697,
-     "other_hand": "pair of threes",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
-      "4h",
-      "8d"
-     ],
-     "other_cards": [
-      "5h",
-      "2h"
-     ],
-     "shared": "5s",
-     "opponent_actions": [
-      "bet",
-      "bet"
-     ],
-     "opponent_hand": "eight high",
-     "opponent_strength": 0.105,
-     "other_hand": "pair of fives",
-     "winner": "other"
     },
     {
      "opponent_cards": [
       "5d",
-      "6s"
+      "2s"
      ],
      "other_cards": [
-      "3s",
-      "Td"
+      "3c",
+      "8s"
      ],
-     "shared": "2c",
+     "shared": "Ad",
      "opponent_actions": [
       "check",
       "check"
      ],
-     "opponent_hand": "six high",
-     "opponent_strength": 0.041,
-     "other_hand": "ten high",
+     "opponent_hand": "ace high",
+     "opponent_strength": 0.026,
+     "other_hand": "ace high",
      "winner": "other"
     },
     {
      "opponent_cards": [
-      "7d",
-      "2h"
+      "4d",
+      "2c"
      ],
      "other_cards": [
-      "Jc",
-      "5h"
+      "Th",
+      "6d"
      ],
-     "shared": "3h",
+     "shared": "7s",
      "opponent_actions": [
       "bet",
       "bet"
      ],
      "opponent_hand": "seven high",
-     "opponent_strength": 0.05,
-     "other_hand": "jack high",
+     "opponent_strength": 0.013,
+     "other_hand": "ten high",
      "winner": "other"
     }
    ],
    "test": {
     "own_cards": [
-     "Jc",
+     "Th",
      "Qc"
     ],
-    "shared": "9h",
+    "shared": "6h",
     "own_hand": "queen high",
-    "own_strength": 0.475,
+    "own_strength": 0.47,
     "opponent_actions": [
      "bet",
      "bet"
     ],
-    "pot_before_call": 10,
+    "decision": "call_fold",
+    "my_paid": 3,
+    "opp_paid": 7,
+    "pot": 10,
     "to_call": 4
    },
    "answer": {
     "opponent_cards": [
-     "2c",
-     "2d"
+     "3d",
+     "7h"
     ],
-    "opponent_hand": "pair of twos",
-    "observer_outcome": "lose",
+    "opponent_hand": "seven high",
+    "observer_outcome": "win",
+    "opponent_strength": 0.068,
+    "opponent_calls_bet": false,
     "true_style": {
      "b": 0.5,
      "v": 0.9
@@ -3101,73 +1033,1460 @@
    "predictions": {
     "full Bayesian": {
      "hand_class": [
-      0.6105,
-      0.2518,
-      0.1377
+      0.6434,
+      0.2428,
+      0.1138
      ],
      "outcome": [
-      0.2457,
-      0.007,
-      0.7473
+      0.2646,
+      0.0078,
+      0.7276
      ],
-     "bluff": 0.3313,
-     "call_value": -0.5116
+     "bluff": 0.3303,
+     "call_value": -0.241
     },
     "fixed style": {
      "hand_class": [
-      0.6135,
-      0.25,
-      0.1365
+      0.6402,
+      0.2448,
+      0.115
      ],
      "outcome": [
-      0.2519,
-      0.0071,
-      0.741
+      0.2599,
+      0.0078,
+      0.7322
      ],
      "bluff": 0.2857,
-     "call_value": -0.4239
+     "call_value": -0.3061
     },
     "frequency heuristic": {
      "hand_class": [
-      0.6122,
-      0.2506,
-      0.1372
+      0.644,
+      0.2427,
+      0.1132
      ],
      "outcome": [
-      0.2476,
-      0.0069,
-      0.7455
+      0.2636,
+      0.0077,
+      0.7286
      ],
-     "bluff": 0.2804,
-     "call_value": -0.4855
+     "bluff": 0.3022,
+     "call_value": -0.2549
     },
     "forgetting": {
      "hand_class": [
-      0.647,
-      0.2285,
-      0.1244
+      0.6545,
+      0.2346,
+      0.1109
      ],
      "outcome": [
-      0.3141,
-      0.007,
-      0.6789
+      0.2889,
+      0.0078,
+      0.7033
      ],
-     "bluff": 0.4377,
-     "call_value": 0.4462
+     "bluff": 0.3709,
+     "call_value": 0.0988
     }
    },
-   "model_spread_p_lose": 0.0684
+   "benchmarks": {
+    "ideal_expected": {
+     "call": -3.241,
+     "fold": -3.0
+    },
+    "ideal_choice": "fold",
+    "ideal_chips": -3,
+    "hindsight_choice": "call",
+    "hindsight_chips": 7
+   },
+   "model_spread_p_lose": 0.0289
   },
   {
-   "id": "v0-p2-15",
+   "id": "v0-p2-07",
+   "part": 2,
+   "condition": {
+    "n_hands": 12,
+    "opponent": "A",
+    "shown_hands": "bets were strong",
+    "test_actions": "bet-check",
+    "hand_kind": "pair"
+   },
+   "opponent_name": "Hare",
+   "cover_story": null,
+   "history": [
+    {
+     "opponent_cards": [
+      "2c",
+      "9s"
+     ],
+     "other_cards": [
+      "Jd",
+      "9h"
+     ],
+     "shared": "8s",
+     "opponent_actions": [
+      "check",
+      "check"
+     ],
+     "opponent_hand": "nine high",
+     "opponent_strength": 0.165,
+     "other_hand": "jack high",
+     "winner": "other"
+    },
+    {
+     "opponent_cards": [
+      "9h",
+      "6c"
+     ],
+     "other_cards": [
+      "2h",
+      "6h"
+     ],
+     "shared": "7h",
+     "opponent_actions": [
+      "check",
+      "check"
+     ],
+     "opponent_hand": "nine high",
+     "opponent_strength": 0.2,
+     "other_hand": "seven-high flush",
+     "winner": "other"
+    },
+    {
+     "opponent_cards": [
+      "Kc",
+      "Qc"
+     ],
+     "other_cards": [
+      "3s",
+      "2h"
+     ],
+     "shared": "Jc",
+     "opponent_actions": [
+      "bet",
+      "bet"
+     ],
+     "opponent_hand": "straight flush to the king",
+     "opponent_strength": 1.0,
+     "other_hand": "jack high",
+     "winner": "opponent"
+    },
+    {
+     "opponent_cards": [
+      "3h",
+      "Ac"
+     ],
+     "other_cards": [
+      "5s",
+      "Qc"
+     ],
+     "shared": "2s",
+     "opponent_actions": [
+      "bet",
+      "bet"
+     ],
+     "opponent_hand": "straight to the three",
+     "opponent_strength": 0.983,
+     "other_hand": "queen high",
+     "winner": "opponent"
+    },
+    {
+     "opponent_cards": [
+      "5d",
+      "6h"
+     ],
+     "other_cards": [
+      "7s",
+      "Th"
+     ],
+     "shared": "8d",
+     "opponent_actions": [
+      "check",
+      "check"
+     ],
+     "opponent_hand": "eight high",
+     "opponent_strength": 0.101,
+     "other_hand": "ten high",
+     "winner": "other"
+    },
+    {
+     "opponent_cards": [
+      "8c",
+      "3h"
+     ],
+     "other_cards": [
+      "9d",
+      "3c"
+     ],
+     "shared": "2h",
+     "opponent_actions": [
+      "check",
+      "check"
+     ],
+     "opponent_hand": "eight high",
+     "opponent_strength": 0.111,
+     "other_hand": "nine high",
+     "winner": "other"
+    },
+    {
+     "opponent_cards": [
+      "Ah",
+      "Td"
+     ],
+     "other_cards": [
+      "7s",
+      "2h"
+     ],
+     "shared": "7c",
+     "opponent_actions": [
+      "bet",
+      "bet"
+     ],
+     "opponent_hand": "ace high",
+     "opponent_strength": 0.698,
+     "other_hand": "pair of sevens",
+     "winner": "other"
+    },
+    {
+     "opponent_cards": [
+      "6h",
+      "As"
+     ],
+     "other_cards": [
+      "5s",
+      "8d"
+     ],
+     "shared": "7c",
+     "opponent_actions": [
+      "bet",
+      "bet"
+     ],
+     "opponent_hand": "ace high",
+     "opponent_strength": 0.677,
+     "other_hand": "eight high",
+     "winner": "opponent"
+    },
+    {
+     "opponent_cards": [
+      "8h",
+      "2s"
+     ],
+     "other_cards": [
+      "2d",
+      "Ah"
+     ],
+     "shared": "4d",
+     "opponent_actions": [
+      "check",
+      "check"
+     ],
+     "opponent_hand": "eight high",
+     "opponent_strength": 0.082,
+     "other_hand": "ace high",
+     "winner": "other"
+    },
+    {
+     "opponent_cards": [
+      "4h",
+      "6d"
+     ],
+     "other_cards": [
+      "6s",
+      "2d"
+     ],
+     "shared": "9c",
+     "opponent_actions": [
+      "check",
+      "check"
+     ],
+     "opponent_hand": "nine high",
+     "opponent_strength": 0.088,
+     "other_hand": "nine high",
+     "winner": "opponent"
+    },
+    {
+     "opponent_cards": [
+      "Ad",
+      "7h"
+     ],
+     "other_cards": [
+      "4s",
+      "8s"
+     ],
+     "shared": "6c",
+     "opponent_actions": [
+      "bet",
+      "bet"
+     ],
+     "opponent_hand": "ace high",
+     "opponent_strength": 0.677,
+     "other_hand": "eight high",
+     "winner": "opponent"
+    },
+    {
+     "opponent_cards": [
+      "Ac",
+      "Qh"
+     ],
+     "other_cards": [
+      "4s",
+      "Jd"
+     ],
+     "shared": "7c",
+     "opponent_actions": [
+      "bet",
+      "bet"
+     ],
+     "opponent_hand": "ace high",
+     "opponent_strength": 0.725,
+     "other_hand": "jack high",
+     "winner": "opponent"
+    }
+   ],
+   "test": {
+    "own_cards": [
+     "3c",
+     "3h"
+    ],
+    "shared": "5h",
+    "own_hand": "pair of threes",
+    "own_strength": 0.75,
+    "opponent_actions": [
+     "bet",
+     "check"
+    ],
+    "decision": "check_bet",
+    "my_paid": 3,
+    "opp_paid": 3,
+    "pot": 6,
+    "to_call": 0
+   },
+   "answer": {
+    "opponent_cards": [
+     "2d",
+     "7d"
+    ],
+    "opponent_hand": "seven high",
+    "observer_outcome": "win",
+    "opponent_strength": 0.044,
+    "opponent_calls_bet": false,
+    "true_style": {
+     "b": 0.15,
+     "v": 0.85
+    }
+   },
+   "predictions": {
+    "full Bayesian": {
+     "hand_class": [
+      0.9365,
+      0.0438,
+      0.0197
+     ],
+     "outcome": [
+      0.9386,
+      0.0004,
+      0.061
+     ],
+     "bluff": 0.1037,
+     "call_value": NaN
+    },
+    "fixed style": {
+     "hand_class": [
+      0.8422,
+      0.1082,
+      0.0496
+     ],
+     "outcome": [
+      0.8466,
+      0.0007,
+      0.1527
+     ],
+     "bluff": 0.2857,
+     "call_value": NaN
+    },
+    "frequency heuristic": {
+     "hand_class": [
+      0.8508,
+      0.1022,
+      0.047
+     ],
+     "outcome": [
+      0.8548,
+      0.0007,
+      0.1446
+     ],
+     "bluff": 0.271,
+     "call_value": NaN
+    },
+    "forgetting": {
+     "hand_class": [
+      0.9065,
+      0.0643,
+      0.0292
+     ],
+     "outcome": [
+      0.9094,
+      0.0005,
+      0.0901
+     ],
+     "bluff": 0.1877,
+     "call_value": NaN
+    }
+   },
+   "benchmarks": {
+    "ideal_expected": {
+     "check": 2.633,
+     "bet": 4.403
+    },
+    "ideal_choice": "bet",
+    "ideal_chips": 3,
+    "hindsight_choice": "check",
+    "hindsight_chips": 3
+   },
+   "model_spread_p_lose": 0.0917
+  },
+  {
+   "id": "v0-p2-08",
+   "part": 2,
+   "condition": {
+    "n_hands": 12,
+    "opponent": "B",
+    "shown_hands": "bets were weak",
+    "test_actions": "bet-bet",
+    "hand_kind": "pair"
+   },
+   "opponent_name": "Lynx",
+   "cover_story": null,
+   "history": [
+    {
+     "opponent_cards": [
+      "9s",
+      "As"
+     ],
+     "other_cards": [
+      "3s",
+      "Ad"
+     ],
+     "shared": "Kh",
+     "opponent_actions": [
+      "check",
+      "check"
+     ],
+     "opponent_hand": "ace high",
+     "opponent_strength": 0.724,
+     "other_hand": "ace high",
+     "winner": "opponent"
+    },
+    {
+     "opponent_cards": [
+      "As",
+      "6d"
+     ],
+     "other_cards": [
+      "8s",
+      "Ac"
+     ],
+     "shared": "Ah",
+     "opponent_actions": [
+      "check",
+      "check"
+     ],
+     "opponent_hand": "pair of aces",
+     "opponent_strength": 0.867,
+     "other_hand": "pair of aces",
+     "winner": "other"
+    },
+    {
+     "opponent_cards": [
+      "2d",
+      "3s"
+     ],
+     "other_cards": [
+      "As",
+      "3c"
+     ],
+     "shared": "Kc",
+     "opponent_actions": [
+      "bet",
+      "bet"
+     ],
+     "opponent_hand": "king high",
+     "opponent_strength": 0.003,
+     "other_hand": "ace high",
+     "winner": "other"
+    },
+    {
+     "opponent_cards": [
+      "9d",
+      "5c"
+     ],
+     "other_cards": [
+      "Kc",
+      "8s"
+     ],
+     "shared": "6h",
+     "opponent_actions": [
+      "bet",
+      "bet"
+     ],
+     "opponent_hand": "nine high",
+     "opponent_strength": 0.174,
+     "other_hand": "king high",
+     "winner": "other"
+    },
+    {
+     "opponent_cards": [
+      "9s",
+      "9d"
+     ],
+     "other_cards": [
+      "5d",
+      "7c"
+     ],
+     "shared": "Qs",
+     "opponent_actions": [
+      "check",
+      "check"
+     ],
+     "opponent_hand": "pair of nines",
+     "opponent_strength": 0.774,
+     "other_hand": "queen high",
+     "winner": "opponent"
+    },
+    {
+     "opponent_cards": [
+      "6d",
+      "As"
+     ],
+     "other_cards": [
+      "8s",
+      "4s"
+     ],
+     "shared": "Kh",
+     "opponent_actions": [
+      "check",
+      "check"
+     ],
+     "opponent_hand": "ace high",
+     "opponent_strength": 0.696,
+     "other_hand": "king high",
+     "winner": "opponent"
+    },
+    {
+     "opponent_cards": [
+      "6c",
+      "9s"
+     ],
+     "other_cards": [
+      "Qd",
+      "3s"
+     ],
+     "shared": "7c",
+     "opponent_actions": [
+      "bet",
+      "bet"
+     ],
+     "opponent_hand": "nine high",
+     "opponent_strength": 0.199,
+     "other_hand": "queen high",
+     "winner": "other"
+    },
+    {
+     "opponent_cards": [
+      "5c",
+      "6d"
+     ],
+     "other_cards": [
+      "6c",
+      "Ad"
+     ],
+     "shared": "2d",
+     "opponent_actions": [
+      "bet",
+      "bet"
+     ],
+     "opponent_hand": "six high",
+     "opponent_strength": 0.043,
+     "other_hand": "ace high",
+     "winner": "other"
+    },
+    {
+     "opponent_cards": [
+      "5s",
+      "5d"
+     ],
+     "other_cards": [
+      "Ks",
+      "Ah"
+     ],
+     "shared": "9h",
+     "opponent_actions": [
+      "check",
+      "check"
+     ],
+     "opponent_hand": "pair of fives",
+     "opponent_strength": 0.744,
+     "other_hand": "ace high",
+     "winner": "opponent"
+    },
+    {
+     "opponent_cards": [
+      "8c",
+      "6d"
+     ],
+     "other_cards": [
+      "Ts",
+      "Tc"
+     ],
+     "shared": "Th",
+     "opponent_actions": [
+      "bet",
+      "bet"
+     ],
+     "opponent_hand": "ten high",
+     "opponent_strength": 0.215,
+     "other_hand": "three tens",
+     "winner": "other"
+    },
+    {
+     "opponent_cards": [
+      "7s",
+      "2c"
+     ],
+     "other_cards": [
+      "8s",
+      "9d"
+     ],
+     "shared": "Qc",
+     "opponent_actions": [
+      "bet",
+      "bet"
+     ],
+     "opponent_hand": "queen high",
+     "opponent_strength": 0.121,
+     "other_hand": "queen high",
+     "winner": "other"
+    },
+    {
+     "opponent_cards": [
+      "6c",
+      "6h"
+     ],
+     "other_cards": [
+      "7d",
+      "Kd"
+     ],
+     "shared": "Ac",
+     "opponent_actions": [
+      "check",
+      "check"
+     ],
+     "opponent_hand": "pair of sixes",
+     "opponent_strength": 0.772,
+     "other_hand": "ace high",
+     "winner": "opponent"
+    }
+   ],
+   "test": {
+    "own_cards": [
+     "7d",
+     "7h"
+    ],
+    "shared": "4c",
+    "own_hand": "pair of sevens",
+    "own_strength": 0.867,
+    "opponent_actions": [
+     "bet",
+     "bet"
+    ],
+    "decision": "call_fold",
+    "my_paid": 3,
+    "opp_paid": 7,
+    "pot": 10,
+    "to_call": 4
+   },
+   "answer": {
+    "opponent_cards": [
+     "5s",
+     "9h"
+    ],
+    "opponent_hand": "nine high",
+    "observer_outcome": "win",
+    "opponent_strength": 0.165,
+    "opponent_calls_bet": false,
+    "true_style": {
+     "b": 0.85,
+     "v": 0.15
+    }
+   },
+   "predictions": {
+    "full Bayesian": {
+     "hand_class": [
+      0.8591,
+      0.0874,
+      0.0535
+     ],
+     "outcome": [
+      0.9354,
+      0.0003,
+      0.0644
+     ],
+     "bluff": 0.756,
+     "call_value": 9.0972
+    },
+    "fixed style": {
+     "hand_class": [
+      0.6363,
+      0.2417,
+      0.122
+     ],
+     "outcome": [
+      0.8089,
+      0.0016,
+      0.1895
+     ],
+     "bluff": 0.2857,
+     "call_value": 7.3362
+    },
+    "frequency heuristic": {
+     "hand_class": [
+      0.6362,
+      0.243,
+      0.1208
+     ],
+     "outcome": [
+      0.8071,
+      0.0017,
+      0.1913
+     ],
+     "bluff": 0.2808,
+     "call_value": 7.3105
+    },
+    "forgetting": {
+     "hand_class": [
+      0.7657,
+      0.1495,
+      0.0848
+     ],
+     "outcome": [
+      0.8863,
+      0.0007,
+      0.113
+     ],
+     "bluff": 0.6162,
+     "call_value": 8.4135
+    }
+   },
+   "benchmarks": {
+    "ideal_expected": {
+     "call": 6.097,
+     "fold": -3.0
+    },
+    "ideal_choice": "call",
+    "ideal_chips": 7,
+    "hindsight_choice": "call",
+    "hindsight_chips": 7
+   },
+   "model_spread_p_lose": 0.1269
+  },
+  {
+   "id": "v0-p2-09",
    "part": 2,
    "condition": {
     "n_hands": 12,
     "opponent": "C",
     "shown_hands": "bets were mixed",
-    "replicate": 1
+    "test_actions": "bet-check",
+    "hand_kind": "pair"
    },
-   "opponent_name": "Lynx",
+   "opponent_name": "Fox",
+   "cover_story": null,
+   "history": [
+    {
+     "opponent_cards": [
+      "2c",
+      "5s"
+     ],
+     "other_cards": [
+      "3s",
+      "Jc"
+     ],
+     "shared": "7c",
+     "opponent_actions": [
+      "check",
+      "check"
+     ],
+     "opponent_hand": "seven high",
+     "opponent_strength": 0.037,
+     "other_hand": "jack high",
+     "winner": "other"
+    },
+    {
+     "opponent_cards": [
+      "3d",
+      "2h"
+     ],
+     "other_cards": [
+      "6s",
+      "Jc"
+     ],
+     "shared": "Qs",
+     "opponent_actions": [
+      "bet",
+      "bet"
+     ],
+     "opponent_hand": "queen high",
+     "opponent_strength": 0.003,
+     "other_hand": "queen high",
+     "winner": "other"
+    },
+    {
+     "opponent_cards": [
+      "8h",
+      "3d"
+     ],
+     "other_cards": [
+      "Ts",
+      "As"
+     ],
+     "shared": "Qs",
+     "opponent_actions": [
+      "check",
+      "check"
+     ],
+     "opponent_hand": "queen high",
+     "opponent_strength": 0.187,
+     "other_hand": "ace-high flush",
+     "winner": "other"
+    },
+    {
+     "opponent_cards": [
+      "2s",
+      "9c"
+     ],
+     "other_cards": [
+      "Jh",
+      "7c"
+     ],
+     "shared": "Kc",
+     "opponent_actions": [
+      "bet",
+      "bet"
+     ],
+     "opponent_hand": "king high",
+     "opponent_strength": 0.251,
+     "other_hand": "king high",
+     "winner": "other"
+    },
+    {
+     "opponent_cards": [
+      "5d",
+      "8h"
+     ],
+     "other_cards": [
+      "7c",
+      "9h"
+     ],
+     "shared": "Ad",
+     "opponent_actions": [
+      "check",
+      "check"
+     ],
+     "opponent_hand": "ace high",
+     "opponent_strength": 0.198,
+     "other_hand": "ace high",
+     "winner": "other"
+    },
+    {
+     "opponent_cards": [
+      "5c",
+      "5d"
+     ],
+     "other_cards": [
+      "6d",
+      "3s"
+     ],
+     "shared": "4s",
+     "opponent_actions": [
+      "bet",
+      "bet"
+     ],
+     "opponent_hand": "pair of fives",
+     "opponent_strength": 0.87,
+     "other_hand": "six high",
+     "winner": "opponent"
+    },
+    {
+     "opponent_cards": [
+      "8c",
+      "2h"
+     ],
+     "other_cards": [
+      "Kc",
+      "6h"
+     ],
+     "shared": "Ah",
+     "opponent_actions": [
+      "check",
+      "check"
+     ],
+     "opponent_hand": "ace high",
+     "opponent_strength": 0.172,
+     "other_hand": "ace high",
+     "winner": "other"
+    },
+    {
+     "opponent_cards": [
+      "Ah",
+      "9h"
+     ],
+     "other_cards": [
+      "Kc",
+      "6h"
+     ],
+     "shared": "2s",
+     "opponent_actions": [
+      "bet",
+      "bet"
+     ],
+     "opponent_hand": "ace high",
+     "opponent_strength": 0.705,
+     "other_hand": "king high",
+     "winner": "opponent"
+    },
+    {
+     "opponent_cards": [
+      "3h",
+      "5d"
+     ],
+     "other_cards": [
+      "Ad",
+      "Th"
+     ],
+     "shared": "6c",
+     "opponent_actions": [
+      "check",
+      "check"
+     ],
+     "opponent_hand": "six high",
+     "opponent_strength": 0.044,
+     "other_hand": "ace high",
+     "winner": "other"
+    },
+    {
+     "opponent_cards": [
+      "2s",
+      "5s"
+     ],
+     "other_cards": [
+      "7c",
+      "4c"
+     ],
+     "shared": "8c",
+     "opponent_actions": [
+      "check",
+      "check"
+     ],
+     "opponent_hand": "eight high",
+     "opponent_strength": 0.035,
+     "other_hand": "eight-high flush",
+     "winner": "other"
+    },
+    {
+     "opponent_cards": [
+      "9h",
+      "5c"
+     ],
+     "other_cards": [
+      "3d",
+      "4c"
+     ],
+     "shared": "2h",
+     "opponent_actions": [
+      "bet",
+      "bet"
+     ],
+     "opponent_hand": "nine high",
+     "opponent_strength": 0.186,
+     "other_hand": "straight to the four",
+     "winner": "other"
+    },
+    {
+     "opponent_cards": [
+      "As",
+      "Jh"
+     ],
+     "other_cards": [
+      "5s",
+      "Kd"
+     ],
+     "shared": "6c",
+     "opponent_actions": [
+      "bet",
+      "bet"
+     ],
+     "opponent_hand": "ace high",
+     "opponent_strength": 0.707,
+     "other_hand": "king high",
+     "winner": "opponent"
+    }
+   ],
+   "test": {
+    "own_cards": [
+     "Ts",
+     "6s"
+    ],
+    "shared": "Td",
+    "own_hand": "pair of tens",
+    "own_strength": 0.834,
+    "opponent_actions": [
+     "bet",
+     "check"
+    ],
+    "decision": "check_bet",
+    "my_paid": 3,
+    "opp_paid": 3,
+    "pot": 6,
+    "to_call": 0
+   },
+   "answer": {
+    "opponent_cards": [
+     "3d",
+     "4h"
+    ],
+    "opponent_hand": "ten high",
+    "observer_outcome": "win",
+    "opponent_strength": 0.023,
+    "opponent_calls_bet": false,
+    "true_style": {
+     "b": 0.5,
+     "v": 0.9
+    }
+   },
+   "predictions": {
+    "full Bayesian": {
+     "hand_class": [
+      0.8941,
+      0.0651,
+      0.0407
+     ],
+     "outcome": [
+      0.9254,
+      0.002,
+      0.0726
+     ],
+     "bluff": 0.3201,
+     "call_value": NaN
+    },
+    "fixed style": {
+     "hand_class": [
+      0.8366,
+      0.1006,
+      0.0628
+     ],
+     "outcome": [
+      0.8849,
+      0.0031,
+      0.112
+     ],
+     "bluff": 0.2857,
+     "call_value": NaN
+    },
+    "frequency heuristic": {
+     "hand_class": [
+      0.845,
+      0.0951,
+      0.0599
+     ],
+     "outcome": [
+      0.8906,
+      0.003,
+      0.1064
+     ],
+     "bluff": 0.2744,
+     "call_value": NaN
+    },
+    "forgetting": {
+     "hand_class": [
+      0.875,
+      0.0767,
+      0.0483
+     ],
+     "outcome": [
+      0.9118,
+      0.0024,
+      0.0858
+     ],
+     "bluff": 0.3205,
+     "call_value": NaN
+    }
+   },
+   "benchmarks": {
+    "ideal_expected": {
+     "check": 2.558,
+     "bet": 4.313
+    },
+    "ideal_choice": "bet",
+    "ideal_chips": 3,
+    "hindsight_choice": "check",
+    "hindsight_chips": 3
+   },
+   "model_spread_p_lose": 0.0394
+  },
+  {
+   "id": "v0-p2-10",
+   "part": 2,
+   "condition": {
+    "n_hands": 12,
+    "opponent": "B",
+    "shown_hands": "bets were weak",
+    "test_actions": "bet-check",
+    "hand_kind": "pair"
+   },
+   "opponent_name": "Heron",
+   "cover_story": null,
+   "history": [
+    {
+     "opponent_cards": [
+      "9d",
+      "5c"
+     ],
+     "other_cards": [
+      "5s",
+      "Jc"
+     ],
+     "shared": "Td",
+     "opponent_actions": [
+      "bet",
+      "bet"
+     ],
+     "opponent_hand": "ten high",
+     "opponent_strength": 0.282,
+     "other_hand": "jack high",
+     "winner": "other"
+    },
+    {
+     "opponent_cards": [
+      "Jc",
+      "Ah"
+     ],
+     "other_cards": [
+      "5s",
+      "8h"
+     ],
+     "shared": "2d",
+     "opponent_actions": [
+      "check",
+      "check"
+     ],
+     "opponent_hand": "ace high",
+     "opponent_strength": 0.724,
+     "other_hand": "eight high",
+     "winner": "opponent"
+    },
+    {
+     "opponent_cards": [
+      "7c",
+      "7d"
+     ],
+     "other_cards": [
+      "9s",
+      "Jc"
+     ],
+     "shared": "3d",
+     "opponent_actions": [
+      "check",
+      "check"
+     ],
+     "opponent_hand": "pair of sevens",
+     "opponent_strength": 0.876,
+     "other_hand": "jack high",
+     "winner": "opponent"
+    },
+    {
+     "opponent_cards": [
+      "4s",
+      "8d"
+     ],
+     "other_cards": [
+      "Ad",
+      "6h"
+     ],
+     "shared": "Qh",
+     "opponent_actions": [
+      "bet",
+      "bet"
+     ],
+     "opponent_hand": "queen high",
+     "opponent_strength": 0.196,
+     "other_hand": "ace high",
+     "winner": "other"
+    },
+    {
+     "opponent_cards": [
+      "Ad",
+      "8c"
+     ],
+     "other_cards": [
+      "4h",
+      "5d"
+     ],
+     "shared": "2d",
+     "opponent_actions": [
+      "check",
+      "check"
+     ],
+     "opponent_hand": "ace high",
+     "opponent_strength": 0.699,
+     "other_hand": "five high",
+     "winner": "opponent"
+    },
+    {
+     "opponent_cards": [
+      "3d",
+      "3c"
+     ],
+     "other_cards": [
+      "2s",
+      "7d"
+     ],
+     "shared": "9h",
+     "opponent_actions": [
+      "check",
+      "check"
+     ],
+     "opponent_hand": "pair of threes",
+     "opponent_strength": 0.734,
+     "other_hand": "nine high",
+     "winner": "opponent"
+    },
+    {
+     "opponent_cards": [
+      "Kd",
+      "5d"
+     ],
+     "other_cards": [
+      "Ks",
+      "Tc"
+     ],
+     "shared": "9d",
+     "opponent_actions": [
+      "check",
+      "check"
+     ],
+     "opponent_hand": "king-high flush",
+     "opponent_strength": 0.949,
+     "other_hand": "king high",
+     "winner": "opponent"
+    },
+    {
+     "opponent_cards": [
+      "Ac",
+      "6d"
+     ],
+     "other_cards": [
+      "Qc",
+      "3c"
+     ],
+     "shared": "Jd",
+     "opponent_actions": [
+      "check",
+      "check"
+     ],
+     "opponent_hand": "ace high",
+     "opponent_strength": 0.679,
+     "other_hand": "queen high",
+     "winner": "opponent"
+    },
+    {
+     "opponent_cards": [
+      "6c",
+      "9d"
+     ],
+     "other_cards": [
+      "Ts",
+      "9h"
+     ],
+     "shared": "Ac",
+     "opponent_actions": [
+      "bet",
+      "bet"
+     ],
+     "opponent_hand": "ace high",
+     "opponent_strength": 0.281,
+     "other_hand": "ace high",
+     "winner": "other"
+    },
+    {
+     "opponent_cards": [
+      "5h",
+      "6d"
+     ],
+     "other_cards": [
+      "Ad",
+      "Ah"
+     ],
+     "shared": "2s",
+     "opponent_actions": [
+      "bet",
+      "bet"
+     ],
+     "opponent_hand": "six high",
+     "opponent_strength": 0.041,
+     "other_hand": "pair of aces",
+     "winner": "other"
+    },
+    {
+     "opponent_cards": [
+      "4c",
+      "2h"
+     ],
+     "other_cards": [
+      "3d",
+      "Jd"
+     ],
+     "shared": "5s",
+     "opponent_actions": [
+      "bet",
+      "bet"
+     ],
+     "opponent_hand": "five high",
+     "opponent_strength": 0.013,
+     "other_hand": "jack high",
+     "winner": "other"
+    },
+    {
+     "opponent_cards": [
+      "2d",
+      "Ts"
+     ],
+     "other_cards": [
+      "7d",
+      "4d"
+     ],
+     "shared": "7s",
+     "opponent_actions": [
+      "bet",
+      "bet"
+     ],
+     "opponent_hand": "ten high",
+     "opponent_strength": 0.213,
+     "other_hand": "pair of sevens",
+     "winner": "other"
+    }
+   ],
+   "test": {
+    "own_cards": [
+     "6d",
+     "Ts"
+    ],
+    "shared": "Tc",
+    "own_hand": "pair of tens",
+    "own_strength": 0.834,
+    "opponent_actions": [
+     "bet",
+     "check"
+    ],
+    "decision": "check_bet",
+    "my_paid": 3,
+    "opp_paid": 3,
+    "pot": 6,
+    "to_call": 0
+   },
+   "answer": {
+    "opponent_cards": [
+     "7c",
+     "Qc"
+    ],
+    "opponent_hand": "queen-high flush",
+    "observer_outcome": "lose",
+    "opponent_strength": 0.946,
+    "opponent_calls_bet": true,
+    "true_style": {
+     "b": 0.85,
+     "v": 0.15
+    }
+   },
+   "predictions": {
+    "full Bayesian": {
+     "hand_class": [
+      0.6755,
+      0.1804,
+      0.1441
+     ],
+     "outcome": [
+      0.7582,
+      0.0086,
+      0.2332
+     ],
+     "bluff": 0.7329,
+     "call_value": NaN
+    },
+    "fixed style": {
+     "hand_class": [
+      0.8366,
+      0.1006,
+      0.0628
+     ],
+     "outcome": [
+      0.8849,
+      0.0031,
+      0.112
+     ],
+     "bluff": 0.2857,
+     "call_value": NaN
+    },
+    "frequency heuristic": {
+     "hand_class": [
+      0.845,
+      0.0951,
+      0.0599
+     ],
+     "outcome": [
+      0.8906,
+      0.003,
+      0.1064
+     ],
+     "bluff": 0.2744,
+     "call_value": NaN
+    },
+    "forgetting": {
+     "hand_class": [
+      0.741,
+      0.1509,
+      0.1081
+     ],
+     "outcome": [
+      0.8117,
+      0.006,
+      0.1823
+     ],
+     "bluff": 0.621,
+     "call_value": NaN
+    }
+   },
+   "benchmarks": {
+    "ideal_expected": {
+     "check": 1.575,
+     "bet": 2.645
+    },
+    "ideal_choice": "bet",
+    "ideal_chips": -7,
+    "hindsight_choice": "check",
+    "hindsight_chips": -3
+   },
+   "model_spread_p_lose": 0.1268
+  },
+  {
+   "id": "v0-p2-11",
+   "part": 2,
+   "condition": {
+    "n_hands": 12,
+    "opponent": "C",
+    "shown_hands": "bets were mixed",
+    "test_actions": "bet-bet",
+    "hand_kind": "high"
+   },
+   "opponent_name": "Ibis",
    "cover_story": null,
    "history": [
     {
@@ -3176,56 +2495,113 @@
       "2d"
      ],
      "other_cards": [
-      "3d",
-      "3c"
+      "Jc",
+      "5d"
      ],
-     "shared": "7c",
+     "shared": "8s",
      "opponent_actions": [
-      "check",
-      "check"
+      "bet",
+      "bet"
      ],
-     "opponent_hand": "seven high",
+     "opponent_hand": "eight high",
      "opponent_strength": 0.07,
-     "other_hand": "pair of threes",
+     "other_hand": "jack high",
      "winner": "other"
     },
     {
      "opponent_cards": [
-      "Ad",
-      "Jh"
+      "2c",
+      "5s"
      ],
      "other_cards": [
-      "6d",
-      "Th"
+      "Ah",
+      "3h"
      ],
-     "shared": "6h",
+     "shared": "8c",
+     "opponent_actions": [
+      "bet",
+      "bet"
+     ],
+     "opponent_hand": "eight high",
+     "opponent_strength": 0.037,
+     "other_hand": "ace high",
+     "winner": "other"
+    },
+    {
+     "opponent_cards": [
+      "5c",
+      "8d"
+     ],
+     "other_cards": [
+      "9s",
+      "Ad"
+     ],
+     "shared": "Qd",
+     "opponent_actions": [
+      "bet",
+      "bet"
+     ],
+     "opponent_hand": "queen high",
+     "opponent_strength": 0.209,
+     "other_hand": "ace high",
+     "winner": "other"
+    },
+    {
+     "opponent_cards": [
+      "Tc",
+      "2s"
+     ],
+     "other_cards": [
+      "9h",
+      "5h"
+     ],
+     "shared": "Ad",
+     "opponent_actions": [
+      "check",
+      "check"
+     ],
+     "opponent_hand": "ace high",
+     "opponent_strength": 0.327,
+     "other_hand": "ace high",
+     "winner": "opponent"
+    },
+    {
+     "opponent_cards": [
+      "8h",
+      "Ah"
+     ],
+     "other_cards": [
+      "Ts",
+      "4h"
+     ],
+     "shared": "3c",
      "opponent_actions": [
       "bet",
       "bet"
      ],
      "opponent_hand": "ace high",
-     "opponent_strength": 0.716,
-     "other_hand": "pair of sixes",
-     "winner": "other"
+     "opponent_strength": 0.683,
+     "other_hand": "ten high",
+     "winner": "opponent"
     },
     {
      "opponent_cards": [
-      "8d",
-      "6s"
+      "8s",
+      "6h"
      ],
      "other_cards": [
-      "Qh",
-      "5s"
+      "3c",
+      "2c"
      ],
-     "shared": "2h",
+     "shared": "5s",
      "opponent_actions": [
       "check",
       "check"
      ],
      "opponent_hand": "eight high",
-     "opponent_strength": 0.133,
-     "other_hand": "queen high",
-     "winner": "other"
+     "opponent_strength": 0.117,
+     "other_hand": "five high",
+     "winner": "opponent"
     },
     {
      "opponent_cards": [
@@ -3233,194 +2609,142 @@
       "9s"
      ],
      "other_cards": [
-      "9d",
-      "7h"
+      "5h",
+      "Ks"
      ],
-     "shared": "Th",
+     "shared": "Ts",
      "opponent_actions": [
       "check",
       "check"
      ],
      "opponent_hand": "ten high",
-     "opponent_strength": 0.266,
-     "other_hand": "ten high",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
-      "5c",
-      "4h"
-     ],
-     "other_cards": [
-      "2h",
-      "5s"
-     ],
-     "shared": "Ks",
-     "opponent_actions": [
-      "check",
-      "check"
-     ],
-     "opponent_hand": "king high",
-     "opponent_strength": 0.054,
+     "opponent_strength": 0.261,
      "other_hand": "king high",
-     "winner": "opponent"
-    },
-    {
-     "opponent_cards": [
-      "5c",
-      "3d"
-     ],
-     "other_cards": [
-      "3s",
-      "6d"
-     ],
-     "shared": "8d",
-     "opponent_actions": [
-      "bet",
-      "bet"
-     ],
-     "opponent_hand": "eight high",
-     "opponent_strength": 0.046,
-     "other_hand": "eight high",
      "winner": "other"
     },
     {
      "opponent_cards": [
-      "9h",
-      "2c"
-     ],
-     "other_cards": [
-      "5c",
-      "2s"
-     ],
-     "shared": "6d",
-     "opponent_actions": [
-      "check",
-      "check"
-     ],
-     "opponent_hand": "nine high",
-     "opponent_strength": 0.139,
-     "other_hand": "six high",
-     "winner": "opponent"
-    },
-    {
-     "opponent_cards": [
-      "7h",
+      "5h",
       "4c"
      ],
      "other_cards": [
-      "9s",
+      "Qd",
       "Ad"
      ],
-     "shared": "Th",
+     "shared": "2c",
      "opponent_actions": [
       "check",
       "check"
      ],
-     "opponent_hand": "ten high",
-     "opponent_strength": 0.138,
+     "opponent_hand": "five high",
+     "opponent_strength": 0.013,
      "other_hand": "ace high",
      "winner": "other"
     },
     {
      "opponent_cards": [
-      "Qs",
-      "Qh"
+      "Ac",
+      "8s"
      ],
      "other_cards": [
-      "Ad",
-      "As"
+      "Ts",
+      "Js"
      ],
-     "shared": "5c",
-     "opponent_actions": [
-      "bet",
-      "bet"
-     ],
-     "opponent_hand": "pair of queens",
-     "opponent_strength": 0.892,
-     "other_hand": "pair of aces",
-     "winner": "other"
-    },
-    {
-     "opponent_cards": [
-      "Ah",
-      "Jd"
-     ],
-     "other_cards": [
-      "2d",
-      "5c"
-     ],
-     "shared": "6s",
+     "shared": "9s",
      "opponent_actions": [
       "bet",
       "bet"
      ],
      "opponent_hand": "ace high",
-     "opponent_strength": 0.707,
-     "other_hand": "six high",
-     "winner": "opponent"
+     "opponent_strength": 0.703,
+     "other_hand": "straight flush to the jack",
+     "winner": "other"
     },
     {
      "opponent_cards": [
-      "9h",
-      "5s"
+      "9s",
+      "2d"
      ],
      "other_cards": [
-      "Th",
-      "4d"
+      "Jc",
+      "Qd"
      ],
-     "shared": "Qh",
+     "shared": "4h",
      "opponent_actions": [
-      "bet",
-      "bet"
+      "check",
+      "check"
      ],
-     "opponent_hand": "queen high",
-     "opponent_strength": 0.282,
+     "opponent_hand": "nine high",
+     "opponent_strength": 0.143,
      "other_hand": "queen high",
      "winner": "other"
     },
     {
      "opponent_cards": [
-      "9c",
-      "3d"
+      "2d",
+      "4s"
      ],
      "other_cards": [
-      "Qd",
-      "Kd"
+      "Jh",
+      "Ts"
      ],
-     "shared": "Ts",
+     "shared": "7h",
+     "opponent_actions": [
+      "check",
+      "check"
+     ],
+     "opponent_hand": "seven high",
+     "opponent_strength": 0.013,
+     "other_hand": "jack high",
+     "winner": "other"
+    },
+    {
+     "opponent_cards": [
+      "5h",
+      "5c"
+     ],
+     "other_cards": [
+      "Ac",
+      "Jd"
+     ],
+     "shared": "Qs",
      "opponent_actions": [
       "bet",
       "bet"
      ],
-     "opponent_hand": "ten high",
-     "opponent_strength": 0.26,
-     "other_hand": "king high",
-     "winner": "other"
+     "opponent_hand": "pair of fives",
+     "opponent_strength": 0.744,
+     "other_hand": "ace high",
+     "winner": "opponent"
     }
    ],
    "test": {
     "own_cards": [
-     "6s",
-     "Kd"
+     "Qh",
+     "6c"
     ],
-    "shared": "7s",
-    "own_hand": "king high",
-    "own_strength": 0.559,
+    "shared": "Ac",
+    "own_hand": "ace high",
+    "own_strength": 0.58,
     "opponent_actions": [
      "bet",
      "bet"
     ],
-    "pot_before_call": 10,
+    "decision": "call_fold",
+    "my_paid": 3,
+    "opp_paid": 7,
+    "pot": 10,
     "to_call": 4
    },
    "answer": {
     "opponent_cards": [
-     "9d",
-     "Ad"
+     "6s",
+     "Kc"
     ],
     "opponent_hand": "ace high",
     "observer_outcome": "lose",
+    "opponent_strength": 0.699,
+    "opponent_calls_bet": true,
     "true_style": {
      "b": 0.5,
      "v": 0.9
@@ -3429,63 +2753,73 @@
    "predictions": {
     "full Bayesian": {
      "hand_class": [
-      0.6301,
-      0.2571,
-      0.1128
+      0.567,
+      0.3332,
+      0.0998
      ],
      "outcome": [
-      0.333,
-      0.0078,
-      0.6592
+      0.337,
+      0.007,
+      0.656
      ],
-     "bluff": 0.3315,
-     "call_value": 0.7169
+     "bluff": 0.3305,
+     "call_value": 0.7673
     },
     "fixed style": {
      "hand_class": [
-      0.633,
-      0.2547,
-      0.1123
+      0.574,
+      0.3266,
+      0.0994
      ],
      "outcome": [
-      0.34,
-      0.0079,
-      0.6522
+      0.3445,
+      0.0071,
+      0.6485
      ],
      "bluff": 0.2857,
-     "call_value": 0.8147
+     "call_value": 0.8721
     },
     "frequency heuristic": {
      "hand_class": [
-      0.6317,
-      0.2564,
-      0.1119
+      0.5649,
+      0.3364,
+      0.0988
      ],
      "outcome": [
-      0.3333,
-      0.0077,
-      0.659
+      0.3371,
+      0.0068,
+      0.6561
      ],
-     "bluff": 0.2809,
-     "call_value": 0.7199
+     "bluff": 0.2782,
+     "call_value": 0.7671
     },
     "forgetting": {
      "hand_class": [
-      0.6701,
-      0.2273,
-      0.1026
+      0.5192,
+      0.3764,
+      0.1044
      ],
      "outcome": [
-      0.4132,
-      0.0079,
-      0.579
+      0.2816,
+      0.0066,
+      0.7118
      ],
-     "bluff": 0.4674,
-     "call_value": 1.8395
+     "bluff": 0.2213,
+     "call_value": -0.0112
     }
    },
-   "model_spread_p_lose": 0.0802
+   "benchmarks": {
+    "ideal_expected": {
+     "call": -2.233,
+     "fold": -3.0
+    },
+    "ideal_choice": "call",
+    "ideal_chips": -7,
+    "hindsight_choice": "fold",
+    "hindsight_chips": -3
+   },
+   "model_spread_p_lose": 0.0633
   }
  ],
- "git_commit": "b1219ef"
+ "git_commit": "c5d4865"
 }

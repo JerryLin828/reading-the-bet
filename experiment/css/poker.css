@@ -122,3 +122,11 @@ body { background: var(--surface); color: var(--ink); font-family: system-ui, -a
   .pk-log { columns: 1; }
   .pk-table .pk-result .pk-muted { display: none; }
 }
+
+/* end-of-study score cards */
+.pk-score-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 12px 0; }
+.pk-score-cards > div { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+.pk-score-cards span { display: block; font-size: 13px; }
+.pk-score-cards b { font-size: 24px; }
+.pk-slider-row .pk-end { flex: none; width: 118px; font-size: 13px; }
+.pk-slider-row .pk-end:first-child { text-align: right; }
