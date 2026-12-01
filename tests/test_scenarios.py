@@ -7,7 +7,7 @@ from bluff.evaluator import describe
 from bluff.game import BET
 from bluff.scenarios import StimulusConfig, build_version
 
-CFG = StimulusConfig(candidates_per_condition=3, part2_lengths=(3,))
+CFG = StimulusConfig(candidates_per_condition=3, part2_lengths=(4,))
 
 
 @pytest.fixture(scope="module")
@@ -25,7 +25,7 @@ def test_describe():
 
 def test_scenario_counts_and_parts(version):
     parts = [s["part"] for s in version["scenarios"]]
-    assert parts.count(1) == 4 and parts.count(2) == 6  # 2 frequencies x opponents A, B, C
+    assert parts.count(1) == 4 and parts.count(2) == 6  # opponents A, B, C x 2 replicates
 
 
 def test_reproducible_and_json_serializable(version):
@@ -54,8 +54,7 @@ def test_history_matches_condition(version):
             continue
         c = s["condition"]
         bets = [h for h in s["history"] if h["opponent_actions"] == [BET, BET]]
-        expected = round((1 / 3 if c["bet_frequency"] == "low" else 2 / 3) * c["n_hands"])
-        assert len(s["history"]) == c["n_hands"] and len(bets) == expected
+        assert len(s["history"]) == c["n_hands"] and len(bets) == c["n_hands"] // 2
 
 
 def test_predictions_present_for_all_models(version):
@@ -79,3 +78,12 @@ def test_comprehension_answers(version):
         sa = score(*(card_from_str(c) for c in item["hand_a"]))
         sb = score(*(card_from_str(c) for c in item["hand_b"]))
         assert item["answer"] == ("a" if sa > sb else "b")
+
+
+def test_history_hands_carry_strength(version):
+    from bluff.opponent import STRONG, WEAK, bucket
+    for s in version["scenarios"]:
+        for h in s["history"]:
+            assert 0 <= h["opponent_strength"] <= 1
+            # Constructed histories use only hands that are weak or strong after the shared card.
+            assert bucket(h["opponent_strength"]) in (WEAK, STRONG)

@@ -3,8 +3,9 @@
 Each scenario shows one opponent: optionally a cover story, a history of shown
 hands against another player, then a test hand where the opponent bets both
 rounds against the participant's cards. Part 1 varies the cover story with no
-history; Part 2 crosses history length x betting frequency x opponent (A, B or
-C; see stimuli.OPPONENTS).
+history; Part 2 crosses history length (4 or 12 hands) x opponent (A, B or C;
+see stimuli.OPPONENTS), two trials per cell. Every opponent bets in half of its
+shown hands, so betting frequency never distinguishes them.
 
 For each Part 2 condition several random card draws are tried and the one where
 the models disagree most is kept, so each trial is as informative as possible.
@@ -55,8 +56,8 @@ class StimulusConfig:
     seed: int = 0
     n_versions: int = 2
     part1_hands_per_story: int = 2
-    part2_lengths: tuple[int, ...] = (3, 12)
-    part2_replicates: int = 1
+    part2_lengths: tuple[int, ...] = (4, 12)  # even, so every opponent bets in exactly half its hands
+    part2_replicates: int = 2  # trials per (length x opponent) cell, each with different cards
     candidates_per_condition: int = 20
     test_strength: tuple[float, float] = (0.45, 0.65)  # observer hands matched in strength
 
@@ -74,6 +75,9 @@ def _hand_dict(h: PastHand) -> dict:
         "shared": card_to_str(h.shared),
         "opponent_actions": list(h.opponent_actions),
         "opponent_hand": describe(*h.opponent_cards, h.shared),
+        # Share of possible hands the opponent's final hand beats; shown to participants
+        # so that e.g. "ace high" with a shared ace reads as weak (see FINDINGS decision log).
+        "opponent_strength": round(float(get_tables()["round2"][h.opponent_cards[0], h.opponent_cards[1], h.shared]), 3),
         "other_hand": describe(*h.other_cards, h.shared),
         "winner": "opponent" if s_opp > s_oth else "other" if s_oth > s_opp else "tie",
     }
@@ -168,7 +172,7 @@ def comprehension_items(rng: np.random.Generator, n: int = 4) -> list[dict]:
 def build_version(cfg: StimulusConfig, version: int) -> dict:
     rng = np.random.default_rng([cfg.seed, 8, version])
     n_part1 = len(COVER_STORIES) * cfg.part1_hands_per_story
-    n_part2 = len(cfg.part2_lengths) * 2 * len(SHOWN) * cfg.part2_replicates
+    n_part2 = len(cfg.part2_lengths) * len(SHOWN) * cfg.part2_replicates
     tests = sample_test_hands(rng, n_part1 + n_part2, cfg.test_strength)
     names = list(rng.permutation(OPPONENT_NAMES))
     scenarios = []
@@ -181,20 +185,20 @@ def build_version(cfg: StimulusConfig, version: int) -> dict:
                 TRUE_STYLE[story], names[i % len(names)], rng))
             i += 1
 
+    # Every opponent bets in half of its shown hands; only which hands it bets differs.
     for n in cfg.part2_lengths:
-        for freq_name, frac in (("low", 1 / 3), ("high", 2 / 3)):
-            for kind, shown in SHOWN.items():
-                for _ in range(cfg.part2_replicates):
-                    test = tests[i]
-                    candidates = [opponent_history(rng, kind, n, round(frac * n))
-                                  for _ in range(cfg.candidates_per_condition)]
-                    history = max(candidates, key=lambda h: _spread(h, test, DEFAULT_PRIOR))
-                    scenarios.append(build_scenario(
-                        f"v{version}-p2-{i:02d}", 2,
-                        {"n_hands": n, "bet_frequency": freq_name, "opponent": kind, "shown_hands": shown},
-                        history, test, DEFAULT_PRIOR, None, TRUE_STYLE[shown],
-                        names[i % len(names)], rng))
-                    i += 1
+        for kind, shown in SHOWN.items():
+            for rep in range(cfg.part2_replicates):
+                test = tests[i]
+                candidates = [opponent_history(rng, kind, n, n // 2)
+                              for _ in range(cfg.candidates_per_condition)]
+                history = max(candidates, key=lambda h: _spread(h, test, DEFAULT_PRIOR))
+                scenarios.append(build_scenario(
+                    f"v{version}-p2-{i:02d}", 2,
+                    {"n_hands": n, "opponent": kind, "shown_hands": shown, "replicate": rep},
+                    history, test, DEFAULT_PRIOR, None, TRUE_STYLE[shown],
+                    names[i % len(names)], rng))
+                i += 1
 
     return {
         "version": version,

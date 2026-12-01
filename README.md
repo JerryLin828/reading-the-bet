@@ -29,6 +29,13 @@ npx webppl webppl/hello.wppl                      # WebPPL smoke test
 .venv/bin/python scripts/make_stimuli.py             # experiment scenarios -> stimuli/
 ```
 
+```bash
+.venv/bin/python scripts/export_experiment.py        # browser copy of the stimuli -> experiment/stimuli/
+python3 -m http.server 8765 --directory experiment  # run the online study at http://localhost:8765/
+```
+
+The online experiment (jsPsych) lives in `experiment/`; see `experiment/README.md` for the flow, settings, data format and deployment.
+
 **`results/FINDINGS.md`** records the main findings, the robustness sweeps, every hand-set setting with its source, and the decision log of how the design was settled.
 
 `stimuli/version_<k>.json` holds one counterbalanced set of 16 scenarios (4 cover-story trials, 12 history trials against opponents A, B and C) plus "which hand wins?" comprehension items. Each scenario has what the participant sees (`cover_story`, `history`, `test`), every model's predictions, and a hidden `answer` for scoring. **Never show `answer` before the participant responds.** `stimuli/summary.csv` lists all scenarios in one table.

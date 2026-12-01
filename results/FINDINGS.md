@@ -122,12 +122,14 @@ About two thirds of the baseline effect comes from B *checking its strong hands*
 | C's bluff share | 50% of C's bets are bluffs (rounded half up) | Hand-set, kept over 75% (see open decision 2); S3 covers 25-100% |
 | E2 opponent styles | tight (0.1, 0.9), balanced (0.3, 0.7), loose (0.6, 0.8) | Hand-set; extended in S5 |
 | Test hands | observer strength 0.40-0.75 (simulations), 0.45-0.65 (stimuli) | Hand-set; swept in S4 |
-| Stimuli | 2 versions × 16 scenarios (4 cover story, 12 history); 20 candidate histories per condition, keep the one where models disagree most | Hand-set |
+| Stimuli | 2 versions × 16 scenarios: 4 cover story; 12 history = opponents A, B, C × 4 or 12 hands × 2 trials, every opponent betting in half its hands. 20 candidate histories per trial, keep the one where models disagree most | Hand-set. Changed 2026-12-01 from 3/12 hands × low/high betting frequency: frequency is not in the hypotheses and barely changes model separation (E4), so its trials went to a second trial per cell; 4 instead of 3 hands so half betting is a whole number and C has one bluff and one value bet |
 | Hidden answers | true styles: A (0.15, 0.85), B (0.85, 0.15), C (0.5, 0.9), no story (0.29, 0.71), "bluffs a lot" (0.7, 0.7) | Hand-set |
+| Strength shown to participants | Every history hand and the participant's own hand show "beats X%" (round-2 strength). Added 2026-12-01: "ace high" beats only 21% of hands when the ace is shared but 73% when it is the player's own, so names alone mislead. Removes the need for poker skill, but gives people the same strength measure the models use. | Design decision |
+| Per-trial feedback | Off: opponents' cards are revealed only after the practice hand and in an end-of-study summary, so people cannot learn the task's structure from feedback | Design decision; `experiment/config.js` |
 
 ## 4. Open decisions
 
-1. **Reading load.** With C added, each stimulus version has 90 history hands to read (up from 60). That needs a compact one-row-per-hand display, or shorter long histories (8 instead of 12 hands).
+1. **Reading load.** Each stimulus version has 96 history hands to read (after the 2026-12-01 redesign). That needs a compact one-row-per-hand display, or shorter long histories (8 instead of 12 hands). The experiment now uses one compact row per hand; the pilot should show whether 12-hand histories are still too long.
 2. **C on its own is a weak test of the models (E4).** Its value is the A-versus-C contrast. The analysis should compare A and C directly, not treat C conditions as stand-alone tests. A higher bluff share (e.g. 75%) would widen the contrast at some cost in realism. **Decided 2026-11-18: keep 50%**, favoring a natural-looking player over a larger effect.
 3. **Fit, don't fix, the prior's concentration, β and λ.** Needed to test H2 properly (section 2).
 4. **A conditions are weaker tests (E4).** They are still needed as the reference for B and C.

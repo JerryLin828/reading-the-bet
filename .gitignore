@@ -9,3 +9,4 @@ data/*.npz
 data/*.json
 # Smoke-run output; results/full/ is kept
 results/quick/
+.claude/
