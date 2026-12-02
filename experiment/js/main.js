@@ -206,7 +206,10 @@
           <td>${cardsHTML(sc.answer.opponent_cards, { small: true })} ${sc.answer.opponent_hand}</td>
           <td>${signed(d.chips)}</td><td>${signed(sc.benchmarks.ideal_chips)}</td><td>${signed(sc.benchmarks.hindsight_chips)}</td></tr>`;
       }).join("");
-      return `<div class="pk-page"><h2>How you did</h2>
+      const saved = upload.ok
+        ? `<p class="pk-saved">Thank you! Your responses are saved, so you can close this window whenever you like.</p>`
+        : `<p class="pk-saved">Thank you! Your responses were downloaded as <b>${filename}</b>. Please send that file to ${CFG.contact}.</p>`;
+      return `<div class="pk-page"><h2>How you did</h2>${saved}
         <div class="pk-score-cards">
           <div><span class="pk-muted">Your chips</span><b>${signed(mine)}</b></div>
           <div><span class="pk-muted">A perfect reader of the players</span><b>${signed(ideal)}</b></div>
@@ -216,7 +219,10 @@
         <table class="pk-table"><thead><tr><th>Player</th><th>Your hand</th><th>You</th><th>They had</th><th>You won</th><th>Perfect reader</th><th>Best possible</th></tr></thead><tbody>${rows}</tbody></table>
         <p class="pk-muted">The players were simulated, each with a fixed style of betting. We are studying how people learn a player's style from their earlier hands.</p></div>`;
     },
-    choices: ["Finish"],
+    // The last screen: data is already saved, so there is nothing to press
+    // unless a completion link (e.g. Prolific) is configured.
+    choices: CFG.completion_url ? ["Return to the study site"] : [],
+    on_finish: () => { if (CFG.completion_url) window.location.href = CFG.completion_url; },
     data: { task: "summary" },
   };
 
@@ -299,15 +305,6 @@
   };
   const save = CFG.datapipe_experiment_id || params.get("upload_test") ? uploadBlock : pilotDownload;
 
-  const done = {
-    type: jsPsychHtmlButtonResponse,
-    stimulus: () => upload.ok
-      ? `<div class="pk-page"><h2>Thank you!</h2><p>Your responses are saved. You can close this window.</p></div>`
-      : `<div class="pk-page"><h2>Thank you!</h2><p>Your responses were downloaded as <b>${filename}</b>. Please send that file to ${CFG.contact}. You can then close this window.</p></div>`,
-    choices: CFG.completion_url ? ["Return to the study site"] : [],
-    on_finish: () => { if (CFG.completion_url) window.location.href = CFG.completion_url; },
-  };
-
   const timeline = [
     consent, background, ...tutorial, ...comprehension,
     page(`<h2>Practice hand</h2><p>Let's try one hand. This one is just practice, and afterwards you will see the other player's cards.</p>`, "Start practice"),
@@ -317,15 +314,19 @@
     ...part1Trials,
     page(`<h2>Part 2</h2><p>Now, before each hand, you will see the player's last few hands against other people. Use them to read how this player bets.</p>`, "Start part 2"),
     ...part2Trials,
-    feedbackForm, summary, save, done,
+    // Save before showing the results, so people who close the window on the
+    // results page are already saved.
+    feedbackForm, save, summary,
   ];
 
   if (simulate) {
-    // The form plugin cannot simulate itself, so forms become stand-ins with fake answers.
-    const simTimeline = timeline.slice(0, -2).map((node) => node.type === jsPsychSurveyHtmlForm
-      ? { type: jsPsychCallFunction, func: () => {}, data: { ...node.data, response: { simulated: true } } }
-      : node);
-    await jsPsych.simulate(simTimeline, "data-only");  // skips saving and the end screen
+    // Skip saving and the results page; the form plugin cannot simulate itself,
+    // so forms become stand-ins with fake answers.
+    const simTimeline = timeline.filter((node) => node !== save && node !== summary).map((node) =>
+      node.type === jsPsychSurveyHtmlForm
+        ? { type: jsPsychCallFunction, func: () => {}, data: { ...node.data, response: { simulated: true } } }
+        : node);
+    await jsPsych.simulate(simTimeline, "data-only");
     const data = jsPsych.data.get();
     window.SIM_DATA = data.json();
     document.body.innerHTML = `<div class="pk-page"><h2>Simulation finished</h2><p>${data.count()} rows, ${data.filter({ task: "poker" }).count()} poker trials.</p><pre id="sim-out">${data.filter({ task: "poker" }).json(true).slice(0, 1500)}</pre></div>`;

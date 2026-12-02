@@ -129,3 +129,4 @@ body { background: var(--surface); color: var(--ink); font-family: system-ui, -a
 .pk-score-cards b { font-size: 24px; }
 .pk-slider-row .pk-end { flex: none; width: 118px; font-size: 13px; }
 .pk-slider-row .pk-end:first-child { text-align: right; }
+.pk-saved { background: #e9f4ee; border-left: 4px solid #1d5a44; padding: 8px 12px; border-radius: 0 8px 8px 0; }

@@ -28,7 +28,7 @@ The page must be served over HTTP: opening `index.html` as a file blocks loading
 4. Practice hand, always followed by the opponent's cards
 5. **Part 1 (4 hands):** players with no history; two with the cover story "Regulars at this table say this player bluffs a lot". Each story gets one hand where the opponent bets twice and one where they bet, then check (random order).
 6. **Part 2 (8 hands):** opponents A, B and C × 4 or 12 shown hands, plus a second 12-hand trial for B and C (random order), with an attention check halfway. Every opponent bets in half of its shown hands. In each version every opponent gets both a bet-bet and a bet-check hand (B and C also after 12 shown hands), and the participant holds four high-card hands and four pairs; the two versions swap these.
-7. Two optional open questions, then **How you did**: the participant's chips next to two benchmarks (a perfect reader of the players, i.e. the full Bayesian model choosing the best action from each history, and the best possible knowing every card), with every hand's outcome. Then saving the data.
+7. Two optional open questions, then **saving the data**, then **How you did** as the last screen: the participant's chips next to two benchmarks (a perfect reader of the players, i.e. the full Bayesian model choosing the best action from each history, and the best possible knowing every card), with every hand's outcome. Saving comes first, so people who close the window on the results page are already saved; the results page has no button.
 
 Every hand shown (history hands and the participant's own hand) comes with its **strength after the shared card** as a percentage ("beats 73%": the share of possible hands it beats), so that hand names like "ace high" cannot mislead.
 
@@ -36,7 +36,7 @@ Each poker trial: the opponent's earlier hands appear one row at a time (or all 
 
 ## Saving the data
 
-At the end, the responses are uploaded to DataPipe, which stores one JSON file per participant in your OSF project. The upload is checked properly and retried automatically three times; if it still fails, the participant can try again, and only as a last resort download the file (with a request to send it to you). Test both outcomes without the network with `?upload_test=ok` or `?upload_test=fail`.
+Right after the last question (before the results page), the responses are uploaded to DataPipe, which stores one JSON file per participant in your OSF project. The upload is checked properly and retried automatically three times; if it still fails, the participant can try again, and only as a last resort download the file (with a request to send it to you). Test both outcomes without the network with `?upload_test=ok` or `?upload_test=fail`.
 
 ## Settings (`config.js`)
 
