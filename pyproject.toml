@@ -7,7 +7,7 @@ name = "bluff"
 version = "0.1.0"
 description = "Reading the Bluff: Bayesian opponent modeling in three-card poker (9.66 final project)"
 requires-python = ">=3.10"
-dependencies = ["numpy", "scipy", "matplotlib"]
+dependencies = ["numpy", "scipy", "matplotlib", "pandas"]
 
 [project.optional-dependencies]
 dev = ["pytest"]

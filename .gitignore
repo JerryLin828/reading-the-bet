@@ -10,3 +10,9 @@ data/*.json
 # Smoke-run output; results/full/ is kept
 results/quick/
 .claude/
+# Participant data: never commit
+data/raw/
+data/test_runs/
+data/pilot/
+data/sim/
+results/sim/

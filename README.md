@@ -36,6 +36,23 @@ python3 -m http.server 8765 --directory experiment  # run the online study at ht
 
 The online experiment (jsPsych) lives in `experiment/`; see `experiment/README.md` for the flow, settings, data format and deployment.
 
+### Analyzing the human data
+
+Download every file from the Google Drive folder DataPipe writes to into `data/raw/` (never committed), then:
+
+```bash
+.venv/bin/python scripts/analyze.py          # data/raw -> results/human (~5 s)
+```
+
+It removes team test runs (opened with `?v=`, or "TEST" in the answers) and duplicates, applies the exclusions (fewer than 3 of 4 comprehension checks, failed attention check), fits all four models (each model's link to the 1-10 ratings and to call/fold choices, its parameter on a grid), compares them with leave-one-participant-out cross-validation, tests the A/B/C, check-vs-bet and cover-story contrasts, and writes tables, `report.json` and figures to `results/human/`.
+
+To check the pipeline without real data, simulate participants who answer like a given model:
+
+```bash
+.venv/bin/python scripts/simulate_participants.py --model full --n 24
+.venv/bin/python scripts/analyze.py --data data/sim/full --out results/sim/full
+```
+
 **`results/FINDINGS.md`** records the main findings, the robustness sweeps, every hand-set setting with its source, and the decision log of how the design was settled.
 
 `stimuli/version_<k>.json` holds one counterbalanced set of 16 scenarios (4 cover-story trials, 12 history trials against opponents A, B and C) plus "which hand wins?" comprehension items. Each scenario has what the participant sees (`cover_story`, `history`, `test`), every model's predictions, and a hidden `answer` for scoring. **Never show `answer` before the participant responds.** `stimuli/summary.csv` lists all scenarios in one table.
@@ -63,6 +80,9 @@ The online experiment (jsPsych) lives in `experiment/`; see `experiment/README.m
 | `src/bluff/stimuli.py` | Controlled histories and test hands |
 | `src/bluff/experiments.py` | Seeded simulation experiments E1-E4 |
 | `src/bluff/sweeps.py` | Robustness sweeps (cutoffs, priors, opponent B, test hands, style grid, grid resolution) |
+| `src/bluff/data.py` | Loading and cleaning participant files (tests, duplicates, exclusions) |
+| `src/bluff/predict.py` | Model predictions for the experiment's scenarios, with adjustable parameters |
+| `src/bluff/analysis.py` | Fitting the models to people, cross-validated model comparison, contrasts |
 | `src/bluff/scenarios.py` | Experiment scenarios: picks histories where the models disagree most, attaches predictions |
 | `src/bluff/wppl.py` | Runs the WebPPL model from Python |
 | `webppl/opponent_model.wppl` | The same Bayesian model in WebPPL (cross-checked against Python in the tests) |

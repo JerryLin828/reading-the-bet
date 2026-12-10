@@ -1,0 +1,366 @@
+{
+ "files": 20,
+ "removed": {},
+ "real_participants": 20,
+ "excluded": {
+  "comprehension < 3/4": 1
+ },
+ "analyzed_participants": 19,
+ "versions": {
+  "0": 10,
+  "1": 9
+ },
+ "flag_all_sliders_untouched": 0,
+ "experience": {
+  "a few times": 13,
+  "occasionally": 6
+ },
+ "analyzed_trials": 228,
+ "model_ranking": [
+  {
+   "model": "forgetting",
+   "param": 0.9,
+   "cv_loglik_win": -433.2,
+   "cv_loglik_bluff": -485.3,
+   "cv_loglik_choice": -113.2,
+   "r_win": 0.715
+  },
+  {
+   "model": "full",
+   "param": 7.0,
+   "cv_loglik_win": -432.3,
+   "cv_loglik_bluff": -478.7,
+   "cv_loglik_choice": -115.2,
+   "r_win": 0.718
+  },
+  {
+   "model": "fixed",
+   "param": 0.0,
+   "cv_loglik_win": -451.3,
+   "cv_loglik_bluff": -526.9,
+   "cv_loglik_choice": -122.9,
+   "r_win": 0.653
+  },
+  {
+   "model": "heuristic",
+   "param": 28.0,
+   "cv_loglik_win": -451.3,
+   "cv_loglik_bluff": -526.8,
+   "cv_loglik_choice": -122.9,
+   "r_win": 0.653
+  },
+  {
+   "model": "null (intercept only)",
+   "param": null,
+   "cv_loglik_win": -511.4,
+   "cv_loglik_bluff": -530.1,
+   "cv_loglik_choice": -152.6,
+   "r_win": null
+  }
+ ],
+ "best_full_kappa": 7.0,
+ "best_forgetting_lam": 0.9,
+ "param_grid": {
+  "full": [
+   1.0,
+   2.0,
+   3.5,
+   7.0,
+   14.0,
+   28.0
+  ],
+  "heuristic": [
+   1.0,
+   2.0,
+   3.5,
+   7.0,
+   14.0,
+   28.0
+  ],
+  "forgetting": [
+   0.0,
+   0.25,
+   0.5,
+   0.75,
+   0.9,
+   1.0
+  ],
+  "fixed": [
+   0.0
+  ]
+ },
+ "contrasts": [
+  {
+   "contrast": "P(win) rating, opponent A vs B (Part 2)",
+   "human_n": 19,
+   "human_mean_a": 0.5088,
+   "human_mean_b": 0.6238,
+   "human_diff": -0.115,
+   "human_t": -3.3969,
+   "human_p": 0.0032,
+   "human_p_wilcoxon": 0.0069,
+   "human_cohens_dz": -0.7793,
+   "full_diff": -0.1948,
+   "forgetting_diff": -0.1818,
+   "heuristic_diff": -0.1159,
+   "fixed_diff": -0.1164
+  },
+  {
+   "contrast": "P(win) rating, opponent A vs C (Part 2)",
+   "human_n": 19,
+   "human_mean_a": 0.5088,
+   "human_mean_b": 0.5419,
+   "human_diff": -0.0331,
+   "human_t": -1.1563,
+   "human_p": 0.2627,
+   "human_p_wilcoxon": 0.1554,
+   "human_cohens_dz": -0.2653,
+   "full_diff": -0.0637,
+   "forgetting_diff": -0.0503,
+   "heuristic_diff": -0.0318,
+   "fixed_diff": -0.0321
+  },
+  {
+   "contrast": "Bluff rating, opponent B vs A (Part 2)",
+   "human_n": 19,
+   "human_mean_a": 0.7212,
+   "human_mean_b": 0.193,
+   "human_diff": 0.5283,
+   "human_t": 7.1931,
+   "human_p": 0.0,
+   "human_p_wilcoxon": 0.0003,
+   "human_cohens_dz": 1.6502,
+   "full_diff": 0.5357,
+   "forgetting_diff": 0.4507,
+   "heuristic_diff": 0.0001,
+   "fixed_diff": 0.0
+  },
+  {
+   "contrast": "Bluff rating, opponent C vs A (Part 2)",
+   "human_n": 19,
+   "human_mean_a": 0.4698,
+   "human_mean_b": 0.193,
+   "human_diff": 0.2768,
+   "human_t": 8.5759,
+   "human_p": 0.0,
+   "human_p_wilcoxon": 0.0003,
+   "human_cohens_dz": 1.9675,
+   "full_diff": 0.1747,
+   "forgetting_diff": 0.1281,
+   "heuristic_diff": -0.0002,
+   "fixed_diff": 0.0
+  },
+  {
+   "contrast": "Call/bet rate, opponent B vs A (Part 2)",
+   "human_n": 19,
+   "human_mean_a": 0.6842,
+   "human_mean_b": 0.4737,
+   "human_diff": 0.2105,
+   "human_t": 2.8394,
+   "human_p": 0.0109,
+   "human_p_wilcoxon": 0.0613,
+   "human_cohens_dz": 0.6514,
+   "full_diff": NaN,
+   "forgetting_diff": NaN,
+   "heuristic_diff": NaN,
+   "fixed_diff": NaN
+  },
+  {
+   "contrast": "Bluff rating, 'bluffs a lot' vs none (Part 1)",
+   "human_n": 19,
+   "human_mean_a": 0.6023,
+   "human_mean_b": 0.3626,
+   "human_diff": 0.2398,
+   "human_t": 6.4293,
+   "human_p": 0.0,
+   "human_p_wilcoxon": 0.0002,
+   "human_cohens_dz": 1.475,
+   "full_diff": 0.4134,
+   "forgetting_diff": 0.4134,
+   "heuristic_diff": 0.4238,
+   "fixed_diff": 0.4286
+  },
+  {
+   "contrast": "P(win) rating, 'bluffs a lot' vs none (Part 1)",
+   "human_n": 19,
+   "human_mean_a": 0.5673,
+   "human_mean_b": 0.5497,
+   "human_diff": 0.0175,
+   "human_t": 0.4376,
+   "human_p": 0.6669,
+   "human_p_wilcoxon": 0.2139,
+   "human_cohens_dz": 0.1004,
+   "full_diff": 0.1183,
+   "forgetting_diff": 0.1183,
+   "heuristic_diff": 0.1245,
+   "fixed_diff": 0.127
+  },
+  {
+   "contrast": "P(win): (A-B after a check) vs (A-B after a bet)",
+   "human_n": 19,
+   "human_mean_a": 0.2427,
+   "human_mean_b": -0.4444,
+   "human_diff": 0.6871,
+   "human_t": 6.1386,
+   "human_p": 0.0,
+   "human_p_wilcoxon": 0.0005,
+   "human_cohens_dz": 1.4083,
+   "full_diff": 1.0411,
+   "forgetting_diff": 0.9608,
+   "heuristic_diff": 0.5758,
+   "fixed_diff": 0.5782
+  }
+ ],
+ "adjusted_contrasts": [
+  {
+   "sample": "all participants",
+   "contrast": "win rating A - B after a bet",
+   "n": 19,
+   "mean_points": -2.0708,
+   "sd": 2.9656,
+   "t": -3.0437,
+   "p": 0.007,
+   "cohens_dz": -0.6983
+  },
+  {
+   "sample": "all participants",
+   "contrast": "win rating A - B after a check",
+   "n": 19,
+   "mean_points": 1.1163,
+   "sd": 1.9279,
+   "t": 2.524,
+   "p": 0.0212,
+   "cohens_dz": 0.579
+  },
+  {
+   "sample": "all participants",
+   "contrast": "interaction: (A - B after check) - (A - B after bet)",
+   "n": 19,
+   "mean_points": 3.1871,
+   "sd": 4.3176,
+   "t": 3.2176,
+   "p": 0.0048,
+   "cohens_dz": 0.7382
+  },
+  {
+   "sample": "all participants",
+   "contrast": "bluff rating B - A",
+   "n": 19,
+   "mean_points": 4.7544,
+   "sd": 2.8811,
+   "t": 7.1931,
+   "p": 0.0,
+   "cohens_dz": 1.6502
+  },
+  {
+   "sample": "all participants",
+   "contrast": "bluff rating C - A",
+   "n": 19,
+   "mean_points": 2.4912,
+   "sd": 1.2662,
+   "t": 8.5759,
+   "p": 0.0,
+   "cohens_dz": 1.9675
+  },
+  {
+   "sample": "without sessions before 2026-12-02 05:00 UTC",
+   "contrast": "win rating A - B after a bet",
+   "n": 17,
+   "mean_points": -1.8449,
+   "sd": 3.0531,
+   "t": -2.4916,
+   "p": 0.0241,
+   "cohens_dz": -0.6043
+  },
+  {
+   "sample": "without sessions before 2026-12-02 05:00 UTC",
+   "contrast": "win rating A - B after a check",
+   "n": 17,
+   "mean_points": 1.0672,
+   "sd": 2.0293,
+   "t": 2.1683,
+   "p": 0.0456,
+   "cohens_dz": 0.5259
+  },
+  {
+   "sample": "without sessions before 2026-12-02 05:00 UTC",
+   "contrast": "interaction: (A - B after check) - (A - B after bet)",
+   "n": 17,
+   "mean_points": 2.9121,
+   "sd": 4.5024,
+   "t": 2.6668,
+   "p": 0.0169,
+   "cohens_dz": 0.6468
+  },
+  {
+   "sample": "without sessions before 2026-12-02 05:00 UTC",
+   "contrast": "bluff rating B - A",
+   "n": 17,
+   "mean_points": 4.4804,
+   "sd": 2.9291,
+   "t": 6.3068,
+   "p": 0.0,
+   "cohens_dz": 1.5296
+  },
+  {
+   "sample": "without sessions before 2026-12-02 05:00 UTC",
+   "contrast": "bluff rating C - A",
+   "n": 17,
+   "mean_points": 2.4412,
+   "sd": 1.307,
+   "t": 7.7013,
+   "p": 0.0,
+   "cohens_dz": 1.8678
+  },
+  {
+   "sample": "without median decision < 5 s",
+   "contrast": "win rating A - B after a bet",
+   "n": 18,
+   "mean_points": -2.253,
+   "sd": 2.8284,
+   "t": -3.3796,
+   "p": 0.0036,
+   "cohens_dz": -0.7966
+  },
+  {
+   "sample": "without median decision < 5 s",
+   "contrast": "win rating A - B after a check",
+   "n": 18,
+   "mean_points": 1.1426,
+   "sd": 1.935,
+   "t": 2.5053,
+   "p": 0.0227,
+   "cohens_dz": 0.5905
+  },
+  {
+   "sample": "without median decision < 5 s",
+   "contrast": "interaction: (A - B after check) - (A - B after bet)",
+   "n": 18,
+   "mean_points": 3.3956,
+   "sd": 4.175,
+   "t": 3.4507,
+   "p": 0.0031,
+   "cohens_dz": 0.8133
+  },
+  {
+   "sample": "without median decision < 5 s",
+   "contrast": "bluff rating B - A",
+   "n": 18,
+   "mean_points": 5.0185,
+   "sd": 2.7176,
+   "t": 7.8348,
+   "p": 0.0,
+   "cohens_dz": 1.8467
+  },
+  {
+   "sample": "without median decision < 5 s",
+   "contrast": "bluff rating C - A",
+   "n": 18,
+   "mean_points": 2.6296,
+   "sd": 1.1455,
+   "t": 9.7391,
+   "p": 0.0,
+   "cohens_dz": 2.2955
+  }
+ ]
+}
